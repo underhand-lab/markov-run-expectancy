@@ -9,12 +9,14 @@
 
 ## 기록
 
-- [흡수 마르코프 연쇄로 야구 상황별 기대 득점 계산하기](흡수-마르코프-연쇄-기대-득점-모델.md): 개요. 질문, 가설, 모델 요약, 엔진에서 확인한 점, 실험 목록
-  - [연구 자료](흡수-마르코프-연쇄-기대-득점-모델-연구-자료.md)
-- [모델 검증](validation/흡수-마르코프-모델-검증.md): 리그 평균(KBO 2025)과 상태별 실제 RE24(MLB 2024·2025) 비교, 엔진 수정 뒤 재계산
-- [번트 실험](bunt/번트-실험.md): 현재 타자와 다음 타자의 능력에 따른 번트의 손익
-  - [데이터 검증](bunt/번트-실험-데이터-검증.md): 실제 번트 결과 분포를 넣은 재계산
-- [타순 실험](lineup/타순-실험.md): 같은 아홉 타자의 최적 타순과 최악 타순
+- [흡수 마르코프 연쇄 기대 득점 모델: 실험 결과](흡수-마르코프-연쇄-기대-득점-모델.md): 첫 화면. 실험 결과 요약
+- [번트 실험](bunt/번트-실험.md): 네 환경(KBO 2025, MLB 2025, 9이닝 10점, 9이닝 2점)과 현재 타자의 타율(.000\~.400)별 번트의 기대 득점·득점 확률 변화
+- [타순 실험](lineup/타순-실험.md): KBO 2025 10개 구단의 최선·최악 타순(9! 전수 계산)
+- 부록(2026-12-26까지의 기록을 그대로 옮김)
+  - [모델과 가설](appendix/모델과-가설.md), [모델 검증](appendix/모델-검증.md)
+  - [번트 실험: 처음 실험](appendix/번트-실험-초기.md), [데이터 검증](appendix/번트-실험-초기-데이터-검증.md)
+  - [타순 실험: sit-val 앱으로 한 실험](appendix/타순-실험-앱.md)
+- [연구 자료](흡수-마르코프-연쇄-기대-득점-모델-연구-자료.md)
 
 ## 데이터
 
@@ -23,6 +25,10 @@
 | [data/kbo-team-batting-2025.csv](data/kbo-team-batting-2025.csv) | 2025 KBO 팀 타격 기록(기본 기록 1·2 합본). 번트 실험과 KBO 모델 RE24의 입력 | [KBO 팀 타자 기록](https://www.koreabaseball.com/Record/Team/Hitter/Basic1.aspx) |
 | [data/mlb-re24-actual-vs-sitval-2024-2025.csv](data/mlb-re24-actual-vs-sitval-2024-2025.csv) | MLB 2024·2025 정규시즌의 상태별 실제 기대 득점(`actual_re`), 같은 시즌 리그 타격을 넣은 sit-val 기본 주루값 모델(`sitval_default`), 상태별 타석 수(`pa`) | Retrosheet 타석 기록으로 계산 |
 | `data/sitval-input-mlb-2024.json`, `data/sitval-input-mlb-2025.json` | 위 모델에 넣은 리그 타격 합계와 주루값 | Retrosheet 타석 기록으로 집계 |
+| [data/bunt-by-batting-average.csv](data/bunt-by-batting-average.csv) | 번트 실험 결과: 환경·타율별 강공과 번트(항상 성공, 실제 분포)의 기대 득점과 득점 확률 | 모델 계산 |
+| [data/mlb-bunt-outcomes-2015-2026.csv](data/mlb-bunt-outcomes-2015-2026.csv) | MLB 2015\~2026 1\~8회 무사 1루 번트 타구 3,671개의 결과 상태(아웃, 주자, 득점) 분포 | Retrosheet 타석 기록으로 집계 |
+| [data/kbo-2025-lineup-players.csv](data/kbo-2025-lineup-players.csv) | 타순 실험에 쓴 KBO 2025 구단별 타석 상위 9명과 모델 입력 | [KBO 선수 타자 기록](https://www.koreabaseball.com/Record/Player/HitterBasic/Basic1.aspx) |
+| [data/kbo-2025-lineup-extremes.csv](data/kbo-2025-lineup-extremes.csv) | 타순 실험 결과: 구단별 최선·최악 타순과 9이닝 기대 득점, sit-val 앱 타순 찾기(v0.1.1) 결과 | 모델 계산 |
 
 - 실제 기대 득점은 1\~8회와 9회 초의 타석만 썼다(끝내기와 연장 승부치기 제외). 3아웃으로 끝나지 않은 이닝도 뺐다.
 - 모델 입력에서 몸에 맞는 공은 볼넷에, 실책 출루는 아웃에 넣고 희생번트는 뺐다.
@@ -44,8 +50,12 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 | `fetch/fetch-retrosheet.py 1990 2026` | Retrosheet 연도별 타석 기록(약 270MB) | 없음 |
 | `build-retrosheet-pa.py 1990 2026` | 아래 스크립트의 입력(`work/retrosheet/pa.pkl`) 생성 | Retrosheet |
 | `fetch/fetch-kbo-team-batting.py 2025` | KBO 팀 타격 기록 → `data/`에 바로 저장 | 없음 |
-| `re24-vs-sitval.py 2024 2025` | 모델 검증: MLB 실제 RE24와 sit-val 모델 RE24 비교. 결과 표를 `data/`에 저장 | Retrosheet, sit-val |
-| `bunt-outcome-re.py` | 번트 실험: 번트 결과 분포를 넣은 재계산 | Retrosheet, `data/`의 RE24 표 |
-| `markov-kbo-re24.py [땅볼 비율]` | 모델 검증: KBO 2025 입력 모델 RE24와 타석당 득점 | sit-val |
+| `re24-vs-sitval.py 2024 2025` | 부록 모델 검증: MLB 실제 RE24와 sit-val 모델 RE24 비교. 결과 표를 `data/`에 저장 | Retrosheet, sit-val |
+| `bunt-outcome-re.py` | 부록 번트 처음 실험: 번트 결과 분포를 넣은 재계산 | Retrosheet, `data/`의 RE24 표 |
+| `markov-kbo-re24.py [땅볼 비율]` | 부록 모델 검증: KBO 2025 입력 모델 RE24와 타석당 득점 | sit-val |
+| `bunt-by-batting-average.py` | 번트 실험: 환경·타율별 번트 손익. 결과를 `data/`에 저장 | `data/`의 리그 합계와 번트 결과 분포, sit-val |
+| `mlb-bunt-outcomes.py` | 번트 실험의 MLB 번트 타구 결과 분포 → `data/` | Retrosheet |
+| `fetch/fetch-kbo-pitchers.py 2025 2025 hitter` | KBO 기록실 선수 타자 기록 → `work/kbo-hitters/` | 없음 |
+| `lineup-extremes.py` | 타순 실험: 구단별 9! 타순 전수 계산(구단당 약 2분). 결과를 `data/`에 저장 | KBO 선수 타자 기록, sit-val |
 
-- 2026-12-23의 번트 실험(KBO 2025 입력, 9인 타순에서 5·6번 타자만 바꾼 비교)은 스크립트가 남아 있지 않다. 설계는 [번트 실험](bunt/번트-실험.md)에 있다. 다시 돌리려면 `sitval/run.mjs`를 타자별 능력을 받도록 고쳐야 한다.
+- 2026-12-23의 번트 실험(KBO 2025 입력, 9인 타순에서 5·6번 타자만 바꾼 비교)은 스크립트가 남아 있지 않다. 설계는 [번트 실험: 처음 실험](appendix/번트-실험-초기.md)에 있다. 다시 돌리려면 `sitval/run.mjs`를 타자별 능력을 받도록 고쳐야 한다.
