@@ -23,3 +23,12 @@ def run(batter: dict, runner: dict = DEFAULT_RUNNER) -> dict:
     r = json.loads(subprocess.check_output(['node', str(RUN), f.name]))
     r['runs_per_pa'] = r['total_re'] / sum(r['pa_vector'])
     return r
+
+
+def node(script: str, payload: dict) -> object:
+    """sitval/의 다른 실행 도우미(script)를 payload JSON으로 실행하고 결과 JSON을 돌려준다."""
+    install()
+    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as f:
+        json.dump(payload, f)
+    return json.loads(subprocess.check_output(['node', str(SITVAL / script), f.name]))
+
