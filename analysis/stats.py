@@ -67,5 +67,10 @@ def holm(pvals):
 
 
 def resample_counts(probs, n, g):
-    """확률 벡터와 시행 수로 다항 분포 표본을 뽑아 비율로 돌려준다(선수의 타석 결과를 다시 뽑을 때)."""
-    return g.multinomial(int(round(n)), probs) / round(n)
+    """확률 벡터와 시행 수로 다항 분포 표본을 뽑아 비율로 돌려준다(선수의 타석 결과를 다시 뽑을 때).
+    g.multinomial은 운영체제·CPU에 따라 표본이 달라질 수 있어(numpy는 균등 분포 밖의 분포에 대해 플랫폼 간 같은 값을
+    보장하지 않는다. macOS arm64와 Linux x86-64에서 실제로 달랐다), 시행마다 균등 난수를 누적 확률에 대어 센다."""
+    n = int(round(n))
+    cum = np.cumsum(probs)
+    k = np.minimum(np.searchsorted(cum / cum[-1], g.random(n), side='right'), len(probs) - 1)
+    return np.bincount(k, minlength=len(probs)) / n
