@@ -31,6 +31,12 @@
       },
       "transform": [
         {
+          "filter": {
+            "param": "envs",
+            "empty": false
+          }
+        },
+        {
           "calculate": "datum.actual_d_score * 100",
           "as": "v"
         }
@@ -39,6 +45,36 @@
         "type": "line",
         "strokeWidth": 2
       },
+      "params": [
+        {
+          "name": "envs",
+          "select": {
+            "type": "point",
+            "fields": [
+              "env"
+            ],
+            "toggle": "true",
+            "clear": false
+          },
+          "bind": {
+            "legend": "click[event.item && event.item.datum && (event.item.datum.value == 'KBO 2025' || event.item.datum.value == 'MLB 2025' || event.item.datum.value == '고득점(9이닝 10점)' || event.item.datum.value == '저득점(9이닝 2점)')]"
+          },
+          "value": [
+            {
+              "env": "KBO 2025"
+            },
+            {
+              "env": "MLB 2025"
+            },
+            {
+              "env": "고득점(9이닝 10점)"
+            },
+            {
+              "env": "저득점(9이닝 2점)"
+            }
+          ]
+        }
+      ],
       "encoding": {
         "x": {
           "field": "ops",
@@ -74,6 +110,12 @@
         "url": "../data/bunt-by-ops.csv"
       },
       "transform": [
+        {
+          "filter": {
+            "param": "envs",
+            "empty": false
+          }
+        },
         {
           "calculate": "datum.actual_d_score * 100",
           "as": "v"
@@ -134,6 +176,12 @@
         "url": "../data/bunt-by-ops-env-average.csv"
       },
       "transform": [
+        {
+          "filter": {
+            "param": "envs",
+            "empty": false
+          }
+        },
         {
           "calculate": "datum.actual_d_score * 100",
           "as": "v"

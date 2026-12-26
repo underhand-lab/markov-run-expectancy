@@ -19,6 +19,39 @@
     {
       "calculate": "datum.run == 'diff_default' ? '기본값 주루' : datum.run == 'diff_common' ? '리그 공통 주루' : datum.run == 'diff_player' ? '선수별 주루' : ''",
       "as": "주루"
+    },
+    {
+      "filter": {
+        "param": "runs",
+        "empty": false
+      }
+    }
+  ],
+  "params": [
+    {
+      "name": "runs",
+      "select": {
+        "type": "point",
+        "fields": [
+          "주루"
+        ],
+        "toggle": "true",
+        "clear": false
+      },
+      "bind": {
+        "legend": "click[event.item && event.item.datum && (event.item.datum.value == '기본값 주루' || event.item.datum.value == '리그 공통 주루' || event.item.datum.value == '선수별 주루')]"
+      },
+      "value": [
+        {
+          "주루": "기본값 주루"
+        },
+        {
+          "주루": "리그 공통 주루"
+        },
+        {
+          "주루": "선수별 주루"
+        }
+      ]
     }
   ],
   "mark": {
@@ -40,11 +73,13 @@
     },
     "xOffset": {
       "field": "주루",
-      "sort": [
-        "기본값 주루",
-        "리그 공통 주루",
-        "선수별 주루"
-      ]
+      "scale": {
+        "domain": [
+          "기본값 주루",
+          "리그 공통 주루",
+          "선수별 주루"
+        ]
+      }
     },
     "y": {
       "field": "diff",
@@ -54,11 +89,13 @@
     "color": {
       "field": "주루",
       "type": "nominal",
-      "sort": [
-        "기본값 주루",
-        "리그 공통 주루",
-        "선수별 주루"
-      ],
+      "scale": {
+        "domain": [
+          "기본값 주루",
+          "리그 공통 주루",
+          "선수별 주루"
+        ]
+      },
       "title": null,
       "legend": {
         "orient": "bottom"
