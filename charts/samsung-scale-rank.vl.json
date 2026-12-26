@@ -1,0 +1,130 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "height": 300,
+  "data": {
+    "url": "../data/samsung-2025-lineup-scale-players.csv"
+  },
+  "transform": [
+    {
+      "joinaggregate": [
+        {
+          "op": "min",
+          "field": "rank",
+          "as": "lo"
+        },
+        {
+          "op": "max",
+          "field": "rank",
+          "as": "hi"
+        }
+      ],
+      "groupby": [
+        "name"
+      ]
+    },
+    {
+      "calculate": "datum.hi - datum.lo >= 2",
+      "as": "moved"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "k",
+      "type": "ordinal",
+      "title": "생산성 배율",
+      "axis": {
+        "labelExpr": "'×' + datum.value",
+        "labelAngle": 0
+      }
+    },
+    "y": {
+      "field": "rank",
+      "type": "quantitative",
+      "title": "팀 내 생산성 순위",
+      "scale": {
+        "domain": [
+          1,
+          9
+        ],
+        "reverse": true
+      },
+      "axis": {
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "point": true,
+        "tooltip": true
+      },
+      "encoding": {
+        "detail": {
+          "field": "name"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.moved",
+            "field": "name",
+            "type": "nominal",
+            "legend": null
+          },
+          "value": "#9a9a9a"
+        },
+        "strokeWidth": {
+          "condition": {
+            "test": "datum.moved",
+            "value": 2.4
+          },
+          "value": 1.2
+        },
+        "order": {
+          "field": "k"
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "title": "선수"
+          },
+          {
+            "field": "k",
+            "title": "배율"
+          },
+          {
+            "field": "rank",
+            "title": "순위"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.k == 4"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 10
+      },
+      "encoding": {
+        "text": {
+          "field": "name"
+        }
+      }
+    }
+  ]
+}

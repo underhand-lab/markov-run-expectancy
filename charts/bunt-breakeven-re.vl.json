@@ -1,0 +1,81 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "../data/uncertainty-bunt-breakeven.csv"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 3,
+        "opacity": 0.45
+      },
+      "encoding": {
+        "x": {
+          "field": "lo",
+          "type": "quantitative",
+          "title": "번트가 손해로 바뀌는 OPS(기대 득점)",
+          "scale": {
+            "zero": false
+          }
+        },
+        "x2": {
+          "field": "hi"
+        },
+        "y": {
+          "field": "env",
+          "type": "nominal",
+          "sort": null,
+          "title": null
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 70,
+        "opacity": 1,
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "breakeven_ops",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "env",
+          "type": "nominal",
+          "sort": null,
+          "title": null
+        },
+        "tooltip": [
+          {
+            "field": "env",
+            "title": "항목"
+          },
+          {
+            "field": "breakeven_ops",
+            "title": "추정값",
+            "format": ".3f"
+          },
+          {
+            "field": "lo",
+            "title": "95% 구간 아래",
+            "format": ".3f"
+          },
+          {
+            "field": "hi",
+            "title": "95% 구간 위",
+            "format": ".3f"
+          }
+        ]
+      }
+    }
+  ],
+  "transform": [
+    {
+      "filter": "datum.measure == 're'"
+    }
+  ]
+}

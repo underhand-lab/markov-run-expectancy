@@ -1,0 +1,207 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "height": 300,
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "y": 0
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          5,
+          4
+        ],
+        "strokeWidth": 1.2
+      },
+      "encoding": {
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "../data/bunt-by-ops-fine.csv"
+      },
+      "transform": [
+        {
+          "calculate": "datum.actual_d_score * 100",
+          "as": "v"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "ops",
+          "type": "quantitative",
+          "title": "현재 타자 OPS"
+        },
+        "y": {
+          "field": "v",
+          "type": "quantitative",
+          "title": "번트 - 강공(%p)"
+        },
+        "color": {
+          "field": "env",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "KBO 2025",
+              "MLB 2025",
+              "고득점(9이닝 10점)",
+              "저득점(9이닝 2점)"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "direction": "horizontal"
+          }
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "../data/bunt-by-ops.csv"
+      },
+      "transform": [
+        {
+          "calculate": "datum.actual_d_score * 100",
+          "as": "v"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 30,
+        "opacity": 1,
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "ops",
+          "type": "quantitative",
+          "title": "현재 타자 OPS"
+        },
+        "y": {
+          "field": "v",
+          "type": "quantitative",
+          "title": "번트 - 강공(%p)"
+        },
+        "color": {
+          "field": "env",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "KBO 2025",
+              "MLB 2025",
+              "고득점(9이닝 10점)",
+              "저득점(9이닝 2점)"
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "env",
+            "title": "환경"
+          },
+          {
+            "field": "ops",
+            "title": "OPS",
+            "format": ".3f"
+          },
+          {
+            "field": "v",
+            "title": "번트 - 강공(%p)",
+            "format": "+.1f"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "../data/bunt-by-ops-env-average.csv"
+      },
+      "transform": [
+        {
+          "calculate": "datum.actual_d_score * 100",
+          "as": "v"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 150,
+        "opacity": 1,
+        "stroke": "currentColor",
+        "strokeWidth": 1,
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "ops",
+          "type": "quantitative",
+          "title": "현재 타자 OPS"
+        },
+        "y": {
+          "field": "v",
+          "type": "quantitative",
+          "title": "번트 - 강공(%p)"
+        },
+        "color": {
+          "field": "env",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "KBO 2025",
+              "MLB 2025",
+              "고득점(9이닝 10점)",
+              "저득점(9이닝 2점)"
+            ]
+          },
+          "legend": null
+        },
+        "shape": {
+          "datum": "환경 평균 타자 OPS",
+          "scale": {
+            "range": [
+              "diamond"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "title": null
+          }
+        },
+        "tooltip": [
+          {
+            "field": "env",
+            "title": "환경"
+          },
+          {
+            "field": "ops",
+            "title": "평균 타자 OPS",
+            "format": ".3f"
+          },
+          {
+            "field": "v",
+            "title": "번트 - 강공(%p)",
+            "format": "+.1f"
+          }
+        ]
+      }
+    }
+  ]
+}

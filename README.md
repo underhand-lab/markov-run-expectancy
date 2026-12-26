@@ -31,7 +31,8 @@
 | [data/mlb-re24-actual-vs-sitval-2024-2025.csv](data/mlb-re24-actual-vs-sitval-2024-2025.csv) | MLB 2024·2025 정규시즌의 상태별 실제 기대 득점(`actual_re`), 같은 시즌 리그 타격을 넣은 sit-val 기본 주루값 모델(`sitval_default`), 상태별 타석 수(`pa`) | Retrosheet 타석 기록으로 계산 |
 | `data/sitval-input-mlb-2024.json`, `data/sitval-input-mlb-2025.json` | 위 모델에 넣은 리그 타격 합계와 주루값 | Retrosheet 타석 기록으로 집계 |
 | [data/bunt-by-ops.csv](data/bunt-by-ops.csv) | 번트 실험 결과: 환경·타자 생산성(OPS)별 강공과 번트(항상 성공, 실제 분포)의 기대 득점과 득점 확률 | 모델 계산 |
-| [data/bunt-by-ops-fine.csv](data/bunt-by-ops-fine.csv) | 같은 계산을 볼넷·안타 배수 0\~2, 0.05 간격으로 한 결과(번트 실험의 그림과 OPS 슬라이더) | 모델 계산 |
+| [data/bunt-by-ops-fine.csv](data/bunt-by-ops-fine.csv) | 같은 계산을 볼넷·안타 배수 0\~2, 0.05 간격으로 한 결과(번트 실험의 그래프와 OPS 슬라이더) | 모델 계산 |
+| [data/bunt-by-ops-env-average.csv](data/bunt-by-ops-env-average.csv) | 각 환경의 평균 타자 OPS에서의 번트 손익(번트 실험 그래프의 ◆, 0.05 간격 사이는 직선으로 이은 값) | 모델 계산 |
 | [data/bunt-by-batting-average.csv](data/bunt-by-batting-average.csv) | 부록 번트 실험(타율 기준) 결과: 환경·타율별 결과와 각 단계의 OPS | 모델 계산 |
 | [data/mlb-bunt-outcomes-2015-2026.csv](data/mlb-bunt-outcomes-2015-2026.csv) | MLB 2015\~2026 1\~8회 무사 1루 번트 타구 3,671개의 결과 상태(아웃, 주자, 득점) 분포 | Retrosheet 타석 기록으로 집계 |
 | [data/kbo-2025-lineup-players.csv](data/kbo-2025-lineup-players.csv) | 타순 실험에 쓴 KBO 2025 구단별 타석 상위 9명과 모델 입력 | [KBO 선수 타자 기록](https://www.koreabaseball.com/Record/Player/HitterBasic/Basic1.aspx) |
@@ -85,6 +86,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 | `uncertainty.py` | 번트·타순 실험의 신뢰구간, 민감도, 상관 검정과 비교 횟수 보정(2분 남짓, 난수 시드 고정) | `data/`의 표, sit-val |
 | `check-reproduce.py [기준 커밋]` | 재현 검사: `data/`의 CSV를 기준 커밋(기본 `HEAD`)의 것과 비교하고 `datapackage.json`의 열 설명을 확인한다 | git |
 
-- 공통 코드: `stats.py`(신뢰구간, 순위 상관, 순열 검정, Holm 보정, 다항 재표집. 난수 시드 고정), `figures.py`(문서의 `python run` 그림이 쓰는 번트 손익 그림과 구간 그림).
+- 공통 코드: `stats.py`(신뢰구간, 순위 상관, 순열 검정, Holm 보정, 다항 재표집. 난수 시드 고정).
+- 그래프: 문서의 그래프는 `charts/`의 Vega-Lite 파일(`.vl.json`)이고, `data/`의 표를 그대로 읽는다. 사이트 빌더는 코드를 실행하지 않으므로 그래프에 필요한 값(예: ◆ 위치)은 스크립트가 미리 표로 만든다.
 - 재현 검사: `.github/workflows/reproduce.yml`이 `analysis/`나 `data/`가 바뀐 push마다 빠른 계산(번트, 순위, 분산, 불확실성)을 다시 돌려 `check-reproduce.py`로 커밋된 표와 비교한다. 허용 오차는 결정적 계산 1e-4, 재표집 구간 0.01이다. 타순 전수 탐색까지 다시 돌리려면 Actions에서 `full`을 켜고 수동 실행한다(2시간 안팎). 기록실·문자중계·Retrosheet 원본이 필요한 스크립트와 `lineup-runner.py`는 돌리지 않는다.
 - 2026-12-23의 번트 실험(KBO 2025 입력, 9인 타순에서 5·6번 타자만 바꾼 비교)은 스크립트가 남아 있지 않다. 설계는 [번트 실험: 처음 실험](appendix/번트-실험-초기.md)에 있다. 다시 돌리려면 `sitval/run.mjs`를 타자별 능력을 받도록 고쳐야 한다.

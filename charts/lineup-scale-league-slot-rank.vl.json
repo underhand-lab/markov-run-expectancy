@@ -1,0 +1,122 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "../data/kbo-2025-lineup-scale-league-rank.csv"
+  },
+  "transform": [
+    {
+      "aggregate": [
+        {
+          "op": "mean",
+          "field": "rank",
+          "as": "mean"
+        }
+      ],
+      "groupby": [
+        "kind",
+        "k",
+        "slot"
+      ]
+    },
+    {
+      "calculate": "datum.kind == 'best' ? '최선 타순' : '최악 타순'",
+      "as": "타순"
+    },
+    {
+      "calculate": "'×' + datum.k",
+      "as": "배율"
+    }
+  ],
+  "facet": {
+    "column": {
+      "field": "타순",
+      "type": "nominal",
+      "title": null,
+      "sort": [
+        "최선 타순",
+        "최악 타순"
+      ],
+      "header": {
+        "labelFontSize": 13
+      }
+    }
+  },
+  "spec": {
+    "width": 320,
+    "height": 260,
+    "mark": {
+      "type": "line",
+      "point": true,
+      "strokeWidth": 2,
+      "tooltip": true
+    },
+    "encoding": {
+      "x": {
+        "field": "slot",
+        "type": "ordinal",
+        "title": "타순",
+        "axis": {
+          "labelExpr": "datum.value + '번'",
+          "labelAngle": 0
+        }
+      },
+      "y": {
+        "field": "mean",
+        "type": "quantitative",
+        "title": "팀 내 생산성 순위(10개 구단 평균)",
+        "scale": {
+          "domain": [
+            1,
+            9
+          ],
+          "reverse": true
+        },
+        "axis": {
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      },
+      "color": {
+        "field": "배율",
+        "type": "nominal",
+        "sort": [
+          "×0.25",
+          "×0.5",
+          "×1",
+          "×2",
+          "×4"
+        ],
+        "title": null,
+        "legend": {
+          "orient": "bottom"
+        }
+      },
+      "tooltip": [
+        {
+          "field": "타순"
+        },
+        {
+          "field": "배율"
+        },
+        {
+          "field": "slot",
+          "title": "자리"
+        },
+        {
+          "field": "mean",
+          "title": "평균 순위",
+          "format": ".1f"
+        }
+      ]
+    }
+  }
+}
