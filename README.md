@@ -28,6 +28,7 @@
 | [data/mlb-re24-actual-vs-sitval-2024-2025.csv](data/mlb-re24-actual-vs-sitval-2024-2025.csv) | MLB 2024·2025 정규시즌의 상태별 실제 기대 득점(`actual_re`), 같은 시즌 리그 타격을 넣은 sit-val 기본 주루값 모델(`sitval_default`), 상태별 타석 수(`pa`) | Retrosheet 타석 기록으로 계산 |
 | `data/sitval-input-mlb-2024.json`, `data/sitval-input-mlb-2025.json` | 위 모델에 넣은 리그 타격 합계와 주루값 | Retrosheet 타석 기록으로 집계 |
 | [data/bunt-by-ops.csv](data/bunt-by-ops.csv) | 번트 실험 결과: 환경·타자 생산성(OPS)별 강공과 번트(항상 성공, 실제 분포)의 기대 득점과 득점 확률 | 모델 계산 |
+| [data/bunt-by-ops-fine.csv](data/bunt-by-ops-fine.csv) | 같은 계산을 볼넷·안타 배수 0\~2, 0.05 간격으로 한 결과(번트 실험의 그림과 OPS 슬라이더) | 모델 계산 |
 | [data/bunt-by-batting-average.csv](data/bunt-by-batting-average.csv) | 부록 번트 실험(타율 기준) 결과: 환경·타율별 결과와 각 단계의 OPS | 모델 계산 |
 | [data/mlb-bunt-outcomes-2015-2026.csv](data/mlb-bunt-outcomes-2015-2026.csv) | MLB 2015\~2026 1\~8회 무사 1루 번트 타구 3,671개의 결과 상태(아웃, 주자, 득점) 분포 | Retrosheet 타석 기록으로 집계 |
 | [data/kbo-2025-lineup-players.csv](data/kbo-2025-lineup-players.csv) | 타순 실험에 쓴 KBO 2025 구단별 타석 상위 9명과 모델 입력 | [KBO 선수 타자 기록](https://www.koreabaseball.com/Record/Player/HitterBasic/Basic1.aspx) |
