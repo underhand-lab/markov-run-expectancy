@@ -1,6 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "height": 280,
+  "resolve": {
+    "legend": {
+      "color": "independent"
+    }
+  },
   "data": {
     "url": "../data/kbo-2025-lineup-rank.csv"
   },
@@ -42,23 +47,35 @@
         "labelExpr": "datum.value + '번'",
         "labelAngle": 0
       }
-    },
-    "color": {
-      "field": "타순",
-      "type": "nominal",
-      "title": null,
-      "legend": {
-        "orient": "bottom"
-      }
     }
   },
   "layer": [
     {
+      "transform": [
+        {
+          "filter": {
+            "param": "kinds",
+            "empty": false
+          }
+        }
+      ],
       "mark": {
         "type": "area",
         "opacity": 0.15
       },
       "encoding": {
+        "color": {
+          "field": "타순",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "최선 타순",
+              "최악 타순"
+            ]
+          },
+          "legend": null
+        },
         "y": {
           "field": "min",
           "type": "quantitative",
@@ -90,6 +107,38 @@
       }
     },
     {
+      "params": [
+        {
+          "name": "kinds",
+          "select": {
+            "type": "point",
+            "fields": [
+              "타순"
+            ],
+            "toggle": "true",
+            "clear": false
+          },
+          "bind": {
+            "legend": "click[event.item && event.item.datum && (event.item.datum.value == '최선 타순' || event.item.datum.value == '최악 타순')]"
+          },
+          "value": [
+            {
+              "타순": "최선 타순"
+            },
+            {
+              "타순": "최악 타순"
+            }
+          ]
+        }
+      ],
+      "transform": [
+        {
+          "filter": {
+            "param": "kinds",
+            "empty": false
+          }
+        }
+      ],
       "mark": {
         "type": "line",
         "point": true,
@@ -120,6 +169,20 @@
               8,
               9
             ]
+          }
+        },
+        "color": {
+          "field": "타순",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "최선 타순",
+              "최악 타순"
+            ]
+          },
+          "legend": {
+            "orient": "bottom"
           }
         },
         "tooltip": [

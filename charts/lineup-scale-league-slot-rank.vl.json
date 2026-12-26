@@ -44,6 +44,47 @@
   "spec": {
     "width": 320,
     "height": 260,
+    "params": [
+      {
+        "name": "ks",
+        "select": {
+          "type": "point",
+          "fields": [
+            "배율"
+          ],
+          "toggle": "true",
+          "clear": false
+        },
+        "bind": {
+          "legend": "click[event.item && event.item.datum && (event.item.datum.value == '×0.25' || event.item.datum.value == '×0.5' || event.item.datum.value == '×1' || event.item.datum.value == '×2' || event.item.datum.value == '×4')]"
+        },
+        "value": [
+          {
+            "배율": "×0.25"
+          },
+          {
+            "배율": "×0.5"
+          },
+          {
+            "배율": "×1"
+          },
+          {
+            "배율": "×2"
+          },
+          {
+            "배율": "×4"
+          }
+        ]
+      }
+    ],
+    "transform": [
+      {
+        "filter": {
+          "param": "ks",
+          "empty": false
+        }
+      }
+    ],
     "mark": {
       "type": "line",
       "point": true,
@@ -88,13 +129,15 @@
       "color": {
         "field": "배율",
         "type": "nominal",
-        "sort": [
-          "×0.25",
-          "×0.5",
-          "×1",
-          "×2",
-          "×4"
-        ],
+        "scale": {
+          "domain": [
+            "×0.25",
+            "×0.5",
+            "×1",
+            "×2",
+            "×4"
+          ]
+        },
         "title": null,
         "legend": {
           "orient": "bottom"
