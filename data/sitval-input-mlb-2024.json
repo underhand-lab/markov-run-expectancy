@@ -1,0 +1,33 @@
+{
+ "batter": {
+  "bb": 16949,
+  "1B": 25902,
+  "2B": 7771,
+  "3B": 697,
+  "hr": 5453,
+  "so": 41197,
+  "go": 39303,
+  "fo": 44725
+ },
+ "runner": {
+  "passedball": 0.03,
+  "s_r1_r2_safe": 0.1,
+  "s_r1_r2_out": 0.03,
+  "s_r2_r3_safe": 0.004,
+  "s_r2_r3_out": 0.001,
+  "1B_r2_home_safe": 0.4,
+  "1B_r2_home_out": 0.05,
+  "1B_r2_r3_safe": 0.55,
+  "1B_r1_r3_safe": 0.3,
+  "1B_r1_r3_out": 0.05,
+  "1B_r1_r2_safe": 0.65,
+  "2B_r1_home_safe": 0.7,
+  "2B_r1_home_out": 0.05,
+  "2B_r1_r3_safe": 0.25,
+  "fo_r3_home_safe": 0.85,
+  "fo_r3_home_out": 0.05,
+  "fo_r3_r3_safe": 0.1,
+  "go_r1_r2_out": 0.3,
+  "go_b_r1_out": 0.3
+ }
+}
