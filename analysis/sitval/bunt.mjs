@@ -59,6 +59,8 @@ for (const e of inp.envs) {
   envs[e.name] = { ability };
   const runs9 = gameRuns(ability);
   const envAvg = sum(ability, HITS) / (1 - ability.bb);
+  const envTb = ability['1B'] + 2 * ability['2B'] + 3 * ability['3B'] + 4 * ability.hr;
+  const envOps = ability.bb + sum(ability, HITS) + envTb / (1 - ability.bb);
   const levels = inp.scales
     ? inp.scales.map((k) => ({ key: { k }, t: scale(envs[inp.scale_base].ability, k) }))
     : inp.tiers.map((avg) => ({ key: { avg }, t: tier(ability, avg) }));
@@ -74,7 +76,7 @@ for (const e of inp.envs) {
       mixScore += o.share * (o.runs > 0 ? 1 : score[s]);
     }
     results.push({
-      env: e.name, env_runs9: runs9, env_factor: factor, env_avg: envAvg, env_obp: ability.bb + sum(ability, HITS),
+      env: e.name, env_runs9: runs9, env_factor: factor, env_avg: envAvg, env_obp: ability.bb + sum(ability, HITS), env_ops: envOps,
       ...key, avg: sum(t, HITS) / (1 - t.bb), obp: t.bb + sum(t, HITS), slg: tb / (1 - t.bb), ops: t.bb + sum(t, HITS) + tb / (1 - t.bb),
       swing_re: re[swing], swing_score: score[swing],
       success_re: re[success], success_score: score[success],
