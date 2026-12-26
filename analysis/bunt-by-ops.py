@@ -1,6 +1,7 @@
 """[번트 실험] 네 환경(KBO 2025, MLB 2025, 극단적 고득점, 극단적 저득점)과 현재 타자의 생산성(OPS)별로
 무사 1루 강공과 번트(항상 성공, MLB 실제 번트 타구 결과 분포)의 기대 득점·득점 확률(1점 이상)을 계산한다.
 결과는 data/bunt-by-ops.csv. 사용: python bunt-by-ops.py
+같은 계산을 배수 0~2, 0.05 간격으로 한 결과는 data/bunt-by-ops-fine.csv(번트 실험 문서의 OPS 슬라이더가 읽는다).
 - KBO 2025: data/kbo-team-batting-2025.csv의 리그 합계. 몸에 맞는 공은 볼넷에, 희생번트는 뺀다. 인플레이 아웃은 땅볼·뜬공 반씩.
 - MLB 2025: data/sitval-input-mlb-2025.json(Retrosheet 타석 기록 합계)
 - 극단적 고득점·저득점: KBO 2025 평균 타자의 볼넷·안타 비율을 같은 배수로 늘리거나 줄여 9이닝 기대 득점을 10점, 2점에 맞춘다.
@@ -24,14 +25,24 @@ outcomes = pd.read_csv(DATA / 'mlb-bunt-outcomes-2015-2026.csv').to_dict('record
 ENVS = [('KBO 2025', {'counts': kbo}), ('MLB 2025', {'counts': mlb}),
         ('고득점(9이닝 10점)', {'from': 'KBO 2025', 'target': 10.0}), ('저득점(9이닝 2점)', {'from': 'KBO 2025', 'target': 2.0})]
 SCALES = [0, 0.5, 1, 1.5, 2]
-res = sv.node('bunt.mjs', {'runner': sv.DEFAULT_RUNNER, 'envs': [{'name': n, **e} for n, e in ENVS], 'scales': SCALES,
-                           'scale_base': 'KBO 2025', 'outcomes': outcomes})
-R = pd.DataFrame(res)
-R['success_d_re'] = R.success_re - R.swing_re
-R['success_d_score'] = R.success_score - R.swing_score
-R['actual_d_re'] = R.actual_re - R.swing_re
-R['actual_d_score'] = R.actual_score - R.swing_score
+FINE = [round(i * 0.05, 2) for i in range(41)]
+
+
+def run(scales):
+    res = sv.node('bunt.mjs', {'runner': sv.DEFAULT_RUNNER, 'envs': [{'name': n, **e} for n, e in ENVS], 'scales': scales,
+                               'scale_base': 'KBO 2025', 'outcomes': outcomes})
+    R = pd.DataFrame(res)
+    R['success_d_re'] = R.success_re - R.swing_re
+    R['success_d_score'] = R.success_score - R.swing_score
+    R['actual_d_re'] = R.actual_re - R.swing_re
+    R['actual_d_score'] = R.actual_score - R.swing_score
+    return R
+
+
+R = run(SCALES)
 R.round(4).to_csv(DATA / 'bunt-by-ops.csv', index=False)
+run(FINE)[['env', 'k', 'ops', 'swing_re', 'swing_score', 'actual_d_re', 'actual_d_score', 'success_d_re', 'success_d_score']] \
+    .round(4).to_csv(DATA / 'bunt-by-ops-fine.csv', index=False)
 
 for env, g in R.groupby('env', sort=False):
     f = g.iloc[0]
