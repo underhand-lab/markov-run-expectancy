@@ -23,7 +23,7 @@
       "as": "타순"
     },
     {
-      "calculate": "'×' + datum.k",
+      "calculate": "'×' + toNumber(datum.k)",
       "as": "배율"
     }
   ],
