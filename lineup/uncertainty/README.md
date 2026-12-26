@@ -1,6 +1,6 @@
 # 타순 실험: 불확실성
 
-- [최선·최악 타순](타순-실험-최선-최악.md)의 차이와 [선수 실력 분산](타순-실험-실력-분산.md)과의 상관이 표본에 따라 얼마나 흔들리는지 본 결과다(2026-12-26, 모델 기준). [타순 실험](타순-실험.md)의 세부 실험이다.
+- [최선·최악 타순](../extremes/README.md)의 차이와 [선수 실력 분산](../dispersion/README.md)과의 상관이 표본에 따라 얼마나 흔들리는지 본 결과다(2026-12-26, 모델 기준). [타순 실험](../타순-실험.md)의 세부 실험이다.
 
 ## 흔들리는 곳
 
@@ -25,7 +25,7 @@
 | 한화 | 0.120 | [0.043, 0.203] | 100.0% |
 | LG | 0.118 | [0.055, 0.190] | 100.0% |
 
-[구단별 최선 - 최악 차이와 95% 구간](../charts/lineup-gap-interval.vl.json)
+[구단별 최선 - 최악 차이와 95% 구간](../../charts/lineup-gap-interval.vl.json)
 
 - 10개 구단 모두 구간이 0보다 크다. 한 시즌 표본의 흔들림을 넣어도 타순은 경기당 0.04점 이상의 차이를 낸다.
 - 구간 폭은 ±0.06\~0.09점으로, 구단 사이의 차이(0.118\~0.210)보다 크다. 구단끼리의 순서는 표본으로 쉽게 바뀐다. 차이가 가장 큰 삼성의 구간 아래 끝(0.134)도 LG·한화·롯데·키움의 점 추정(0.118\~0.122)보다 0.01 남짓 높을 뿐이다.
@@ -60,5 +60,5 @@
 
 ## 자료
 
-- 결과 표: [data/uncertainty-lineup-gap.csv](../data/uncertainty-lineup-gap.csv), [data/uncertainty-dispersion-corr.csv](../data/uncertainty-dispersion-corr.csv)
+- 결과 표: [data/uncertainty-lineup-gap.csv](../../data/uncertainty-lineup-gap.csv), [data/uncertainty-dispersion-corr.csv](../../data/uncertainty-dispersion-corr.csv)
 - 스크립트: `analysis/uncertainty.py`(통계 함수는 `analysis/stats.py`)

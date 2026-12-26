@@ -1,14 +1,14 @@
 # 타순 실험: 선수별 주루를 넣은 최선·최악 타순
 
-- [타순 실험](타순-실험-최선-최악.md)과 같은 KBO 2025 구단별 아홉 타자에게 2025 문자중계에서 뽑은 선수별 주루값을 넣고 최선·최악 타순을 다시 찾은 결과다(2026-12-26, 모델 기준).
+- [타순 실험](../extremes/README.md)과 같은 KBO 2025 구단별 아홉 타자에게 2025 문자중계에서 뽑은 선수별 주루값을 넣고 최선·최악 타순을 다시 찾은 결과다(2026-12-26, 모델 기준).
 - 질문: 선수별 주루를 넣으면 최선·최악의 차이와 타순이 어떻게 바뀌는가. 모든 선수에게 같은 주루값을 주고 찾은 타순은 얼마나 손해인가.
 
 ## 설정
 
 - 모델: sit-val-core. 선수별 주루를 넣은 계산은 `calculateIndividualLineup`(타자·주자 누구인지 구분), 탐색은 sit-val 커밋 `ccc1384`의 정확 탐색(아직 릴리스 전)이다.
-- 선수와 타격 능력: [타순 실험](타순-실험-최선-최악.md)과 같다([표](../data/kbo-2025-lineup-players.csv)).
+- 선수와 타격 능력: [타순 실험](../extremes/README.md)과 같다([표](../../data/kbo-2025-lineup-players.csv)).
 - 주루 조건 세 가지
-  - sit-val 기본값: [타순 실험](타순-실험-최선-최악.md)의 결과
+  - sit-val 기본값: [타순 실험](../extremes/README.md)의 결과
   - KBO 2025 리그 공통: 문자중계에서 뽑은 리그 전체 값을 모든 선수에게 같이 준다.
   - 선수별: 같은 문자중계에서 선수마다 뽑은 값. 폭투와 병살 가능 땅볼은 리그 공통값이다.
 - 시즌 환산: 경기당 차이 × 144경기
@@ -105,7 +105,7 @@
 - 한화
   - 최선: 최재훈 / 문현빈 / 노시환 / 채은성 / 하주석 / 이진영 / 황영묵 / 김태연 / 손아섭
   - 최악: 김태연 / 하주석 / 손아섭 / 황영묵 / 이진영 / 문현빈 / 노시환 / 채은성 / 최재훈
-- 리그 공통 주루로 찾은 최선 타순은 [결과 표](../data/kbo-2025-lineup-runner.csv)의 `common_best_order`에 있다.
+- 리그 공통 주루로 찾은 최선 타순은 [결과 표](../../data/kbo-2025-lineup-runner.csv)의 `common_best_order`에 있다.
 
 ## 탐색 방법 확인
 
@@ -123,6 +123,6 @@
 
 ## 자료
 
-- 결과 표: [data/kbo-2025-lineup-runner.csv](../data/kbo-2025-lineup-runner.csv)
-- 주루값: [data/kbo-2025-runner-league.json](../data/kbo-2025-runner-league.json)(리그 공통), [data/kbo-2025-runner-players.csv](../data/kbo-2025-runner-players.csv)(선수별 기회·횟수·값)
+- 결과 표: [data/kbo-2025-lineup-runner.csv](../../data/kbo-2025-lineup-runner.csv)
+- 주루값: [data/kbo-2025-runner-league.json](../../data/kbo-2025-runner-league.json)(리그 공통), [data/kbo-2025-runner-players.csv](../../data/kbo-2025-runner-players.csv)(선수별 기회·횟수·값)
 - 스크립트: `analysis/runner-profiles.py`(주루값), `analysis/lineup-runner.py`(계산은 `analysis/sitval/lineup-runner.mjs`)

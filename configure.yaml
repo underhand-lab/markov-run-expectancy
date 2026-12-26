@@ -24,6 +24,5 @@ nav:
   folders:                   # README 없는 폴더의 표시 이름
     bunt: 번트 실험
     lineup: 타순 실험
-    scale: 생산성 배율
     appendix: 부록
-  order: [bunt, lineup, appendix]  # 폴더 순서. 적지 않은 폴더는 뒤에 이름순
+  order: [bunt, lineup, appendix, ops, extremes, runner, dispersion, uncertainty, scale]  # 폴더 순서. 적지 않은 폴더는 뒤에 이름순
