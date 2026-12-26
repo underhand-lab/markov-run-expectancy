@@ -1,0 +1,82 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "height": 260,
+  "data": {
+    "url": "../data/kbo-2025-lineup-dispersion.csv"
+  },
+  "transform": [
+    {
+      "fold": [
+        "diff_default",
+        "diff_common",
+        "diff_player"
+      ],
+      "as": [
+        "run",
+        "diff"
+      ]
+    },
+    {
+      "calculate": "datum.run == 'diff_default' ? '기본값 주루' : datum.run == 'diff_common' ? '리그 공통 주루' : datum.run == 'diff_player' ? '선수별 주루' : ''",
+      "as": "주루"
+    }
+  ],
+  "mark": {
+    "type": "bar",
+    "tooltip": true
+  },
+  "encoding": {
+    "x": {
+      "field": "team",
+      "type": "nominal",
+      "title": "구단(실력 표준편차 큰 순)",
+      "sort": {
+        "field": "solo_sd",
+        "order": "descending"
+      },
+      "axis": {
+        "labelAngle": 0
+      }
+    },
+    "xOffset": {
+      "field": "주루",
+      "sort": [
+        "기본값 주루",
+        "리그 공통 주루",
+        "선수별 주루"
+      ]
+    },
+    "y": {
+      "field": "diff",
+      "type": "quantitative",
+      "title": "최선 - 최악(점)"
+    },
+    "color": {
+      "field": "주루",
+      "type": "nominal",
+      "sort": [
+        "기본값 주루",
+        "리그 공통 주루",
+        "선수별 주루"
+      ],
+      "title": null,
+      "legend": {
+        "orient": "bottom"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "team",
+        "title": "구단"
+      },
+      {
+        "field": "주루"
+      },
+      {
+        "field": "diff",
+        "title": "최선 - 최악",
+        "format": ".3f"
+      }
+    ]
+  }
+}

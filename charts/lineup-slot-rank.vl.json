@@ -1,0 +1,150 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "height": 280,
+  "data": {
+    "url": "../data/kbo-2025-lineup-rank.csv"
+  },
+  "transform": [
+    {
+      "aggregate": [
+        {
+          "op": "mean",
+          "field": "rank",
+          "as": "mean"
+        },
+        {
+          "op": "min",
+          "field": "rank",
+          "as": "min"
+        },
+        {
+          "op": "max",
+          "field": "rank",
+          "as": "max"
+        }
+      ],
+      "groupby": [
+        "kind",
+        "slot"
+      ]
+    },
+    {
+      "calculate": "datum.kind == 'best' ? '최선 타순' : '최악 타순'",
+      "as": "타순"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "slot",
+      "type": "ordinal",
+      "title": "타순",
+      "axis": {
+        "labelExpr": "datum.value + '번'",
+        "labelAngle": 0
+      }
+    },
+    "color": {
+      "field": "타순",
+      "type": "nominal",
+      "title": null,
+      "legend": {
+        "orient": "bottom"
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "area",
+        "opacity": 0.15
+      },
+      "encoding": {
+        "y": {
+          "field": "min",
+          "type": "quantitative",
+          "title": "팀 내 생산성 순위(선: 평균, 띠: 10개 구단 범위)",
+          "scale": {
+            "domain": [
+              1,
+              9
+            ],
+            "reverse": true
+          },
+          "axis": {
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        "y2": {
+          "field": "max"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "point": true,
+        "strokeWidth": 2,
+        "tooltip": true
+      },
+      "encoding": {
+        "y": {
+          "field": "mean",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              1,
+              9
+            ],
+            "reverse": true
+          },
+          "axis": {
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "타순"
+          },
+          {
+            "field": "slot",
+            "title": "자리"
+          },
+          {
+            "field": "mean",
+            "title": "평균 순위",
+            "format": ".1f"
+          },
+          {
+            "field": "min",
+            "title": "최고"
+          },
+          {
+            "field": "max",
+            "title": "최저"
+          }
+        ]
+      }
+    }
+  ]
+}

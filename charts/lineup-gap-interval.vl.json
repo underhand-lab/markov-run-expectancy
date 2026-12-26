@@ -1,0 +1,98 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "../data/uncertainty-lineup-gap.csv"
+  },
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "x": 0
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          5,
+          4
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 3,
+        "opacity": 0.45
+      },
+      "encoding": {
+        "x": {
+          "field": "lo",
+          "type": "quantitative",
+          "title": "최선 - 최악(점, 경기당)",
+          "scale": {
+            "zero": true
+          }
+        },
+        "x2": {
+          "field": "hi"
+        },
+        "y": {
+          "field": "team",
+          "type": "nominal",
+          "sort": null,
+          "title": null
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 70,
+        "opacity": 1,
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "diff",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "team",
+          "type": "nominal",
+          "sort": null,
+          "title": null
+        },
+        "tooltip": [
+          {
+            "field": "team",
+            "title": "항목"
+          },
+          {
+            "field": "diff",
+            "title": "추정값",
+            "format": ".3f"
+          },
+          {
+            "field": "lo",
+            "title": "95% 구간 아래",
+            "format": ".3f"
+          },
+          {
+            "field": "hi",
+            "title": "95% 구간 위",
+            "format": ".3f"
+          }
+        ]
+      }
+    }
+  ]
+}
