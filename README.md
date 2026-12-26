@@ -33,6 +33,8 @@
 | [data/kbo-2025-runner-league.json](data/kbo-2025-runner-league.json) | KBO 2025 리그 공통 주루값(sit-val RunnerStats 항목) | 네이버 스포츠 문자중계로 집계 |
 | [data/kbo-2025-runner-players.csv](data/kbo-2025-runner-players.csv) | KBO 2025 선수별 주루 기회·횟수와 축소 추정한 주루값 | 네이버 스포츠 문자중계로 집계 |
 | [data/kbo-2025-lineup-runner.csv](data/kbo-2025-lineup-runner.csv) | 타순 실험(선수별 주루) 결과: 리그 공통·선수별 주루의 최선·최악 타순, 이전 탐색(v0.1.1) 결과, 맞바꾸기 확인 | 모델 계산 |
+| [data/kbo-2025-lineup-dispersion.csv](data/kbo-2025-lineup-dispersion.csv) | 타순 실험: 구단별 선수 실력 분산(실력·출루율·장타율 표준편차)과 최선·최악 차이 | 모델 계산 |
+| [data/kbo-2025-player-solo-re.csv](data/kbo-2025-player-solo-re.csv) | 타순 실험의 선수 실력: 그 선수 9명 타선의 9이닝 기대 득점 | 모델 계산 |
 
 - 실제 기대 득점은 1\~8회와 9회 초의 타석만 썼다(끝내기와 연장 승부치기 제외). 3아웃으로 끝나지 않은 이닝도 뺐다.
 - 모델 입력에서 몸에 맞는 공은 볼넷에, 실책 출루는 아웃에 넣고 희생번트는 뺐다.
@@ -62,5 +64,6 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 | `lineup-extremes.py` | 타순 실험: 구단별 9! 타순 전수 계산(구단당 약 2분). 결과를 `data/`에 저장 | `data/`의 선수 표, sit-val |
 | `runner-profiles.py` | 타순 실험(선수별 주루): 문자중계에서 리그·선수별 주루값을 뽑아 `data/`에 저장 | `work/kbo-relay/`의 2025 문자중계(공개하지 않음) |
 | `lineup-runner.py` | 타순 실험(선수별 주루): 구단별 최선·최악 타순. `SITVAL_CORE`로 sit-val `ccc1384` 이후 번들을 넘긴다 | 위 주루값, sit-val |
+| `lineup-dispersion.py` | 타순 실험: 구단별 선수 실력 분산과 최선·최악 차이 비교 | 위 두 타순 결과, sit-val |
 
 - 2026-12-23의 번트 실험(KBO 2025 입력, 9인 타순에서 5·6번 타자만 바꾼 비교)은 스크립트가 남아 있지 않다. 설계는 [번트 실험: 처음 실험](appendix/번트-실험-초기.md)에 있다. 다시 돌리려면 `sitval/run.mjs`를 타자별 능력을 받도록 고쳐야 한다.
