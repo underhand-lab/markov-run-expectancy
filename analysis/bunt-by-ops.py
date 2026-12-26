@@ -41,7 +41,7 @@ def run(scales):
 
 R = run(SCALES)
 R.round(4).to_csv(DATA / 'bunt-by-ops.csv', index=False)
-run(FINE)[['env', 'k', 'ops', 'swing_re', 'swing_score', 'actual_d_re', 'actual_d_score', 'success_d_re', 'success_d_score']] \
+run(FINE)[['env', 'env_ops', 'k', 'ops', 'swing_re', 'swing_score', 'actual_d_re', 'actual_d_score', 'success_d_re', 'success_d_score']] \
     .round(4).to_csv(DATA / 'bunt-by-ops-fine.csv', index=False)
 
 for env, g in R.groupby('env', sort=False):
