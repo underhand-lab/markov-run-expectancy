@@ -14,6 +14,7 @@
 - [타순 실험](lineup/타순-실험.md): KBO 2025 10개 구단의 최선·최악 타순(9! 전수 계산)
 - [타순 실험: 선수별 주루](lineup/타순-실험-선수별-주루.md): 2025 문자중계에서 뽑은 선수별 주루값을 넣은 최선·최악 타순
 - [타순 실험: 생산성 배율](lineup/타순-실험-생산성-배율.md): 삼성 2025 아홉 타자의 생산성을 ×0.25\~×4로 바꿨을 때 최선·최악 타순이 바뀌는가
+- [타순 실험: 리그 환경 기준 생산성 배율](lineup/타순-실험-리그-기준-배율.md): 같은 실험을 리그 평균 수준(×1)에서 출발해 본 것
 - 부록(2026-12-26까지의 기록을 그대로 옮김)
   - [모델과 가설](appendix/모델과-가설.md), [모델 검증](appendix/모델-검증.md)
   - [번트 실험: 처음 실험](appendix/번트-실험-초기.md), [데이터 검증](appendix/번트-실험-초기-데이터-검증.md)
@@ -38,6 +39,7 @@
 | [data/kbo-2025-runner-players.csv](data/kbo-2025-runner-players.csv) | KBO 2025 선수별 주루 기회·횟수와 축소 추정한 주루값 | 네이버 스포츠 문자중계로 집계 |
 | [data/kbo-2025-lineup-rank.csv](data/kbo-2025-lineup-rank.csv), [data/kbo-2025-player-solo-default.csv](data/kbo-2025-player-solo-default.csv) | 타순 실험: 최선·최악 타순의 자리별 선수와 팀 내 생산성 순위, 선수 실력(sit-val 기본 주루) | 모델 계산 |
 | [data/samsung-2025-lineup-scale.csv](data/samsung-2025-lineup-scale.csv), [data/samsung-2025-lineup-scale-players.csv](data/samsung-2025-lineup-scale-players.csv) | 타순 실험(생산성 배율): 배율별 최선·최악 타순과 선수 순위 | 모델 계산 |
+| [data/samsung-2025-lineup-scale-league.csv](data/samsung-2025-lineup-scale-league.csv), [data/samsung-2025-lineup-scale-players-league.csv](data/samsung-2025-lineup-scale-players-league.csv) | 타순 실험(리그 환경 기준 생산성 배율): 같은 표, 리그 평균 수준을 ×1로 | 모델 계산 |
 | [data/kbo-2025-lineup-runner.csv](data/kbo-2025-lineup-runner.csv) | 타순 실험(선수별 주루) 결과: 리그 공통·선수별 주루의 최선·최악 타순, 이전 탐색(v0.1.1) 결과, 맞바꾸기 확인 | 모델 계산 |
 | [data/kbo-2025-lineup-dispersion.csv](data/kbo-2025-lineup-dispersion.csv) | 타순 실험: 구단별 선수 실력 분산(실력·출루율·장타율 표준편차, 실력 엔트로피·유효 선수 수)과 최선·최악 차이 | 모델 계산 |
 | [data/kbo-2025-player-solo-re.csv](data/kbo-2025-player-solo-re.csv) | 타순 실험의 선수 실력: 그 선수 9명 타선의 9이닝 기대 득점 | 모델 계산 |
@@ -71,7 +73,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 | `lineup-extremes.py` | 타순 실험: 구단별 9! 타순 전수 계산(구단당 약 2분). 결과를 `data/`에 저장 | `data/`의 선수 표, sit-val |
 | `runner-profiles.py` | 타순 실험(선수별 주루): 문자중계에서 리그·선수별 주루값을 뽑아 `data/`에 저장 | `work/kbo-relay/`의 2025 문자중계(공개하지 않음) |
 | `lineup-rank.py` | 타순 실험: 최선·최악 타순에 팀 내 생산성 순위를 붙이고 자리별 평균을 낸다 | `data/`의 선수 능력과 최선·최악 타순, sit-val |
-| `lineup-scale.py` | 타순 실험(생산성 배율): 삼성 9명의 생산성 배율별 최선·최악 타순 | `data/`의 선수 능력, sit-val |
+| `lineup-scale.py [league]` | 타순 실험(생산성 배율): 삼성 9명의 생산성 배율별 최선·최악 타순. `league`를 주면 리그 평균 수준을 ×1로 둔다 | `data/`의 선수 능력, sit-val |
 | `lineup-runner.py` | 타순 실험(선수별 주루): 구단별 최선·최악 타순. `SITVAL_CORE`로 sit-val `ccc1384` 이후 번들을 넘긴다 | 위 주루값, sit-val |
 | `lineup-dispersion.py` | 타순 실험: 구단별 선수 실력 분산과 최선·최악 차이 비교 | 위 두 타순 결과, sit-val |
 
