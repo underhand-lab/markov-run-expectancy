@@ -1,6 +1,7 @@
 // 타순 실험: 9명의 타순 362,880가지를 모두 계산해 9이닝 기대 득점이 가장 높은 타순과 가장 낮은 타순을 찾는다.
 // 비교용으로 sit-val 앱의 타순 찾기(optimizeLineup, 공통 주루)의 결과도 함께 낸다.
 // 입력 JSON: {runner, teams: [{team, players: [{name, ability}]}]}  (players 순서 = 기준 타순)
+// skip_app: true면 앱 타순 찾기 비교를 건너뛴다(app_* 값이 null).
 import { readFileSync } from 'node:fs';
 import { createOrderEvaluator, optimizeLineup } from '@underhand-lab/sit-val-core';
 
@@ -31,7 +32,8 @@ for (const t of inp.teams) {
   }
   const sorted = Array.from(values).sort((a, b) => a - b);
   const app = (goal) => optimizeLineup(lineup, inp.runner, goal);
-  const appBest = app('best'), appWorst = app('worst');
+  const none = { foundRE: null, order: [] };
+  const appBest = inp.skip_app ? none : app('best'), appWorst = inp.skip_app ? none : app('worst');
   out.push({
     team: t.team, n,
     base: evaluate([0, 1, 2, 3, 4, 5, 6, 7, 8]),

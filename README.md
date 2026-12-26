@@ -15,6 +15,7 @@
 - [타순 실험: 선수별 주루](lineup/타순-실험-선수별-주루.md): 2025 문자중계에서 뽑은 선수별 주루값을 넣은 최선·최악 타순
 - [타순 실험: 생산성 배율](lineup/타순-실험-생산성-배율.md): 삼성 2025 아홉 타자의 생산성을 ×0.25\~×4로 바꿨을 때 최선·최악 타순이 바뀌는가
 - [타순 실험: 리그 환경 기준 생산성 배율](lineup/타순-실험-리그-기준-배율.md): 같은 실험을 리그 평균 수준(×1)에서 출발해 본 것
+- [타순 실험: 리그 환경 기준 생산성 배율(10개 구단 평균)](lineup/타순-실험-리그-기준-배율-전체-구단.md): 같은 실험을 10개 구단 모두에 하고 타순 자리별 순위를 평균한 것
 - 부록(2026-12-26까지의 기록을 그대로 옮김)
   - [모델과 가설](appendix/모델과-가설.md), [모델 검증](appendix/모델-검증.md)
   - [번트 실험: 처음 실험](appendix/번트-실험-초기.md), [데이터 검증](appendix/번트-실험-초기-데이터-검증.md)
@@ -40,9 +41,13 @@
 | [data/kbo-2025-lineup-rank.csv](data/kbo-2025-lineup-rank.csv), [data/kbo-2025-player-solo-default.csv](data/kbo-2025-player-solo-default.csv) | 타순 실험: 최선·최악 타순의 자리별 선수와 팀 내 생산성 순위, 선수 실력(sit-val 기본 주루) | 모델 계산 |
 | [data/samsung-2025-lineup-scale.csv](data/samsung-2025-lineup-scale.csv), [data/samsung-2025-lineup-scale-players.csv](data/samsung-2025-lineup-scale-players.csv) | 타순 실험(생산성 배율): 배율별 최선·최악 타순과 선수 순위 | 모델 계산 |
 | [data/samsung-2025-lineup-scale-league.csv](data/samsung-2025-lineup-scale-league.csv), [data/samsung-2025-lineup-scale-players-league.csv](data/samsung-2025-lineup-scale-players-league.csv) | 타순 실험(리그 환경 기준 생산성 배율): 같은 표, 리그 평균 수준을 ×1로 | 모델 계산 |
+| [data/kbo-2025-lineup-scale-league.csv](data/kbo-2025-lineup-scale-league.csv), [data/kbo-2025-lineup-scale-league-rank.csv](data/kbo-2025-lineup-scale-league-rank.csv) | 타순 실험(리그 환경 기준 생산성 배율, 10개 구단): 구단·배율별 최선·최악 타순과 자리별 생산성 순위 | 모델 계산 |
 | [data/kbo-2025-lineup-runner.csv](data/kbo-2025-lineup-runner.csv) | 타순 실험(선수별 주루) 결과: 리그 공통·선수별 주루의 최선·최악 타순, 이전 탐색(v0.1.1) 결과, 맞바꾸기 확인 | 모델 계산 |
 | [data/kbo-2025-lineup-dispersion.csv](data/kbo-2025-lineup-dispersion.csv) | 타순 실험: 구단별 선수 실력 분산(실력·출루율·장타율 표준편차, 실력 엔트로피·유효 선수 수)과 최선·최악 차이 | 모델 계산 |
 | [data/kbo-2025-player-solo-re.csv](data/kbo-2025-player-solo-re.csv) | 타순 실험의 선수 실력: 그 선수 9명 타선의 9이닝 기대 득점 | 모델 계산 |
+| [data/uncertainty-bunt.csv](data/uncertainty-bunt.csv), [data/uncertainty-bunt-breakeven.csv](data/uncertainty-bunt-breakeven.csv), [data/sensitivity-bunt.csv](data/sensitivity-bunt.csv) | 번트 실험의 95% 구간(번트 결과 분포 재표집)과 손익이 바뀌는 OPS의 민감도(주루, 땅볼 비중) | 모델 계산 |
+| [data/uncertainty-lineup-gap.csv](data/uncertainty-lineup-gap.csv), [data/uncertainty-dispersion-corr.csv](data/uncertainty-dispersion-corr.csv) | 타순 실험의 최선 - 최악 차이 95% 구간(선수 타석 재표집), 실력 분산과의 상관 구간·p값·Holm 보정 | 모델 계산 |
+| [data/datapackage.json](data/datapackage.json) | 위 파일들의 열 설명([Frictionless Data Package](https://specs.frictionlessdata.io/data-package/) 형식) | |
 
 - 실제 기대 득점은 1\~8회와 9회 초의 타석만 썼다(끝내기와 연장 승부치기 제외). 3아웃으로 끝나지 않은 이닝도 뺐다.
 - 모델 입력에서 몸에 맞는 공은 볼넷에, 실책 출루는 아웃에 넣고 희생번트는 뺐다.
@@ -76,5 +81,10 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 | `lineup-scale.py [league]` | 타순 실험(생산성 배율): 삼성 9명의 생산성 배율별 최선·최악 타순. `league`를 주면 리그 평균 수준을 ×1로 둔다 | `data/`의 선수 능력, sit-val |
 | `lineup-runner.py` | 타순 실험(선수별 주루): 구단별 최선·최악 타순. `SITVAL_CORE`로 sit-val `ccc1384` 이후 번들을 넘긴다 | 위 주루값, sit-val |
 | `lineup-dispersion.py` | 타순 실험: 구단별 선수 실력 분산과 최선·최악 차이 비교 | 위 두 타순 결과, sit-val |
+| `lineup-scale-league.py` | 타순 실험(리그 환경 기준 생산성 배율, 10개 구단): 구단 10개 × 배율 5개의 9! 전수 계산(6코어에서 1시간 남짓) | `data/`의 선수 능력, sit-val |
+| `uncertainty.py` | 번트·타순 실험의 신뢰구간, 민감도, 상관 검정과 비교 횟수 보정(2분 남짓, 난수 시드 고정) | `data/`의 표, sit-val |
+| `check-reproduce.py [기준 커밋]` | 재현 검사: `data/`의 CSV를 기준 커밋(기본 `HEAD`)의 것과 비교하고 `datapackage.json`의 열 설명을 확인한다 | git |
 
+- 공통 코드: `stats.py`(신뢰구간, 순위 상관, 순열 검정, Holm 보정, 다항 재표집. 난수 시드 고정), `figures.py`(문서의 `python run` 그림이 쓰는 번트 손익 그림과 구간 그림).
+- 재현 검사: `.github/workflows/reproduce.yml`이 `analysis/`나 `data/`가 바뀐 push마다 빠른 계산(번트, 순위, 분산, 불확실성)을 다시 돌려 `check-reproduce.py`로 커밋된 표와 비교한다. 허용 오차는 결정적 계산 1e-4, 재표집 구간 0.01이다. 타순 전수 탐색까지 다시 돌리려면 Actions에서 `full`을 켜고 수동 실행한다(2시간 안팎). 기록실·문자중계·Retrosheet 원본이 필요한 스크립트와 `lineup-runner.py`는 돌리지 않는다.
 - 2026-12-23의 번트 실험(KBO 2025 입력, 9인 타순에서 5·6번 타자만 바꾼 비교)은 스크립트가 남아 있지 않다. 설계는 [번트 실험: 처음 실험](appendix/번트-실험-초기.md)에 있다. 다시 돌리려면 `sitval/run.mjs`를 타자별 능력을 받도록 고쳐야 한다.
