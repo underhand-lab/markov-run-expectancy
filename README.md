@@ -48,20 +48,19 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 - sit-val 엔진을 쓰는 스크립트는 node와 npm이 필요하다. 엔진 버전은 `sitval/package.json`에 고정돼 있다(지금 v0.1.1). 처음 실행할 때 `sitval/`에서 `npm install`을 자동으로 한다. 버전을 올리려면 `sitval/package.json`의 릴리스 주소를 바꾼다.
 - 내려받은 원본(Retrosheet)은 `analysis/work/`(git 제외)에 쌓인다. 다른 곳을 쓰려면 `ANALYSIS_WORK` 환경 변수로 경로를 준다.
+- KBO 기록실 기록과 네이버 스포츠 문자중계는 원본과 받는 스크립트를 공개하지 않는다. 그 자료로 만든 표(`data/`의 팀 타격, 선수 표, 주루값)만 두며, 분석 스크립트는 이 표에서 다시 돌릴 수 있다. 주루값을 새로 뽑는 `runner-profiles.py`만 문자중계 원본이 있어야 한다.
 
 | 스크립트 | 하는 일 | 필요한 원본 |
 | --- | --- | --- |
 | `fetch/fetch-retrosheet.py 1990 2026` | Retrosheet 연도별 타석 기록(약 270MB) | 없음 |
 | `build-retrosheet-pa.py 1990 2026` | 아래 스크립트의 입력(`work/retrosheet/pa.pkl`) 생성 | Retrosheet |
-| `fetch/fetch-kbo-team-batting.py 2025` | KBO 팀 타격 기록 → `data/`에 바로 저장 | 없음 |
 | `re24-vs-sitval.py 2024 2025` | 부록 모델 검증: MLB 실제 RE24와 sit-val 모델 RE24 비교. 결과 표를 `data/`에 저장 | Retrosheet, sit-val |
 | `bunt-outcome-re.py` | 부록 번트 처음 실험: 번트 결과 분포를 넣은 재계산 | Retrosheet, `data/`의 RE24 표 |
 | `markov-kbo-re24.py [땅볼 비율]` | 부록 모델 검증: KBO 2025 입력 모델 RE24와 타석당 득점 | sit-val |
 | `bunt-by-batting-average.py` | 번트 실험: 환경·타율별 번트 손익. 결과를 `data/`에 저장 | `data/`의 리그 합계와 번트 결과 분포, sit-val |
 | `mlb-bunt-outcomes.py` | 번트 실험의 MLB 번트 타구 결과 분포 → `data/` | Retrosheet |
-| `fetch/fetch-kbo-pitchers.py 2025 2025 hitter` | KBO 기록실 선수 타자 기록 → `work/kbo-hitters/` | 없음 |
-| `lineup-extremes.py` | 타순 실험: 구단별 9! 타순 전수 계산(구단당 약 2분). 결과를 `data/`에 저장 | KBO 선수 타자 기록, sit-val |
-| `runner-profiles.py` | 타순 실험(선수별 주루): 문자중계에서 리그·선수별 주루값을 뽑아 `data/`에 저장 | `work/kbo-relay/`의 2025 문자중계(받는 스크립트는 아직 없음) |
+| `lineup-extremes.py` | 타순 실험: 구단별 9! 타순 전수 계산(구단당 약 2분). 결과를 `data/`에 저장 | `data/`의 선수 표, sit-val |
+| `runner-profiles.py` | 타순 실험(선수별 주루): 문자중계에서 리그·선수별 주루값을 뽑아 `data/`에 저장 | `work/kbo-relay/`의 2025 문자중계(공개하지 않음) |
 | `lineup-runner.py` | 타순 실험(선수별 주루): 구단별 최선·최악 타순. `SITVAL_CORE`로 sit-val `ccc1384` 이후 번들을 넘긴다 | 위 주루값, sit-val |
 
 - 2026-12-23의 번트 실험(KBO 2025 입력, 9인 타순에서 5·6번 타자만 바꾼 비교)은 스크립트가 남아 있지 않다. 설계는 [번트 실험: 처음 실험](appendix/번트-실험-초기.md)에 있다. 다시 돌리려면 `sitval/run.mjs`를 타자별 능력을 받도록 고쳐야 한다.
