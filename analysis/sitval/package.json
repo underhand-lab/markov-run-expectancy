@@ -1,0 +1,9 @@
+{
+  "name": "brain-sitval-runner",
+  "private": true,
+  "type": "module",
+  "description": "brain 분석 스크립트가 sit-val-core 엔진을 부르는 실행 도우미",
+  "dependencies": {
+    "@underhand-lab/sit-val-core": "https://github.com/underhand-lab/sit-val/releases/download/sit-val-core-v0.1.1/underhand-lab-sit-val-core-0.1.1.tgz"
+  }
+}
