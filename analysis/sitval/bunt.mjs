@@ -1,8 +1,11 @@
 // 번트 실험: 환경(리그)과 현재 타자의 타율에 따라 무사 1루 강공과 번트의 기대 득점·득점 확률을 비교한다.
-// 입력 JSON: {runner, envs: [{name, counts}|{name, from, target}], tiers: [타율...], outcomes: [{outs, runner_1b, runner_2b, runner_3b, runs, share}]}
+// 입력 JSON: {runner, envs: [{name, counts}|{name, from, target}], tiers: [타율...] 또는 scales: [배수...] + scale_base: 환경 이름,
+//             outcomes: [{outs, runner_1b, runner_2b, runner_3b, runs, share}]}
+// - tiers: 타율별 타자(그 환경 평균의 볼넷률·삼진률·안타 종류 비율을 지키고 타율만 바꿈)
+// - scales: scale_base 환경 평균 타자의 볼넷·안타 비율을 배수만큼 늘리거나 줄인 타자. 모든 환경에서 같은 타자다
 // - counts: 리그 타격 합계(bb, 1B, 2B, 3B, hr, so, go, fo)
 // - from·target: from 환경의 평균 타자에서 볼넷·안타 비율을 같은 배수로 늘리거나 줄여, 9이닝 기대 득점이 target이 되게 만든다
-// 타순: 1번 자리(현재 타자)만 타율별 타자, 나머지 8명은 그 환경의 평균 타자. 상태 가치는 이닝 끝까지의 값이다.
+// 타순: 1번 자리(현재 타자)만 타율별(배수별) 타자, 나머지 8명은 그 환경의 평균 타자. 상태 가치는 이닝 끝까지의 값이다.
 import { readFileSync } from 'node:fs';
 import { createOrderEvaluator } from '@underhand-lab/sit-val-core';
 import { solveInning, index } from './inning.mjs';
@@ -56,9 +59,12 @@ for (const e of inp.envs) {
   envs[e.name] = { ability };
   const runs9 = gameRuns(ability);
   const envAvg = sum(ability, HITS) / (1 - ability.bb);
-  for (const avg of inp.tiers) {
-    const t = tier(ability, avg);
-    if (!t) { results.push({ env: e.name, avg, error: '볼넷·삼진·안타 합이 1을 넘는다' }); continue; }
+  const levels = inp.scales
+    ? inp.scales.map((k) => ({ key: { k }, t: scale(envs[inp.scale_base].ability, k) }))
+    : inp.tiers.map((avg) => ({ key: { avg }, t: tier(ability, avg) }));
+  for (const { key, t } of levels) {
+    if (!t) { results.push({ env: e.name, ...key, error: '볼넷·삼진·안타 합이 1을 넘는다' }); continue; }
+    const tb = t['1B'] + 2 * t['2B'] + 3 * t['3B'] + 4 * t.hr;
     const { re, score } = solveInning([t, ...Array(8).fill(ability)], runner);
     const swing = index(0, 0, 1, 0, 0), success = index(1, 1, 0, 1, 0);
     let mixRE = 0, mixScore = 0;
@@ -69,7 +75,7 @@ for (const e of inp.envs) {
     }
     results.push({
       env: e.name, env_runs9: runs9, env_factor: factor, env_avg: envAvg, env_obp: ability.bb + sum(ability, HITS),
-      avg, obp: t.bb + sum(t, HITS),
+      ...key, avg: sum(t, HITS) / (1 - t.bb), obp: t.bb + sum(t, HITS), slg: tb / (1 - t.bb), ops: t.bb + sum(t, HITS) + tb / (1 - t.bb),
       swing_re: re[swing], swing_score: score[swing],
       success_re: re[success], success_score: score[success],
       actual_re: mixRE, actual_score: mixScore,
