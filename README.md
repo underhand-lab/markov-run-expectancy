@@ -12,6 +12,7 @@
 - [흡수 마르코프 연쇄 기대 득점 모델: 실험 결과](흡수-마르코프-연쇄-기대-득점-모델.md): 첫 화면. 실험 결과 요약
 - [번트 실험](bunt/번트-실험.md): 네 환경(KBO 2025, MLB 2025, 9이닝 10점, 9이닝 2점)과 현재 타자의 타율(.000\~.400)별 번트의 기대 득점·득점 확률 변화
 - [타순 실험](lineup/타순-실험.md): KBO 2025 10개 구단의 최선·최악 타순(9! 전수 계산)
+- [타순 실험: 선수별 주루](lineup/타순-실험-선수별-주루.md): 2025 문자중계에서 뽑은 선수별 주루값을 넣은 최선·최악 타순
 - 부록(2026-12-26까지의 기록을 그대로 옮김)
   - [모델과 가설](appendix/모델과-가설.md), [모델 검증](appendix/모델-검증.md)
   - [번트 실험: 처음 실험](appendix/번트-실험-초기.md), [데이터 검증](appendix/번트-실험-초기-데이터-검증.md)
@@ -29,6 +30,9 @@
 | [data/mlb-bunt-outcomes-2015-2026.csv](data/mlb-bunt-outcomes-2015-2026.csv) | MLB 2015\~2026 1\~8회 무사 1루 번트 타구 3,671개의 결과 상태(아웃, 주자, 득점) 분포 | Retrosheet 타석 기록으로 집계 |
 | [data/kbo-2025-lineup-players.csv](data/kbo-2025-lineup-players.csv) | 타순 실험에 쓴 KBO 2025 구단별 타석 상위 9명과 모델 입력 | [KBO 선수 타자 기록](https://www.koreabaseball.com/Record/Player/HitterBasic/Basic1.aspx) |
 | [data/kbo-2025-lineup-extremes.csv](data/kbo-2025-lineup-extremes.csv) | 타순 실험 결과: 구단별 최선·최악 타순과 9이닝 기대 득점, sit-val 앱 타순 찾기(v0.1.1) 결과 | 모델 계산 |
+| [data/kbo-2025-runner-league.json](data/kbo-2025-runner-league.json) | KBO 2025 리그 공통 주루값(sit-val RunnerStats 항목) | 네이버 스포츠 문자중계로 집계 |
+| [data/kbo-2025-runner-players.csv](data/kbo-2025-runner-players.csv) | KBO 2025 선수별 주루 기회·횟수와 축소 추정한 주루값 | 네이버 스포츠 문자중계로 집계 |
+| [data/kbo-2025-lineup-runner.csv](data/kbo-2025-lineup-runner.csv) | 타순 실험(선수별 주루) 결과: 리그 공통·선수별 주루의 최선·최악 타순, 이전 탐색(v0.1.1) 결과, 맞바꾸기 확인 | 모델 계산 |
 
 - 실제 기대 득점은 1\~8회와 9회 초의 타석만 썼다(끝내기와 연장 승부치기 제외). 3아웃으로 끝나지 않은 이닝도 뺐다.
 - 모델 입력에서 몸에 맞는 공은 볼넷에, 실책 출루는 아웃에 넣고 희생번트는 뺐다.
@@ -57,5 +61,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 | `mlb-bunt-outcomes.py` | 번트 실험의 MLB 번트 타구 결과 분포 → `data/` | Retrosheet |
 | `fetch/fetch-kbo-pitchers.py 2025 2025 hitter` | KBO 기록실 선수 타자 기록 → `work/kbo-hitters/` | 없음 |
 | `lineup-extremes.py` | 타순 실험: 구단별 9! 타순 전수 계산(구단당 약 2분). 결과를 `data/`에 저장 | KBO 선수 타자 기록, sit-val |
+| `runner-profiles.py` | 타순 실험(선수별 주루): 문자중계에서 리그·선수별 주루값을 뽑아 `data/`에 저장 | `work/kbo-relay/`의 2025 문자중계(받는 스크립트는 아직 없음) |
+| `lineup-runner.py` | 타순 실험(선수별 주루): 구단별 최선·최악 타순. `SITVAL_CORE`로 sit-val `ccc1384` 이후 번들을 넘긴다 | 위 주루값, sit-val |
 
 - 2026-12-23의 번트 실험(KBO 2025 입력, 9인 타순에서 5·6번 타자만 바꾼 비교)은 스크립트가 남아 있지 않다. 설계는 [번트 실험: 처음 실험](appendix/번트-실험-초기.md)에 있다. 다시 돌리려면 `sitval/run.mjs`를 타자별 능력을 받도록 고쳐야 한다.
