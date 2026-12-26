@@ -2,9 +2,12 @@
 사용: python lineup-dispersion.py  (먼저 lineup-extremes.py, lineup-runner.py)
 - 선수 실력: '그 선수 9명으로만 짠 타선'의 9이닝 기대 득점(KBO 2025 리그 공통 주루). 참고로 출루율·장타율도 쓴다.
 - 분산은 9명의 모표준편차로 적는다. 구단은 실력 표준편차가 큰 순서로 정렬한다.
+- 엔트로피: 9명의 실력을 합이 1인 몫으로 바꾼 분포의 섀넌 엔트로피(자연로그). 모두 같으면 ln 9다.
+  유효 선수 수 = e^엔트로피(모두 같으면 9). 작을수록 실력이 몇 명에게 쏠려 있다.
 - 입력: data/kbo-2025-lineup-players.csv, data/kbo-2025-runner-league.json, data/kbo-2025-lineup-extremes.csv, data/kbo-2025-lineup-runner.csv
 - 결과: data/kbo-2025-lineup-dispersion.csv(구단별), data/kbo-2025-player-solo-re.csv(선수별 실력)"""
 import json
+import numpy as np
 import pandas as pd
 from paths import DATA
 import sitval_engine as sv
@@ -20,8 +23,17 @@ P = P.merge(pd.DataFrame(sv.node('player-solo.mjs', {'runner': league, 'players'
 P[['team', 'name', 'player_id', 'PA', 'avg', 'obp', 'slg', 'solo']].round(4).to_csv(DATA / 'kbo-2025-player-solo-re.csv', index=False)
 
 sd = lambda x: x.std(ddof=0)
+
+
+def entropy(x):
+    p = x / x.sum()
+    return float(-(p * np.log(p)).sum())
+
+
 T = P.groupby('team').agg(solo_mean=('solo', 'mean'), solo_sd=('solo', sd), solo_max=('solo', 'max'), solo_min=('solo', 'min'),
-                          obp_sd=('obp', sd), slg_sd=('slg', sd))
+                          obp_sd=('obp', sd), slg_sd=('slg', sd), entropy=('solo', entropy))
+T['effective_n'] = np.exp(T.entropy)
+T['solo_cv'] = T.solo_sd / T.solo_mean
 ext = pd.read_csv(DATA / 'kbo-2025-lineup-extremes.csv').set_index('team')
 run = pd.read_csv(DATA / 'kbo-2025-lineup-runner.csv').set_index('team')
 T['diff_default'] = ext.best - ext.worst
@@ -38,7 +50,11 @@ for t, r in T.iterrows():
     print(f'| {t} | {r.solo_mean:.2f} | {r.solo_sd:.3f} | {r.solo_max:.2f}({top[t]}) | {r.solo_min:.2f}({low[t]}) | {r.obp_sd:.3f} | {r.slg_sd:.3f} | '
           f'{r.diff_default:.3f} | {r.diff_common:.3f} | {r.diff_player:.3f} |')
 print('\n상관(10개 구단, 피어슨 / 스피어만)')
-for x in ['solo_sd', 'obp_sd', 'slg_sd']:
+for x in ['solo_sd', 'solo_cv', 'entropy', 'obp_sd', 'slg_sd']:
     for y in ['diff_common', 'diff_player']:
         print(f'  {x} ~ {y}: {T[x].corr(T[y]):.2f} / {T[x].corr(T[y], method="spearman"):.2f}')
+print('\n| 구단 | 엔트로피 | 유효 선수 수 | 변동계수 | 차이(리그 공통) |')
+for t, r in T.sort_values('entropy').iterrows():
+    print(f'| {t} | {r.entropy:.4f} | {r.effective_n:.3f} | {r.solo_cv:.3f} | {r.diff_common:.3f} |')
+print('엔트로피 근사 ln9 - 변동계수²/2 와의 상관:', np.corrcoef(T.entropy, np.log(9) - T.solo_cv ** 2 / 2)[0, 1].round(4))
 print('\n차이(리그 공통) / 실력 표준편차:', (T.diff_common / T.solo_sd).round(3).to_dict())
