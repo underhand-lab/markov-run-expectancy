@@ -25,4 +25,4 @@ nav:
     bunt: 번트 실험
     lineup: 타순 실험
     appendix: 부록
-  order: [bunt, lineup, appendix, ops, extremes, runner, dispersion, uncertainty, scale]  # 폴더 순서. 적지 않은 폴더는 뒤에 이름순
+  order: [bunt, lineup, appendix, league, runs, extremes, runner, dispersion, uncertainty, scale]  # 폴더 순서. 적지 않은 폴더는 뒤에 이름순

@@ -18,7 +18,7 @@
       "width": 700,
       "height": 20,
       "data": {
-        "url": "../data/bunt-by-ops-fine.csv"
+        "url": "../data/bunt-league-fine.csv"
       },
       "transform": [
         {
@@ -77,7 +77,7 @@
             },
             {
               "data": {
-                "url": "../data/bunt-by-ops-fine.csv"
+                "url": "../data/bunt-league-fine.csv"
               },
               "transform": [
                 {
@@ -100,7 +100,7 @@
             },
             {
               "data": {
-                "url": "../data/bunt-by-ops-fine.csv"
+                "url": "../data/bunt-league-fine.csv"
               },
               "transform": [
                 {
@@ -130,7 +130,7 @@
                     "clear": false
                   },
                   "bind": {
-                    "legend": "click[event.item && event.item.datum && (event.item.datum.value == 'KBO 2025' || event.item.datum.value == 'MLB 2025' || event.item.datum.value == '고득점(9이닝 10점)' || event.item.datum.value == '저득점(9이닝 2점)')]"
+                    "legend": "click[event.item && event.item.datum && (event.item.datum.value == 'KBO 2025' || event.item.datum.value == 'MLB 2025')]"
                   },
                   "value": [
                     {
@@ -138,12 +138,6 @@
                     },
                     {
                       "env": "MLB 2025"
-                    },
-                    {
-                      "env": "고득점(9이닝 10점)"
-                    },
-                    {
-                      "env": "저득점(9이닝 2점)"
                     }
                   ]
                 }
@@ -166,9 +160,7 @@
                   "scale": {
                     "domain": [
                       "KBO 2025",
-                      "MLB 2025",
-                      "고득점(9이닝 10점)",
-                      "저득점(9이닝 2점)"
+                      "MLB 2025"
                     ]
                   },
                   "legend": {
@@ -180,7 +172,7 @@
             },
             {
               "data": {
-                "url": "../data/bunt-by-ops-env-average.csv"
+                "url": "../data/bunt-league-env-average.csv"
               },
               "transform": [
                 {
@@ -221,9 +213,7 @@
                   "scale": {
                     "domain": [
                       "KBO 2025",
-                      "MLB 2025",
-                      "고득점(9이닝 10점)",
-                      "저득점(9이닝 2점)"
+                      "MLB 2025"
                     ]
                   },
                   "legend": null
@@ -260,7 +250,7 @@
             },
             {
               "data": {
-                "url": "../data/bunt-by-ops-fine.csv"
+                "url": "../data/bunt-league-fine.csv"
               },
               "transform": [
                 {
@@ -300,9 +290,7 @@
                   "scale": {
                     "domain": [
                       "KBO 2025",
-                      "MLB 2025",
-                      "고득점(9이닝 10점)",
-                      "저득점(9이닝 2점)"
+                      "MLB 2025"
                     ]
                   },
                   "legend": null
@@ -351,7 +339,7 @@
             },
             {
               "data": {
-                "url": "../data/bunt-by-ops-fine.csv"
+                "url": "../data/bunt-league-fine.csv"
               },
               "transform": [
                 {
@@ -374,7 +362,7 @@
             },
             {
               "data": {
-                "url": "../data/bunt-by-ops-fine.csv"
+                "url": "../data/bunt-league-fine.csv"
               },
               "transform": [
                 {
@@ -410,9 +398,7 @@
                   "scale": {
                     "domain": [
                       "KBO 2025",
-                      "MLB 2025",
-                      "고득점(9이닝 10점)",
-                      "저득점(9이닝 2점)"
+                      "MLB 2025"
                     ]
                   },
                   "legend": {
@@ -424,7 +410,7 @@
             },
             {
               "data": {
-                "url": "../data/bunt-by-ops-env-average.csv"
+                "url": "../data/bunt-league-env-average.csv"
               },
               "transform": [
                 {
@@ -465,9 +451,7 @@
                   "scale": {
                     "domain": [
                       "KBO 2025",
-                      "MLB 2025",
-                      "고득점(9이닝 10점)",
-                      "저득점(9이닝 2점)"
+                      "MLB 2025"
                     ]
                   },
                   "legend": null
@@ -504,7 +488,7 @@
             },
             {
               "data": {
-                "url": "../data/bunt-by-ops-fine.csv"
+                "url": "../data/bunt-league-fine.csv"
               },
               "transform": [
                 {
@@ -544,9 +528,7 @@
                   "scale": {
                     "domain": [
                       "KBO 2025",
-                      "MLB 2025",
-                      "고득점(9이닝 10점)",
-                      "저득점(9이닝 2점)"
+                      "MLB 2025"
                     ]
                   },
                   "legend": null
@@ -574,7 +556,7 @@
         "step": 22
       },
       "data": {
-        "url": "../data/bunt-by-ops-fine.csv"
+        "url": "../data/bunt-league-fine.csv"
       },
       "transform": [
         {
@@ -654,9 +636,7 @@
           "type": "nominal",
           "sort": [
             "KBO 2025",
-            "MLB 2025",
-            "고득점(9이닝 10점)",
-            "저득점(9이닝 2점)"
+            "MLB 2025"
           ],
           "axis": null
         },

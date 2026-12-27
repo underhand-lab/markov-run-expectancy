@@ -1,0 +1,131 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "height": 300,
+  "data": {
+    "url": "../data/bunt-runs-breakeven.csv"
+  },
+  "transform": [
+    {
+      "calculate": "datum.actual_re",
+      "as": "번트 손익이 갈리는 OPS(기대 득점)"
+    },
+    {
+      "calculate": "datum.actual_score",
+      "as": "번트 손익이 갈리는 OPS(득점 확률)"
+    },
+    {
+      "calculate": "datum.env_ops",
+      "as": "환경 평균 타자 OPS"
+    },
+    {
+      "fold": [
+        "번트 손익이 갈리는 OPS(기대 득점)",
+        "번트 손익이 갈리는 OPS(득점 확률)",
+        "환경 평균 타자 OPS"
+      ],
+      "as": [
+        "항목",
+        "OPS"
+      ]
+    }
+  ],
+  "mark": {
+    "type": "line",
+    "strokeWidth": 2,
+    "point": {
+      "size": 60,
+      "filled": true
+    },
+    "tooltip": true
+  },
+  "encoding": {
+    "x": {
+      "field": "env_runs9",
+      "type": "quantitative",
+      "title": "환경의 9이닝 기대 득점",
+      "scale": {
+        "domain": [
+          1,
+          10
+        ]
+      },
+      "axis": {
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "format": "d",
+        "grid": false
+      }
+    },
+    "y": {
+      "field": "OPS",
+      "type": "quantitative",
+      "title": "OPS"
+    },
+    "color": {
+      "field": "항목",
+      "type": "nominal",
+      "title": null,
+      "scale": {
+        "domain": [
+          "번트 손익이 갈리는 OPS(기대 득점)",
+          "번트 손익이 갈리는 OPS(득점 확률)",
+          "환경 평균 타자 OPS"
+        ]
+      },
+      "legend": {
+        "orient": "bottom",
+        "columns": 1,
+        "labelLimit": 400
+      }
+    },
+    "strokeDash": {
+      "field": "항목",
+      "type": "nominal",
+      "scale": {
+        "domain": [
+          "번트 손익이 갈리는 OPS(기대 득점)",
+          "번트 손익이 갈리는 OPS(득점 확률)",
+          "환경 평균 타자 OPS"
+        ],
+        "range": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            5,
+            4
+          ]
+        ]
+      },
+      "legend": null
+    },
+    "tooltip": [
+      {
+        "field": "env",
+        "title": "환경"
+      },
+      {
+        "field": "항목"
+      },
+      {
+        "field": "OPS",
+        "format": ".3f"
+      }
+    ]
+  }
+}
