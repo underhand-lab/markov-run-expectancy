@@ -853,6 +853,11 @@
       "description": "KBO 선수 번호"
      },
      {
+      "name": "G",
+      "type": "integer",
+      "description": "출장 경기"
+     },
+     {
       "name": "PA",
       "type": "integer",
       "description": "2025 정규시즌 타석"
@@ -2291,7 +2296,7 @@
      {
       "name": "rule",
       "type": "string",
-      "description": "타순을 정한 규칙(pa: 타석수순, ops·obp·slg: 그 값 내림차순, best: 최선, worst: 최악, mean: 전체 순열의 평균)"
+      "description": "타순을 정한 규칙(pa: 타석수순, games: 경기수순(출장 경기 내림차순), ops·obp·slg: 그 값 내림차순, best: 최선, worst: 최악, mean: 전체 순열의 평균)"
      },
      {
       "name": "re9",
@@ -2438,6 +2443,11 @@
       "name": "loss_pa",
       "type": "number",
       "description": "타석수순의 최선 대비 손실"
+     },
+     {
+      "name": "loss_games",
+      "type": "number",
+      "description": "경기수순의 최선 대비 손실"
      },
      {
       "name": "loss_ops",
@@ -2661,12 +2671,12 @@
      {
       "name": "a",
       "type": "string",
-      "description": "앞 타순(best, ops)"
+      "description": "앞 타순(best, ops, games)"
      },
      {
       "name": "b",
       "type": "string",
-      "description": "뒤 타순(pa, ops)"
+      "description": "뒤 타순(pa, ops, games)"
      },
      {
       "name": "diff",

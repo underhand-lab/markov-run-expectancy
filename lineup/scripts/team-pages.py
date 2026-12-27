@@ -19,7 +19,7 @@ RUN, PR = read('kbo-2025-lineup-runner.csv').set_index('team'), read('kbo-2025-r
 GAP, ST = read('uncertainty-lineup-gap.csv').set_index('team'), read('lineup-stability.csv')
 SC, DI = read('kbo-2025-lineup-scale-league.csv'), read('kbo-2025-lineup-dispersion.csv').set_index('team')
 SL = read('lineup-slots.csv')
-RULES = [('best', '최선'), ('pa', '타석수순'), ('ops', 'OPS순'), ('obp', '출루율순'), ('slg', '장타율순'), ('mean', '전체 평균'), ('worst', '최악')]
+RULES = [('best', '최선'), ('pa', '타석수순'), ('games', '경기수순'), ('ops', 'OPS순'), ('obp', '출루율순'), ('slg', '장타율순'), ('mean', '전체 평균'), ('worst', '최악')]
 
 
 def table(head, rows):
@@ -40,7 +40,7 @@ def page(t):
     rank = SOLO[SOLO.team == t].set_index('name')
     ranked = lambda o: ' / '.join(f'{n}({rank["rank"][n]})' for n in o.split(' / '))
     b, d, r, g = B.loc[t], D.loc[t], RUN.loc[t], GAP.loc[t]
-    loss = B.xs('pa', level='rule').loss
+    loss, gloss = B.xs('pa', level='rule').loss, B.xs('games', level='rule').loss
     slots = SL[SL.team == t]
     top = lambda name: ', '.join(f'{x["name"]} {x.slot}번 {100 * x.share:.0f}%' for _, x in
                                  slots[slots.group == name].sort_values(['share', 'pa_rank'], ascending=[False, True]).head(3).iterrows())
@@ -59,13 +59,15 @@ def page(t):
     ['최선 - 최악(9이닝당)', f'{E["diff"][t]:.3f}점(144경기 환산 {E.diff_season[t]:.1f}점)', nth(E['diff'], t)],
     ['타석수순의 최선 대비 손실', f'{loss[t]:.3f}점(144경기 환산 {b.loss_season["pa"]:.1f}점)', nth(loss, t)],
     ['타석수순의 백분위', f'{b.percentile["pa"]:.1f}', nth(B.xs('pa', level='rule').percentile, t)],
+    ['경기수순의 최선 대비 손실', f'{gloss[t]:.3f}점(144경기 환산 {b.loss_season["games"]:.1f}점)', nth(gloss, t)],
+    ['경기수순의 백분위', f'{b.percentile["games"]:.1f}', nth(B.xs('games', level='rule').percentile, t)],
     ['최선에서 0.010점 이내인 타순', f'{d.near_010:,.0f}개({100 * d.near_010 / d.n:.3f}%)', nth(D.near_010, t)],
     ['선수 실력 표준편차', f'{DI.solo_sd[t]:.3f}점', nth(DI.solo_sd, t)]])}
 
 ## 선수
 
-{table(['타석수 순위', '선수', '타석', '타율', '출루율', '장타율', '생산성', '생산성 순위'], [
-    [i, x['name'], x.PA, f'{x.avg:.3f}', f'{x.obp:.3f}', f'{x.slg:.3f}', f'{rank.solo[x["name"]]:.2f}', rank['rank'][x['name']]] for i, (_, x) in enumerate(p.iterrows(), 1)])}
+{table(['타석수 순위', '선수', '경기', '타석', '타율', '출루율', '장타율', '생산성', '생산성 순위'], [
+    [i, x['name'], x.G, x.PA, f'{x.avg:.3f}', f'{x.obp:.3f}', f'{x.slg:.3f}', f'{rank.solo[x["name"]]:.2f}', rank['rank'][x['name']]] for i, (_, x) in enumerate(p.iterrows(), 1)])}
 
 - 생산성은 그 선수 9명으로만 짠 타선의 9이닝 기대 득점이다(기본 주루).
 
@@ -117,7 +119,7 @@ def page(t):
 {table(['차이', '원래 기록', '95% 구간', '부호가 뒤집힌 비율'], [
     ['최선 - 최악', signed(g['diff']), f'[{signed(g.lo)}, {signed(g.hi)}]', f'{100 * (1 - g.share_positive):.1f}%'],
     *[[label, signed(x['diff']), f'[{signed(x.lo)}, {signed(x.hi)}]', f'{100 * x.share_flipped:.1f}%'] for a, c, label in
-      [('best', 'pa', '최선 - 타석수순'), ('best', 'ops', '최선 - OPS순'), ('ops', 'pa', 'OPS순 - 타석수순')]
+      [('best', 'pa', '최선 - 타석수순'), ('best', 'ops', '최선 - OPS순'), ('ops', 'pa', 'OPS순 - 타석수순'), ('best', 'games', '최선 - 경기수순'), ('games', 'pa', '경기수순 - 타석수순')]
       for _, x in ST[(ST.team == t) & (ST.a == a) & (ST.b == c)].iterrows()]])}
 
 - 최선 - 최악은 500번, 나머지는 1,000번 다시 뽑았다.

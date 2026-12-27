@@ -2,7 +2,7 @@
 타석수순이 전체 분포의 어디에 있는지와 상·하위 타순에서 선수가 서는 자리를 구한다.
 사용: python lineup/scripts/distribution.py  (다른 작업이 없는 6코어에서 5~10분, 바쁘면 20분 안팎. --reuse를 주면 저장해 둔 전수 계산 값을 다시 쓴다)
 - 선수·능력·주루: lineup/scripts/extremes.py와 같다(타석 상위 9명, sit-val 기본 주루).
-- 비교 타순: 타석수순(pa), OPS·OBP·SLG 내림차순(ops, obp, slg), 최선·최악(best, worst), 전체 평균(mean). 동률은 선수 ID 오름차순이다.
+- 비교 타순: 타석수순(pa), 출장 경기가 많은 순서인 경기수순(games), OPS·OBP·SLG 내림차순(ops, obp, slg), 최선·최악(best, worst), 전체 평균(mean). 동률은 선수 ID 오름차순이다.
   - 선수 표의 obp·slg는 셋째 자리에서 반올림한 값이라 정렬에는 타석 결과 수로 다시 계산한 값을 쓴다.
   - 타수는 표에 없어서 반올림한 타율·장타율과 모두 맞는 희생플라이 수를 찾아 구한다. 후보가 여럿이면 가운데 값을 쓰되,
     어느 후보를 써도 정렬이 같은지 확인하고 다르면 멈춘다.
@@ -100,7 +100,7 @@ for t, g in teams.items():
         return dict(re9=x, loss=hi - x, loss_season=(hi - x) * 144, gain_vs_mean=x - mean,
                     percentile=100 * (below + 0.5 * tied) / N, range_position=100 * (x - lo) / (hi - lo) if hi - lo > TOL else np.nan)
 
-    rules = {'pa': [list(range(9))]}
+    rules = {'pa': [list(range(9))], 'games': [g.sort_values(['G', 'player_id'], ascending=[False, True]).index.tolist()]}
     for c in ['ops', 'obp', 'slg']:
         rules[c] = [g.sort_values([f'{c}_x', 'player_id'], ascending=[False, True]).index.tolist()]
     best, worst = np.flatnonzero(v >= hi - TOL), np.flatnonzero(v <= lo + TOL)
@@ -117,7 +117,7 @@ for t, g in teams.items():
     q = {f'p{p}': s[ceil(p * N / 100) - 1] for p in QUANTILES}
     near = {f'near_{d:.3f}'.replace('0.', ''): int((hi - v <= d + TOL).sum()) for d in DELTAS}
     dist.append(dict(team=t, scenario=SCENARIO, n=N, mean=mean, sd=v.std(), skew=((v - mean) ** 3).mean() / v.std() ** 3, kurtosis_excess=((v - mean) ** 4).mean() / v.std() ** 4 - 3, min=lo, **q, max=hi, range=hi - lo, mid80=q['p90'] - q['p10'],
-                     loss_pa=hi - v[0], loss_ops=hi - v[rank_of[tuple(rules['ops'][0])]], loss_mean=hi - mean,
+                     loss_pa=hi - v[0], loss_games=hi - v[rank_of[tuple(rules['games'][0])]], loss_ops=hi - v[rank_of[tuple(rules['ops'][0])]], loss_mean=hi - mean,
                      n_best=len(best), n_worst=len(worst), n_top1=int(groups['top1'].sum()), n_bottom1=int(groups['bottom1'].sum()),
                      n_overlap=int((groups['top1'] & groups['bottom1']).sum()), **near))
     assert list(near.values()) == sorted(near.values())
@@ -196,7 +196,7 @@ lock = json.loads((sv.SITVAL / 'package-lock.json').read_text())['packages']['no
     'outputs_sha256': {**{f.name: sha(f) for f in sorted(LINEUP.glob('lineup-*.csv')) if f.name != 'lineup-stability.csv'}, PARQUET.name: sha(PARQUET)},
     'settings': {'scenario': SCENARIO, 'runner': sv.DEFAULT_RUNNER, 'innings': 9, 'permutations_per_team': N, 'tolerance': TOL, 'deltas': DELTAS,
                  'quantile_rule': '오름차순 ceil(pN)번째 값', 'histogram_bin': BIN, 'top_n': TOP},
-    'ordering': {'pa': 'PA 내림차순', 'ops_obp_slg': '타석 결과 수로 다시 계산한 값 내림차순', 'ties': '선수 ID 오름차순'},
+    'ordering': {'pa': 'PA 내림차순', 'games': 'G(출장 경기) 내림차순', 'ops_obp_slg': '타석 결과 수로 다시 계산한 값 내림차순', 'ties': '선수 ID 오름차순'},
     'checks': checks}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
 # ---------------------------------------------------------------- 출력

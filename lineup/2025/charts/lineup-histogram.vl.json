@@ -13,6 +13,7 @@
         "key": "team",
         "fields": [
           "loss_pa",
+          "loss_games",
           "loss_ops",
           "loss_mean"
         ]
@@ -106,6 +107,11 @@
               },
               {
                 "op": "min",
+                "field": "loss_games",
+                "as": "loss_games"
+              },
+              {
+                "op": "min",
                 "field": "loss_ops",
                 "as": "loss_ops"
               },
@@ -122,6 +128,7 @@
           {
             "fold": [
               "loss_pa",
+              "loss_games",
               "loss_ops",
               "loss_mean"
             ],
@@ -131,7 +138,7 @@
             ]
           },
           {
-            "calculate": "datum.k == 'loss_pa' ? '타석수순' : datum.k == 'loss_ops' ? 'OPS순' : '전체 평균'",
+            "calculate": "datum.k == 'loss_pa' ? '타석수순' : datum.k == 'loss_games' ? '경기수순' : datum.k == 'loss_ops' ? 'OPS순' : '전체 평균'",
             "as": "기준"
           }
         ],
@@ -152,11 +159,13 @@
             "scale": {
               "domain": [
                 "타석수순",
+                "경기수순",
                 "OPS순",
                 "전체 평균"
               ],
               "range": [
-                "#2a78d6",
+                "#1baf7a",
+                "#8a5cd6",
                 "#d9622b",
                 "#7a7a7a"
               ]
@@ -172,6 +181,7 @@
             "scale": {
               "domain": [
                 "타석수순",
+                "경기수순",
                 "OPS순",
                 "전체 평균"
               ],
@@ -181,7 +191,11 @@
                   0
                 ],
                 [
-                  6,
+                  10,
+                  3
+                ],
+                [
+                  5,
                   3
                 ],
                 [

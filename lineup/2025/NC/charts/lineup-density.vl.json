@@ -116,10 +116,10 @@
       },
       "transform": [
         {
-          "filter": "datum.team == 'NC' && (datum.rule == 'pa' || datum.rule == 'ops' || datum.rule == 'best' || datum.rule == 'worst')"
+          "filter": "datum.team == 'NC' && (datum.rule == 'pa' || datum.rule == 'games' || datum.rule == 'ops' || datum.rule == 'best' || datum.rule == 'worst')"
         },
         {
-          "calculate": "datum.rule == 'pa' ? '타석수순' : datum.rule == 'ops' ? 'OPS순' : datum.rule == 'best' ? '최선' : '최악'",
+          "calculate": "datum.rule == 'pa' ? '타석수순' : datum.rule == 'games' ? '경기수순' : datum.rule == 'ops' ? 'OPS순' : datum.rule == 'best' ? '최선' : '최악'",
           "as": "타순"
         }
       ],
@@ -149,12 +149,14 @@
           "scale": {
             "domain": [
               "타석수순",
+              "경기수순",
               "OPS순",
               "최선",
               "최악"
             ],
             "range": [
               "#1baf7a",
+              "#8a5cd6",
               "#d9622b",
               "#7a7a7a",
               "#7a7a7a"
@@ -171,6 +173,7 @@
           "scale": {
             "domain": [
               "타석수순",
+              "경기수순",
               "OPS순",
               "최선",
               "최악"
@@ -181,7 +184,11 @@
                 0
               ],
               [
-                6,
+                10,
+                3
+              ],
+              [
+                5,
                 3
               ],
               [

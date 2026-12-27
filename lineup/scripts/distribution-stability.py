@@ -1,6 +1,6 @@
-"""[타순 실험: 득점 분포] 선수 기록의 표본오차에 최선·타석수순·OPS순의 우열이 얼마나 흔들리는지 본다.
+"""[타순 실험: 득점 분포] 선수 기록의 표본오차에 최선·타석수순·경기수순·OPS순의 우열이 얼마나 흔들리는지 본다.
 사용: python lineup/scripts/distribution-stability.py  (먼저 lineup/scripts/distribution.py. 1분 안팎)
-- 구단마다 원래 최선, 타석수순, OPS순을 고정하고, 선수마다 모델 타석 수만큼 타석 결과를 다항 분포로 다시 뽑아(1,000번) 같은 표본으로 세 타순을 계산한다.
+- 구단마다 원래 최선, 타석수순, OPS순, 경기수순을 고정하고, 선수마다 모델 타석 수만큼 타석 결과를 다항 분포로 다시 뽑아(1,000번) 같은 표본으로 네 타순을 계산한다.
   다시 뽑은 능력으로 최선 타순을 새로 찾지는 않는다.
 - 우열이 뒤집힌 비율: 차이의 부호가 원래 기록에서의 부호와 반대인 표본의 비율.
 - 난수 시드 20261227. 결과: lineup/2025/data/lineup-stability.csv"""
@@ -15,19 +15,19 @@ import stats
 
 KEYS = ['bb', '1B', '2B', '3B', 'hr', 'so', 'go', 'fo']
 SEED, N_BOOT = 20261227, 1000
-PAIRS = [('best', 'pa'), ('best', 'ops'), ('ops', 'pa')]
+PAIRS = [('best', 'pa'), ('best', 'ops'), ('ops', 'pa'), ('best', 'games'), ('games', 'pa')]
 P = pd.read_csv(DATA / 'kbo-2025-lineup-players.csv')
 B = pd.read_csv(LINEUP / 'lineup-benchmarks.csv').drop_duplicates(['team', 'rule']).set_index(['team', 'rule'])
 g = stats.rng(SEED)
 rows = []
 for t, gg in P.groupby('team', sort=True):
-    orders = [B.loc[(t, r), 'order'].split(' / ') for r in ['best', 'pa', 'ops']]
+    orders = [B.loc[(t, r), 'order'].split(' / ') for r in ['best', 'pa', 'ops', 'games']]
     probs = [(r['name'], np.array([r[k] for k in KEYS]) / r.pa_model, r.pa_model) for _, r in gg.iterrows()]
     jobs = [{'team': t, 'orders': orders, 'players': [
         {'name': n, 'ability': dict(zip(KEYS, (p if b == 0 else stats.resample_counts(p / p.sum(), pa, g)).tolist()))} for n, p, pa in probs]}
         for b in range(N_BOOT + 1)]                      # 0번은 원래 기록
     vals = np.array([v['values'] for v in sv.node('lineup-eval.mjs', {'runner': sv.DEFAULT_RUNNER, 'teams': jobs})])
-    col = dict(zip(['best', 'pa', 'ops'], vals.T))
+    col = dict(zip(['best', 'pa', 'ops', 'games'], vals.T))
     for a, b in PAIRS:
         d = col[a] - col[b]
         point, boot = d[0], d[1:]

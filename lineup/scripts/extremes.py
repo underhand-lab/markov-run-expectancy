@@ -22,7 +22,7 @@ if SRC.exists():
     bip = pa - bb - P.H - P.SO
     P = P.assign(team=P.팀명, name=P.선수명, pa_model=pa, bb=bb, **{'1B': P.H - P['2B'] - P['3B'] - P.HR}, hr=P.HR, so=P.SO,
                  go=bip / 2, fo=bip / 2, avg=P.AVG, obp=P.OBP, slg=P.SLG)
-    cols = ['team', 'name', 'player_id', 'PA', 'avg', 'obp', 'slg', 'pa_model', 'bb', '1B', '2B', '3B', 'hr', 'so', 'go', 'fo']
+    cols = ['team', 'name', 'player_id', 'G', 'PA', 'avg', 'obp', 'slg', 'pa_model', 'bb', '1B', '2B', '3B', 'hr', 'so', 'go', 'fo']
     P = P.sort_values(['team', 'PA'], ascending=[True, False])[cols]
     P.to_csv(PLAYERS, index=False)
 P = pd.read_csv(PLAYERS)
