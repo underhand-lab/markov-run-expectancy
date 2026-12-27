@@ -8,7 +8,10 @@ REPO = HERE.parent
 DATA = REPO / 'data'                                         # 여러 실험이 함께 쓰는 입력
 WORK = Path(os.environ.get('ANALYSIS_WORK', HERE / 'work'))  # 내려받은 원본
 
-KBO_TEAM_BATTING_2025 = DATA / 'kbo-team-batting-2025.csv'
+KBO_PLAYERS_2025 = DATA / 'kbo-2025-lineup-players.csv'       # 공개: 확률과 순위
+KBO_LEAGUE_2025 = DATA / 'kbo-2025-league-average.csv'        # 공개: 리그 평균 확률
+KBO_PLAYERS_RAW_2025 = WORK / 'kbo' / 'kbo-2025-lineup-players.csv'   # 비공개: KBO 기록실 원본
+KBO_TEAM_RAW_2025 = WORK / 'kbo' / 'kbo-team-batting-2025.csv'
 # 실험별 결과
 BUNT_LEAGUE = REPO / 'bunt' / 'league' / 'data'
 BUNT_RUNS = REPO / 'bunt' / 'runs' / 'data'

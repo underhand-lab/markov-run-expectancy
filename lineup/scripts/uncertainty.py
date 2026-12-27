@@ -6,19 +6,20 @@
    → lineup/2025/data/uncertainty-lineup-gap.csv
 2. 선수 실력 분산과 타순 차이의 상관: 구단 10개를 복원추출한 부트스트랩 구간(5,000번)과 순열 검정 p값(20,000번).
    비교는 분산 지표 4개 × 차이 2개 × 상관 2종 = 16번이고, Holm 보정 p값을 함께 낸다.
-   → lineup/2025/data/uncertainty-dispersion-corr.csv"""
+   → lineup/2025/data/uncertainty-dispersion-corr.csv
+- 비공개 입력: KBO 기록실 원본(work/kbo/)을 읽으므로 저장소만으로는 다시 돌릴 수 없다. 선수별 타석 수와 출루율·장타율이 있어야 한다."""
 import numpy as np
 import pandas as pd
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
-from paths import DATA, LINEUP
+from paths import LINEUP
+from kbo import KEYS, players_raw
 import sitval_engine as sv
 import stats
 
 # ---------------------------------------------------------------- 1. 타순 차이
-KEYS = ['bb', '1B', '2B', '3B', 'hr', 'so', 'go', 'fo']
-P = pd.read_csv(DATA / 'kbo-2025-lineup-players.csv')
+P = players_raw()
 E = pd.read_csv(LINEUP / 'kbo-2025-lineup-extremes.csv').set_index('team')
 N_LINEUP = 500
 g = stats.rng()
@@ -36,14 +37,13 @@ G = pd.DataFrame({'team': [v['team'] for v in vals], 'gap': [v['values'][0] - v[
 rows = []
 for t, gg in G.groupby('team', sort=True):
     lo, hi = stats.percentile_ci(gg.gap)
-    rows.append(dict(team=t, diff=E.loc[t, 'diff'], lo=lo, hi=hi, share_positive=(gg.gap > 0).mean(),
-                     pa_min=int(P[P.team == t].pa_model.min()), pa_total=int(P[P.team == t].pa_model.sum()), n_boot=N_LINEUP))
+    rows.append(dict(team=t, diff=E.loc[t, 'diff'], lo=lo, hi=hi, share_positive=(gg.gap > 0).mean(), n_boot=N_LINEUP))
 L = pd.DataFrame(rows).sort_values('diff', ascending=False)
 L.round(4).to_csv(LINEUP / 'uncertainty-lineup-gap.csv', index=False)
 
 # ---------------------------------------------------------------- 2. 분산과 차이의 상관
 # 분산 지표는 반올림 전 값으로 다시 계산한다(lineup/scripts/dispersion.py와 같은 정의). CSV의 넷째 자리 값은 동점이 생겨 순위 상관이 달라진다.
-PS = pd.read_csv(LINEUP / 'kbo-2025-player-solo-re.csv')
+PS = pd.read_csv(LINEUP / 'kbo-2025-player-solo-re.csv').merge(P[['player_id', 'obp', 'slg']], on='player_id')
 ent = lambda x: float(-((x / x.sum()) * np.log(x / x.sum())).sum())
 D = PS.groupby('team').agg(solo_sd=('solo', lambda x: x.std(ddof=0)), obp_sd=('obp', lambda x: x.std(ddof=0)), slg_sd=('slg', lambda x: x.std(ddof=0)), entropy=('solo', ent))
 D = D.join(pd.read_csv(LINEUP / 'kbo-2025-lineup-dispersion.csv').set_index('team')[['diff_common', 'diff_player']])

@@ -10,16 +10,17 @@ import pandas as pd
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
-from paths import DATA, KBO_TEAM_BATTING_2025, LINEUP
+from paths import LINEUP
+from kbo import league, players as read_players
 import sitval_engine as sv
 
 SCALES = [0.25, 0.5, 1, 2, 4]
 ON, OUT = ['bb', '1B', '2B', '3B', 'hr'], ['so', 'go', 'fo']
-P = pd.read_csv(DATA / 'kbo-2025-lineup-players.csv')
+P = read_players()
 
 
 def ability(r, k):
-    a = {c: r[c] / r.pa_model for c in ON + OUT}
+    a = {c: r[c] for c in ON + OUT}
     ob = sum(a[c] for c in ON)
     odds = k * ob / (1 - ob)
     ob2 = odds / (1 + odds)
@@ -33,11 +34,7 @@ def evaluate(abilities, orders):
 
 
 BASE = [[str(i) for i in range(9)]]
-d = pd.read_csv(KBO_TEAM_BATTING_2025).sum(numeric_only=True)   # bunt/scripts/by-ops.py와 같은 리그 평균 타자
-bb, hits, pa = d['BB'] + d['HBP'], d['H'], d['PA'] - d['SAC']
-bip = pa - bb - hits - d['SO']
-lg = {'bb': bb, '1B': hits - d['2B'] - d['3B'] - d['HR'], '2B': d['2B'], '3B': d['3B'], 'hr': d['HR'], 'so': d['SO'], 'go': bip / 2, 'fo': bip / 2}
-TARGET = evaluate([{k: v / pa for k, v in lg.items()}] * 9, BASE)[0]
+TARGET = evaluate([league()] * 9, BASE)[0]   # bunt/scripts/by-ops.py와 같은 리그 평균 타자
 
 
 def calibrate(g):

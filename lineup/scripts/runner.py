@@ -11,12 +11,12 @@ import pandas as pd
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
-from paths import DATA, LINEUP
+from paths import LINEUP
+from kbo import ability, players
 import sitval_engine as sv
 
-KEYS = ['bb', '1B', '2B', '3B', 'hr', 'so', 'go', 'fo']
 league = json.loads((LINEUP / 'kbo-2025-runner-league.json').read_text())
-P = pd.read_csv(DATA / 'kbo-2025-lineup-players.csv')
+P = players()
 R = pd.read_csv(LINEUP / 'kbo-2025-runner-players.csv').dropna(subset=['player_id'])
 R['player_id'] = R.player_id.astype(int)
 R = R.set_index('player_id')
@@ -46,7 +46,7 @@ league = exact(league)
 
 missing = [n for n, pid in zip(P.name, P.player_id) if pid not in R.index]
 print('주루 기록 없는 선수:', missing or '없음')
-teams = [{'team': t, 'players': [{'name': r['name'], 'ability': {k: r[k] / r.pa_model for k in KEYS}, 'runner': runner(int(r.player_id))}
+teams = [{'team': t, 'players': [{'name': r['name'], 'ability': ability(r), 'runner': runner(int(r.player_id))}
                                  for _, r in g.iterrows()]}
          for t, g in P.groupby('team', sort=True)]
 res = pd.DataFrame(sv.node('lineup-runner.mjs', {'runner': league, 'teams': teams}))

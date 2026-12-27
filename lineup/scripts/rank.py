@@ -7,13 +7,13 @@ import pandas as pd
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
-from paths import DATA, LINEUP
+from paths import LINEUP
+from kbo import ability, players
 import sitval_engine as sv
 
-KEYS = ['bb', '1B', '2B', '3B', 'hr', 'so', 'go', 'fo']
-P = pd.read_csv(DATA / 'kbo-2025-lineup-players.csv')
+P = players()
 solo = pd.DataFrame(sv.node('player-solo.mjs', {'runner': sv.DEFAULT_RUNNER, 'players': [
-    {'team': r.team, 'name': r['name'], 'ability': {k: r[k] / r.pa_model for k in KEYS}} for _, r in P.iterrows()]}))
+    {'team': r.team, 'name': r['name'], 'ability': ability(r)} for _, r in P.iterrows()]}))
 solo['rank'] = solo.groupby('team').solo.rank(ascending=False, method='min').astype(int)
 solo.round(4).to_csv(LINEUP / 'kbo-2025-player-solo-default.csv', index=False)
 

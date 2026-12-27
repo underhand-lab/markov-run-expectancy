@@ -4,7 +4,8 @@
 - 분산은 9명의 모표준편차로 적는다. 구단은 실력 표준편차가 큰 순서로 정렬한다.
 - 엔트로피: 9명의 실력을 합이 1인 몫으로 바꾼 분포의 섀넌 엔트로피(자연로그). 모두 같으면 ln 9다.
   유효 선수 수 = e^엔트로피(모두 같으면 9). 작을수록 실력이 몇 명에게 쏠려 있다.
-- 입력: data/kbo-2025-lineup-players.csv, lineup/2025/data/kbo-2025-runner-league.json, lineup/2025/data/kbo-2025-lineup-extremes.csv, lineup/2025/data/kbo-2025-lineup-runner.csv
+- 비공개 입력: KBO 기록실 원본(work/kbo/)을 읽으므로 저장소만으로는 다시 돌릴 수 없다. 출루율·장타율의 표준편차가 기록실 값이다.
+- 입력: lineup/2025/data/kbo-2025-runner-league.json, lineup/2025/data/kbo-2025-lineup-extremes.csv, lineup/2025/data/kbo-2025-lineup-runner.csv
 - 결과: lineup/2025/data/kbo-2025-lineup-dispersion.csv(구단별), lineup/2025/data/kbo-2025-player-solo-re.csv(선수별 실력)"""
 import json
 import numpy as np
@@ -12,18 +13,18 @@ import pandas as pd
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
-from paths import DATA, LINEUP
+from paths import LINEUP
+from kbo import KEYS, players_raw
 import sitval_engine as sv
 
-KEYS = ['bb', '1B', '2B', '3B', 'hr', 'so', 'go', 'fo']
 league = json.loads((LINEUP / 'kbo-2025-runner-league.json').read_text())
 for *head, last in [['1B_r2_home_safe', '1B_r2_home_out', '1B_r2_r3_safe'], ['1B_r1_r3_safe', '1B_r1_r3_out', '1B_r1_r2_safe'],
                     ['2B_r1_home_safe', '2B_r1_home_out', '2B_r1_r3_safe'], ['fo_r3_home_safe', 'fo_r3_home_out', 'fo_r3_r3_safe']]:
     league[last] = 1 - sum(league[k] for k in head)   # 저장할 때 반올림해서 합을 1로 맞춘다
-P = pd.read_csv(DATA / 'kbo-2025-lineup-players.csv')
+P = players_raw()
 players = [{'team': r.team, 'name': r['name'], 'ability': {k: r[k] / r.pa_model for k in KEYS}} for _, r in P.iterrows()]
 P = P.merge(pd.DataFrame(sv.node('player-solo.mjs', {'runner': league, 'players': players})), on=['team', 'name'])
-P[['team', 'name', 'player_id', 'PA', 'avg', 'obp', 'slg', 'solo']].round(4).to_csv(LINEUP / 'kbo-2025-player-solo-re.csv', index=False)
+P[['team', 'name', 'player_id', 'solo']].round(4).to_csv(LINEUP / 'kbo-2025-player-solo-re.csv', index=False)
 
 sd = lambda x: x.std(ddof=0)
 

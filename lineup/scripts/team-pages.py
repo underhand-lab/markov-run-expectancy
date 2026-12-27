@@ -7,12 +7,13 @@ import pandas as pd
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
-from paths import DATA, LINEUP, ensure
+from paths import LINEUP, ensure
+from kbo import players
 
 YEAR = LINEUP.parent
 TEMPLATES = Path(__file__).resolve().parent / 'team-charts'
 read = lambda f: pd.read_csv(LINEUP / f)
-P = pd.read_csv(DATA / 'kbo-2025-lineup-players.csv')
+P = players()
 SOLO, E = read('kbo-2025-player-solo-default.csv'), read('kbo-2025-lineup-extremes.csv').set_index('team')
 B, D = read('lineup-benchmarks.csv').set_index(['team', 'rule']), read('lineup-distribution.csv').set_index('team')
 RUN, PR = read('kbo-2025-lineup-runner.csv').set_index('team'), read('kbo-2025-runner-players.csv').set_index('player_id')
@@ -66,8 +67,8 @@ def page(t):
 
 ## 선수
 
-{table(['타석수 순위', '선수', '경기', '타석', '타율', '출루율', '장타율', '생산성', '생산성 순위'], [
-    [i, x['name'], x.G, x.PA, f'{x.avg:.3f}', f'{x.obp:.3f}', f'{x.slg:.3f}', f'{rank.solo[x["name"]]:.2f}', rank['rank'][x['name']]] for i, (_, x) in enumerate(p.iterrows(), 1)])}
+{table(['타석수 순위', '경기수 순위', '선수', '생산성', '생산성 순위'], [
+    [x.pa_rank, x.g_rank, x['name'], f'{rank.solo[x["name"]]:.2f}', rank['rank'][x['name']]] for _, x in p.iterrows()])}
 
 - 생산성은 그 선수 9명으로만 짠 타선의 9이닝 기대 득점이다(기본 주루).
 

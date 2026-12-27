@@ -1,2 +1,4 @@
 .DS_Store
 __pycache__/
+# KBO 기록실 원본은 공개하지 않는다
+/data/kbo-team-batting-2025.csv

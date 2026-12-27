@@ -3,20 +3,21 @@
 - 구단마다 원래 최선, 타석수순, OPS순, 경기수순을 고정하고, 선수마다 모델 타석 수만큼 타석 결과를 다항 분포로 다시 뽑아(1,000번) 같은 표본으로 네 타순을 계산한다.
   다시 뽑은 능력으로 최선 타순을 새로 찾지는 않는다.
 - 우열이 뒤집힌 비율: 차이의 부호가 원래 기록에서의 부호와 반대인 표본의 비율.
+- 비공개 입력: 선수별 타석 수가 있어야 해서 KBO 기록실 원본(work/kbo/)을 읽는다. 저장소만으로는 다시 돌릴 수 없다.
 - 난수 시드 20261227. 결과: lineup/2025/data/lineup-stability.csv"""
 import numpy as np
 import pandas as pd
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
-from paths import DATA, LINEUP
+from paths import LINEUP
+from kbo import KEYS, players_raw
 import sitval_engine as sv
 import stats
 
-KEYS = ['bb', '1B', '2B', '3B', 'hr', 'so', 'go', 'fo']
 SEED, N_BOOT = 20261227, 1000
 PAIRS = [('best', 'pa'), ('best', 'ops'), ('ops', 'pa'), ('best', 'games'), ('games', 'pa')]
-P = pd.read_csv(DATA / 'kbo-2025-lineup-players.csv')
+P = players_raw()
 B = pd.read_csv(LINEUP / 'lineup-benchmarks.csv').drop_duplicates(['team', 'rule']).set_index(['team', 'rule'])
 g = stats.rng(SEED)
 rows = []

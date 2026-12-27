@@ -832,7 +832,7 @@
   {
    "name": "kbo-2025-lineup-players",
    "path": "data/kbo-2025-lineup-players.csv",
-   "title": "타순 실험의 선수: KBO 2025 구단마다 타석이 가장 많은 9명과 능력(횟수)",
+   "title": "타순 실험의 선수: KBO 2025 구단마다 타석이 가장 많은 9명의 타석 결과 확률과 팀 내 순위",
    "format": "csv",
    "encoding": "utf-8",
    "schema": {
@@ -853,74 +853,69 @@
       "description": "KBO 선수 번호"
      },
      {
-      "name": "G",
+      "name": "pa_rank",
       "type": "integer",
-      "description": "출장 경기"
+      "description": "9명 안에서 타석 수가 많은 순위(같으면 선수 번호가 작은 선수가 앞)"
      },
      {
-      "name": "PA",
+      "name": "g_rank",
       "type": "integer",
-      "description": "2025 정규시즌 타석"
+      "description": "9명 안에서 출장 경기 수가 많은 순위(같으면 선수 번호가 작은 선수가 앞)"
      },
      {
-      "name": "avg",
-      "type": "number",
-      "description": "타율"
-     },
-     {
-      "name": "obp",
-      "type": "number",
-      "description": "출루율"
-     },
-     {
-      "name": "slg",
-      "type": "number",
-      "description": "장타율"
-     },
-     {
-      "name": "pa_model",
+      "name": "ops_rank",
       "type": "integer",
-      "description": "모델 타석(타석 - 희생번트)"
+      "description": "9명 안에서 OPS가 높은 순위"
+     },
+     {
+      "name": "obp_rank",
+      "type": "integer",
+      "description": "9명 안에서 출루율이 높은 순위"
+     },
+     {
+      "name": "slg_rank",
+      "type": "integer",
+      "description": "9명 안에서 장타율이 높은 순위"
      },
      {
       "name": "bb",
-      "type": "integer",
-      "description": "볼넷 + 몸에 맞는 공"
+      "type": "number",
+      "description": "볼넷 + 몸에 맞는 공 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
      },
      {
       "name": "1B",
-      "type": "integer",
-      "description": "1루타"
+      "type": "number",
+      "description": "1루타 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
      },
      {
       "name": "2B",
-      "type": "integer",
-      "description": "2루타"
+      "type": "number",
+      "description": "2루타 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
      },
      {
       "name": "3B",
-      "type": "integer",
-      "description": "3루타"
+      "type": "number",
+      "description": "3루타 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
      },
      {
       "name": "hr",
-      "type": "integer",
-      "description": "홈런"
+      "type": "number",
+      "description": "홈런 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
      },
      {
       "name": "so",
-      "type": "integer",
-      "description": "삼진"
+      "type": "number",
+      "description": "삼진 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
      },
      {
       "name": "go",
       "type": "number",
-      "description": "땅볼 아웃(인플레이 아웃의 절반)"
+      "description": "땅볼 아웃(인플레이 아웃의 절반) 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
      },
      {
       "name": "fo",
       "type": "number",
-      "description": "뜬공 아웃(인플레이 아웃의 절반)"
+      "description": "뜬공 아웃(인플레이 아웃의 절반) 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
      }
     ]
    }
@@ -1294,26 +1289,6 @@
       "description": "KBO 선수 번호"
      },
      {
-      "name": "PA",
-      "type": "integer",
-      "description": "2025 정규시즌 타석"
-     },
-     {
-      "name": "avg",
-      "type": "number",
-      "description": "타율"
-     },
-     {
-      "name": "obp",
-      "type": "number",
-      "description": "출루율"
-     },
-     {
-      "name": "slg",
-      "type": "number",
-      "description": "장타율"
-     },
-     {
       "name": "solo",
       "type": "number",
       "description": "그 선수 9명으로만 짠 타선의 9이닝 기대 득점"
@@ -1538,137 +1513,52 @@
    }
   },
   {
-   "name": "kbo-team-batting-2025",
-   "path": "data/kbo-team-batting-2025.csv",
-   "title": "KBO 2025 구단별 타격 합계(KBO 기록실)와 리그 합계",
+   "name": "kbo-2025-league-average",
+   "path": "data/kbo-2025-league-average.csv",
+   "title": "KBO 2025 리그 평균 타자의 타석 결과 확률",
    "format": "csv",
    "encoding": "utf-8",
    "schema": {
     "fields": [
      {
-      "name": "team",
-      "type": "string",
-      "description": "구단(합계 행 포함)"
-     },
-     {
-      "name": "AVG",
+      "name": "bb",
       "type": "number",
-      "description": "타율"
+      "description": "볼넷 + 몸에 맞는 공 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
      },
      {
-      "name": "G",
-      "type": "integer",
-      "description": "경기"
-     },
-     {
-      "name": "PA",
-      "type": "integer",
-      "description": "타석"
-     },
-     {
-      "name": "AB",
-      "type": "integer",
-      "description": "타수"
-     },
-     {
-      "name": "R",
-      "type": "integer",
-      "description": "득점"
-     },
-     {
-      "name": "H",
-      "type": "integer",
-      "description": "안타"
+      "name": "1B",
+      "type": "number",
+      "description": "1루타 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
      },
      {
       "name": "2B",
-      "type": "integer",
-      "description": "2루타"
+      "type": "number",
+      "description": "2루타 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
      },
      {
       "name": "3B",
-      "type": "integer",
-      "description": "3루타"
-     },
-     {
-      "name": "HR",
-      "type": "integer",
-      "description": "홈런"
-     },
-     {
-      "name": "TB",
-      "type": "integer",
-      "description": "루타"
-     },
-     {
-      "name": "RBI",
-      "type": "integer",
-      "description": "타점"
-     },
-     {
-      "name": "SAC",
-      "type": "integer",
-      "description": "희생번트"
-     },
-     {
-      "name": "SF",
-      "type": "integer",
-      "description": "희생플라이"
-     },
-     {
-      "name": "BB",
-      "type": "integer",
-      "description": "볼넷"
-     },
-     {
-      "name": "IBB",
-      "type": "integer",
-      "description": "고의4구"
-     },
-     {
-      "name": "HBP",
-      "type": "integer",
-      "description": "몸에 맞는 공"
-     },
-     {
-      "name": "SO",
-      "type": "integer",
-      "description": "삼진"
-     },
-     {
-      "name": "GDP",
-      "type": "integer",
-      "description": "병살타"
-     },
-     {
-      "name": "SLG",
       "type": "number",
-      "description": "장타율"
+      "description": "3루타 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
      },
      {
-      "name": "OBP",
+      "name": "hr",
       "type": "number",
-      "description": "출루율"
+      "description": "홈런 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
      },
      {
-      "name": "OPS",
+      "name": "so",
       "type": "number",
-      "description": "OPS"
+      "description": "삼진 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
      },
      {
-      "name": "MH",
-      "type": "integer",
-      "description": "멀티히트"
-     },
-     {
-      "name": "RISP",
+      "name": "go",
       "type": "number",
-      "description": "득점권 타율"
+      "description": "땅볼 아웃(인플레이 아웃의 절반) 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
      },
      {
-      "name": "PH-BA",
+      "name": "fo",
       "type": "number",
-      "description": "대타 타율"
+      "description": "뜬공 아웃(인플레이 아웃의 절반) 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
      }
     ]
    }
@@ -2235,16 +2125,6 @@
       "name": "share_positive",
       "type": "number",
       "description": "다시 뽑은 표본에서 최선 타순이 최악 타순보다 나은 비율"
-     },
-     {
-      "name": "pa_min",
-      "type": "integer",
-      "description": "9명 중 가장 적은 모델 타석"
-     },
-     {
-      "name": "pa_total",
-      "type": "integer",
-      "description": "9명 모델 타석 합"
      },
      {
       "name": "n_boot",

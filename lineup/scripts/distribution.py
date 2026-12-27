@@ -3,9 +3,7 @@
 사용: python lineup/scripts/distribution.py  (다른 작업이 없는 6코어에서 5~10분, 바쁘면 20분 안팎. --reuse를 주면 저장해 둔 전수 계산 값을 다시 쓴다)
 - 선수·능력·주루: lineup/scripts/extremes.py와 같다(타석 상위 9명, sit-val 기본 주루).
 - 비교 타순: 타석수순(pa), 출장 경기가 많은 순서인 경기수순(games), OPS·OBP·SLG 내림차순(ops, obp, slg), 최선·최악(best, worst), 전체 평균(mean). 동률은 선수 ID 오름차순이다.
-  - 선수 표의 obp·slg는 셋째 자리에서 반올림한 값이라 정렬에는 타석 결과 수로 다시 계산한 값을 쓴다.
-  - 타수는 표에 없어서 반올림한 타율·장타율과 모두 맞는 희생플라이 수를 찾아 구한다. 후보가 여럿이면 가운데 값을 쓰되,
-    어느 후보를 써도 정렬이 같은지 확인하고 다르면 멈춘다.
+  - 순서는 선수 표의 팀 내 순위 열을 그대로 쓴다(analysis/build-kbo-inputs.py가 원본 기록으로 매긴 순위).
 - 분위수는 오름차순 ceil(pN)번째 값이고, 값의 차이가 1e-9점 이하이면 동률로 본다.
 - 결과(lineup/2025/data/)
   - lineup-benchmarks.csv, lineup-distribution.csv, lineup-slots.csv, lineup-histogram.csv(손실), lineup-density.csv(기대 득점과 정규분포), run-manifest.json
@@ -24,16 +22,15 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
-from paths import DATA, ensure, LINEUP, REPO, WORK
+from paths import KBO_PLAYERS_2025 as PLAYERS, ensure, LINEUP, REPO, WORK
+from kbo import KEYS, ability, players as read_players
 import sitval_engine as sv
 
-KEYS = ['bb', '1B', '2B', '3B', 'hr', 'so', 'go', 'fo']
 SCENARIO = 'default-runner'
 TOL = 1e-9
 DELTAS = [0.005, 0.010, 0.020, 0.050]
 QUANTILES = [1, 5, 10, 50, 90, 95, 99]
 BIN = 0.002
-PLAYERS = DATA / 'kbo-2025-lineup-players.csv'
 RAW = ensure(WORK / 'lineup-distribution')
 PARQUET = RAW / 'lineup-runs.parquet'
 PERMS = np.array(list(permutations(range(9))), dtype=np.int8)   # 행 = 타순, 열 = 1~9번, 값 = 타석수순 번호
@@ -41,29 +38,13 @@ N = len(PERMS)
 TOP = ceil(0.01 * N)
 
 # ---------------------------------------------------------------- 선수와 정렬 기준
-P = pd.read_csv(PLAYERS).sort_values(['team', 'PA', 'player_id'], ascending=[True, False, True]).reset_index(drop=True)
-hits = P['1B'] + P['2B'] + P['3B'] + P.hr
-bases = P['1B'] + 2 * P['2B'] + 3 * P['3B'] + 4 * P.hr
-P['obp_x'] = (P.bb + hits) / P.pa_model
-ranges = []
-for i, r in P.iterrows():
-    ab = [r.pa_model - r.bb - sf for sf in range(30)]
-    ok = [bases[i] / a for a in ab if abs(hits[i] / a - r.avg) <= 5.01e-4 and abs(bases[i] / a - r.slg) <= 5.01e-4]
-    assert ok, f'{r["name"]}: 타율·장타율과 맞는 타수가 없다'
-    ranges.append((min(ok), max(ok)))
-P['slg_lo'], P['slg_hi'] = zip(*ranges)
-P['slg_x'] = (P.slg_lo + P.slg_hi) / 2
-P['ops_x'] = P.obp_x + P.slg_x
+P = read_players()
 teams = {t: g.reset_index(drop=True) for t, g in P.groupby('team', sort=True)}
-for t, g in teams.items():
-    assert len(g) == 9
-    for lo, hi in [(g.slg_lo, g.slg_hi), (g.obp_x + g.slg_lo, g.obp_x + g.slg_hi)]:
-        o = np.argsort(-lo.to_numpy(), kind='stable')
-        assert all(lo[a] > hi[b] for a, b in zip(o, o[1:])), f'{t}: 희생플라이 추정에 따라 정렬이 달라진다'
+assert all(sorted(g[c]) == list(range(1, 10)) for g in teams.values() for c in ['pa_rank', 'g_rank', 'ops_rank', 'obp_rank', 'slg_rank'])
 
 
 def players(g):
-    return [{'name': r['name'], 'ability': {k: r[k] / r.pa_model for k in KEYS}} for _, r in g.iterrows()]
+    return [{'name': r['name'], 'ability': ability(r)} for _, r in g.iterrows()]
 
 
 # ---------------------------------------------------------------- 전수 계산
@@ -79,7 +60,7 @@ def compute(job):
 
 
 sv.install()
-clone = {k: float(P[k].sum() / P.pa_model.sum()) for k in KEYS}     # 대조: 90명 평균 타자 아홉 명
+clone = {k: float(P[k].mean()) for k in KEYS}     # 대조: 90명의 확률을 평균한 타자 아홉 명
 jobs = [(t, players(g)) for t, g in teams.items()] + [('control', [{'name': str(i), 'ability': clone} for i in range(9)])]
 with ThreadPoolExecutor(os.cpu_count() or 4) as ex:
     V = dict(zip([j[0] for j in jobs], ex.map(compute, jobs)))
@@ -100,9 +81,9 @@ for t, g in teams.items():
         return dict(re9=x, loss=hi - x, loss_season=(hi - x) * 144, gain_vs_mean=x - mean,
                     percentile=100 * (below + 0.5 * tied) / N, range_position=100 * (x - lo) / (hi - lo) if hi - lo > TOL else np.nan)
 
-    rules = {'pa': [list(range(9))], 'games': [g.sort_values(['G', 'player_id'], ascending=[False, True]).index.tolist()]}
-    for c in ['ops', 'obp', 'slg']:
-        rules[c] = [g.sort_values([f'{c}_x', 'player_id'], ascending=[False, True]).index.tolist()]
+    rules = {'pa': [list(range(9))]}
+    for rule, c in [('games', 'g_rank'), ('ops', 'ops_rank'), ('obp', 'obp_rank'), ('slg', 'slg_rank')]:
+        rules[rule] = [g.sort_values(c).index.tolist()]
     best, worst = np.flatnonzero(v >= hi - TOL), np.flatnonzero(v <= lo + TOL)
     rules['best'], rules['worst'] = PERMS[best].tolist(), PERMS[worst].tolist()
     for rule, orders in rules.items():
@@ -196,7 +177,7 @@ lock = json.loads((sv.SITVAL / 'package-lock.json').read_text())['packages']['no
     'outputs_sha256': {**{f.name: sha(f) for f in sorted(LINEUP.glob('lineup-*.csv')) if f.name != 'lineup-stability.csv'}, PARQUET.name: sha(PARQUET)},
     'settings': {'scenario': SCENARIO, 'runner': sv.DEFAULT_RUNNER, 'innings': 9, 'permutations_per_team': N, 'tolerance': TOL, 'deltas': DELTAS,
                  'quantile_rule': '오름차순 ceil(pN)번째 값', 'histogram_bin': BIN, 'top_n': TOP},
-    'ordering': {'pa': 'PA 내림차순', 'games': 'G(출장 경기) 내림차순', 'ops_obp_slg': '타석 결과 수로 다시 계산한 값 내림차순', 'ties': '선수 ID 오름차순'},
+    'ordering': {'pa': 'PA 내림차순', 'games': 'G(출장 경기) 내림차순', 'ops_obp_slg': '원본 기록의 타석 결과 수로 다시 계산한 값 내림차순', 'ties': '선수 ID 오름차순'},
     'checks': checks}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
 # ---------------------------------------------------------------- 출력
