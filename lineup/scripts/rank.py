@@ -1,9 +1,12 @@
 """[타순 실험] 최선·최악 타순의 각 자리에 선수의 팀 내 생산성 순위를 붙이고, 10개 구단의 타순 자리별 평균 순위를 낸다.
-사용: python lineup-rank.py (먼저 lineup-extremes.py)
+사용: python lineup/scripts/rank.py (먼저 lineup/scripts/extremes.py)
 - 생산성: 그 선수 9명으로만 짠 타선의 9이닝 기대 득점(선수 실력). 주루는 타순 실험과 같은 sit-val 기본값이다.
   순위는 팀 9명 안에서 높은 순서로 1~9위다.
 - 결과: lineup/extremes/data/kbo-2025-lineup-rank.csv(구단·타순 자리별 선수와 순위), lineup/extremes/data/kbo-2025-player-solo-default.csv(선수 실력)"""
 import pandas as pd
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
 from paths import DATA, DISPERSION, EXTREMES
 import sitval_engine as sv
 

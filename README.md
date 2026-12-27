@@ -95,47 +95,70 @@
 ## 분석
 
 ```bash
-cd analysis
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+python3 -m venv analysis/.venv && analysis/.venv/bin/pip install -r analysis/requirements.txt
 ```
 
 - sit-val 엔진을 쓰는 스크립트는 node와 npm이 필요하다.
-  - 엔진 버전은 `sitval/package.json`에 고정돼 있다(지금 v0.1.1).
-  - 처음 실행할 때 `sitval/`에서 `npm install`을 자동으로 한다.
-  - 버전을 올리려면 `sitval/package.json`의 릴리스 주소를 바꾼다.
+  - 엔진 버전은 `analysis/sitval/package.json`에 고정돼 있다(지금 v0.1.1).
+  - 처음 실행할 때 `analysis/sitval/`에서 `npm install`을 자동으로 한다.
+  - 버전을 올리려면 `analysis/sitval/package.json`의 릴리스 주소를 바꾼다.
 - 내려받은 원본(Retrosheet)은 `analysis/work/`(git 제외)에 쌓인다.
   - 다른 곳을 쓰려면 `ANALYSIS_WORK` 환경 변수로 경로를 준다.
 - KBO 기록실 기록과 네이버 스포츠 문자중계는 원본과 받는 스크립트를 공개하지 않는다.
   - 그 자료로 만든 표(`data/`의 팀 타격·선수 표, `lineup/runner/data/`의 주루값)만 두며, 분석 스크립트는 이 표에서 다시 돌릴 수 있다.
-  - 주루값을 새로 뽑는 `runner-profiles.py`만 문자중계 원본이 있어야 한다.
+  - 주루값을 새로 뽑는 `lineup/scripts/runner-profiles.py`만 문자중계 원본이 있어야 한다.
+- 스크립트는 실험 폴더의 `scripts/`(`bunt/scripts/`, `lineup/scripts/`, `appendix/scripts/`)에 두고, 여러 실험이 함께 쓰는 코드는 `analysis/`에 둔다.
+  - 아래 경로와 명령은 저장소 맨 위에서 실행할 때 기준이다(예: `analysis/.venv/bin/python bunt/scripts/by-ops.py`).
+  - 공통 코드: `paths.py`(경로), `sitval_engine.py`(엔진 호출), `stats.py`(신뢰구간, 순위 상관, 순열 검정, Holm 보정, 다항 재표집. 난수 시드 고정).
+  - 번트 실험의 환경, 타자 단계, 번트 결과 분포는 `bunt/scripts/envs.py`에 있다.
+  - node로 도는 계산(`.mjs`)은 엔진 패키지를 함께 쓰므로 모두 `analysis/sitval/`에 둔다.
+
+### 공통(`analysis/`)
 
 | 스크립트 | 하는 일 | 필요한 원본 |
 | --- | --- | --- |
-| `fetch/fetch-retrosheet.py 1990 2026` | Retrosheet 연도별 타석 기록(약 270MB) | 없음 |
-| `build-retrosheet-pa.py 1990 2026` | 아래 스크립트의 입력(`work/retrosheet/pa.pkl`) 생성 | Retrosheet |
-| `re24-vs-sitval.py 2024 2025` | 부록 모델 검증: MLB 실제 RE24와 sit-val 모델 RE24 비교. 결과 표를 `appendix/data/`에 저장 | Retrosheet, sit-val |
-| `bunt-outcome-re.py` | 부록 번트 처음 실험: 번트 결과 분포를 넣은 재계산 | Retrosheet, `appendix/data/`의 RE24 표 |
-| `markov-kbo-re24.py [땅볼 비율]` | 부록 모델 검증: KBO 2025 입력 모델 RE24와 타석당 득점 | sit-val |
-| `bunt-by-ops.py` | 번트 실험: 실제 리그와 득점 환경(9이닝 1\~10점)의 타자 생산성(OPS)별 번트 손익. 결과를 `bunt/league/data/`와 `bunt/runs/data/`에 저장 | `data/`의 리그 합계와 번트 결과 분포, sit-val |
-| `bunt-by-batting-average.py` | 부록 번트 실험(타율 기준): 환경·타율별 번트 손익. 결과를 `appendix/data/`에 저장 | `data/`의 리그 합계와 번트 결과 분포, sit-val |
-| `mlb-bunt-outcomes.py` | 번트 실험의 MLB 번트 타구 결과 분포 → `data/` | Retrosheet |
-| `lineup-extremes.py` | 타순 실험: 구단별 9! 타순 전수 계산(구단당 약 2분). 결과를 `lineup/extremes/data/`에 저장 | `data/`의 선수 표, sit-val |
-| `runner-profiles.py` | 타순 실험(선수별 주루): 문자중계에서 리그·선수별 주루값을 뽑아 `lineup/runner/data/`에 저장 | `work/kbo-relay/`의 2025 문자중계(공개하지 않음) |
-| `lineup-rank.py` | 타순 실험: 최선·최악 타순에 팀 내 생산성 순위를 붙이고 자리별 평균을 낸다 | 선수 능력, 최선·최악 타순과 선수 실력(`lineup-dispersion.py` 결과), sit-val |
-| `lineup-scale.py [league]` | 타순 실험(생산성 배율): 삼성 9명의 생산성 배율별 최선·최악 타순. `league`를 주면 리그 평균 수준을 ×1로 둔다 | `data/`의 선수 능력, sit-val |
-| `lineup-runner.py` | 타순 실험(선수별 주루): 구단별 최선·최악 타순. `SITVAL_CORE`로 sit-val `ccc1384` 이후 번들을 넘긴다 | 위 주루값, sit-val |
-| `lineup-dispersion.py` | 타순 실험: 구단별 선수 실력 분산과 최선·최악 차이 비교 | 위 두 타순 결과, sit-val |
-| `lineup-scale-league.py` | 타순 실험(리그 환경 기준 생산성 배율, 10개 구단): 구단 10개 × 배율 5개의 9! 전수 계산(6코어에서 1시간 남짓) | `data/`의 선수 능력, sit-val |
-| `uncertainty.py [bunt\|lineup]` | 번트·타순 실험의 신뢰구간, 민감도, 상관 검정과 비교 횟수 보정(2분 남짓, 난수 시드 고정). 인자를 주면 그 실험만 계산한다 | `data/`와 실험 폴더의 표, sit-val |
-| `check-reproduce.py [기준 커밋]` | 재현 검사: 저장소의 CSV를 기준 커밋(기본 `HEAD`)의 것과 비교하고 `datapackage.json`의 열 설명을 확인한다 | git |
+| `analysis/fetch/fetch-retrosheet.py 1990 2026` | Retrosheet 연도별 타석 기록(약 270MB) | 없음 |
+| `analysis/build-retrosheet-pa.py 1990 2026` | 원본이 Retrosheet인 스크립트의 입력(`work/retrosheet/pa.pkl`) 생성 | Retrosheet |
+| `analysis/check-reproduce.py [기준 커밋]` | 재현 검사: 저장소의 CSV를 기준 커밋(기본 `HEAD`)의 것과 비교하고 `datapackage.json`의 열 설명을 확인한다 | git |
 
-- 공통 코드: `stats.py`(신뢰구간, 순위 상관, 순열 검정, Holm 보정, 다항 재표집. 난수 시드 고정), `bunt_envs.py`(번트 실험의 환경, 타자 단계, 번트 결과 분포).
+### 번트 실험(`bunt/scripts/`)
+
+| 스크립트 | 하는 일 | 필요한 원본 |
+| --- | --- | --- |
+| `bunt/scripts/by-ops.py` | 번트 실험: 실제 리그와 득점 환경(9이닝 1\~10점)의 타자 생산성(OPS)별 번트 손익. 결과를 `bunt/league/data/`와 `bunt/runs/data/`에 저장 | `data/`의 리그 합계와 번트 결과 분포, sit-val |
+| `bunt/scripts/uncertainty.py` | 번트 실험의 95% 구간과 민감도(1분 남짓, 난수 시드 고정). 결과를 `bunt/uncertainty/data/`에 저장 | `data/`의 리그 합계와 번트 결과 분포, 리그 공통 주루값, sit-val |
+| `bunt/scripts/mlb-outcomes.py` | 번트 실험의 MLB 번트 타구 결과 분포 → `data/` | Retrosheet |
+
+### 타순 실험(`lineup/scripts/`)
+
+| 스크립트 | 하는 일 | 필요한 원본 |
+| --- | --- | --- |
+| `lineup/scripts/extremes.py` | 타순 실험: 구단별 9! 타순 전수 계산(구단당 약 2분). 결과를 `lineup/extremes/data/`에 저장 | `data/`의 선수 표, sit-val |
+| `lineup/scripts/rank.py` | 타순 실험: 최선·최악 타순에 팀 내 생산성 순위를 붙이고 자리별 평균을 낸다 | 선수 능력, 최선·최악 타순과 선수 실력(`lineup/scripts/dispersion.py` 결과), sit-val |
+| `lineup/scripts/runner-profiles.py` | 타순 실험(선수별 주루): 문자중계에서 리그·선수별 주루값을 뽑아 `lineup/runner/data/`에 저장 | `work/kbo-relay/`의 2025 문자중계(공개하지 않음) |
+| `lineup/scripts/runner.py` | 타순 실험(선수별 주루): 구단별 최선·최악 타순. `SITVAL_CORE`로 sit-val `ccc1384` 이후 번들을 넘긴다 | 위 주루값, sit-val |
+| `lineup/scripts/dispersion.py` | 타순 실험: 구단별 선수 실력 분산과 최선·최악 차이 비교 | 위 두 타순 결과, sit-val |
+| `lineup/scripts/uncertainty.py` | 타순 실험의 신뢰구간, 상관 검정과 비교 횟수 보정(1분 남짓, 난수 시드 고정). 결과를 `lineup/uncertainty/data/`에 저장 | `lineup/scripts/extremes.py`와 `lineup/scripts/dispersion.py`의 결과, sit-val |
+| `lineup/scripts/scale.py [league]` | 타순 실험(생산성 배율): 삼성 9명의 생산성 배율별 최선·최악 타순. `league`를 주면 리그 평균 수준을 ×1로 둔다 | `data/`의 선수 능력, sit-val |
+| `lineup/scripts/scale-league.py` | 타순 실험(리그 환경 기준 생산성 배율, 10개 구단): 구단 10개 × 배율 5개의 9! 전수 계산(6코어에서 1시간 남짓) | `data/`의 선수 능력, sit-val |
+
+### 부록(`appendix/scripts/`)
+
+| 스크립트 | 하는 일 | 필요한 원본 |
+| --- | --- | --- |
+| `appendix/scripts/re24-vs-sitval.py 2024 2025` | 부록 모델 검증: MLB 실제 RE24와 sit-val 모델 RE24 비교. 결과 표를 `appendix/data/`에 저장 | Retrosheet, sit-val |
+| `appendix/scripts/bunt-outcome-re.py` | 부록 번트 처음 실험: 번트 결과 분포를 넣은 재계산 | Retrosheet, `appendix/data/`의 RE24 표 |
+| `appendix/scripts/markov-kbo-re24.py [땅볼 비율]` | 부록 모델 검증: KBO 2025 입력 모델 RE24와 타석당 득점 | sit-val |
+| `appendix/scripts/bunt-by-batting-average.py` | 부록 번트 실험(타율 기준): 환경·타율별 번트 손익. 결과를 `appendix/data/`에 저장 | `data/`의 리그 합계와 번트 결과 분포, sit-val |
+
+### 그래프와 재현 검사
+
 - 그래프: 문서의 그래프는 실험 폴더마다 있는 `charts/`의 Vega-Lite 파일(`.vl.json`)이고, 같은 실험 폴더 `data/`의 표를 그대로 읽는다.
   - 사이트 빌더는 코드를 실행하지 않으므로 그래프에 필요한 값(예: ◆ 위치)은 스크립트가 미리 표로 만든다.
-- 재현 검사: `.github/workflows/reproduce.yml`이 `analysis/`나 표(`data/`, 실험 폴더의 `data/`)가 바뀐 push마다 빠른 계산(번트, 순위, 분산, 불확실성)을 다시 돌려 `check-reproduce.py`로 커밋된 표와 비교한다.
+- 재현 검사: `.github/workflows/reproduce.yml`이 `analysis/`, 실험 폴더의 `scripts/`, 표(`data/`, 실험 폴더의 `data/`)가 바뀐 push마다 빠른 계산(번트, 순위, 분산, 불확실성)을 다시 돌려 `analysis/check-reproduce.py`로 커밋된 표와 비교한다.
   - 허용 오차는 결정적 계산 1e-4, 재표집 구간 0.01이다.
   - 타순 전수 탐색까지 다시 돌리려면 Actions에서 `full`을 켜고 수동 실행한다(2시간 안팎).
-  - 기록실·문자중계·Retrosheet 원본이 필요한 스크립트와 `lineup-runner.py`는 돌리지 않는다.
+  - 기록실·문자중계·Retrosheet 원본이 필요한 스크립트와 `lineup/scripts/runner.py`는 돌리지 않는다.
 - 2026-12-23의 번트 실험(KBO 2025 입력, 9인 타순에서 5·6번 타자만 바꾼 비교)은 스크립트가 남아 있지 않다.
   - 설계는 [번트 실험: 처음 실험](appendix/번트-실험-초기.md)에 있다.
-  - 다시 돌리려면 `sitval/run.mjs`를 타자별 능력을 받도록 고쳐야 한다.
+  - 다시 돌리려면 `analysis/sitval/run.mjs`를 타자별 능력을 받도록 고쳐야 한다.

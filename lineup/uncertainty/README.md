@@ -72,4 +72,4 @@
 ## 자료
 
 - 결과 표: [data/uncertainty-lineup-gap.csv](data/uncertainty-lineup-gap.csv), [data/uncertainty-dispersion-corr.csv](data/uncertainty-dispersion-corr.csv)
-- 스크립트: `analysis/uncertainty.py`(통계 함수는 `analysis/stats.py`)
+- 스크립트: `lineup/scripts/uncertainty.py`(통계 함수는 `analysis/stats.py`)

@@ -111,4 +111,4 @@
 ## 자료
 
 - 결과 표: [data/uncertainty-bunt.csv](data/uncertainty-bunt.csv)(환경·단계별 95% 구간), [data/uncertainty-bunt-breakeven.csv](data/uncertainty-bunt-breakeven.csv)(손익이 바뀌는 OPS의 95% 구간), [data/sensitivity-bunt.csv](data/sensitivity-bunt.csv)(민감도)
-- 스크립트: `analysis/uncertainty.py`(통계 함수는 `analysis/stats.py`)
+- 스크립트: `bunt/scripts/uncertainty.py`(통계 함수는 `analysis/stats.py`)

@@ -1,8 +1,11 @@
 """[번트 실험] MLB 2015~2026 정규시즌 1~8회 무사 1루(고의사구 제외)에서 번트 타구가 나온 타석의 결과 상태 분포를
 data/mlb-bunt-outcomes-2015-2026.csv로 저장한다. 열: 번트 뒤 아웃(3 이상은 3), 주자(1·2·3루), 그 플레이의 득점, 비율, 타석 수.
 번트 타구가 나온 타석만 센다(파울·헛스윙으로 끝난 번트 시도는 Retrosheet bunt 표시에 잡히지 않는다).
-먼저 fetch/fetch-retrosheet.py 2015 2026, build-retrosheet-pa.py 2015 2026 실행."""
+먼저 analysis/fetch/fetch-retrosheet.py 2015 2026, analysis/build-retrosheet-pa.py 2015 2026 실행."""
 import pandas as pd
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
 from paths import RETRO, DATA
 
 D = pd.read_pickle(RETRO / 'pa.pkl')

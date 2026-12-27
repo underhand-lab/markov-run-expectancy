@@ -279,4 +279,4 @@
   - [data/bunt-runs-fine.csv](data/bunt-runs-fine.csv): 0.05 간격 결과
   - [data/bunt-runs-env-average.csv](data/bunt-runs-env-average.csv): 환경 평균 타자의 값(그래프의 ◆)
   - [data/bunt-runs-breakeven.csv](data/bunt-runs-breakeven.csv): 번트가 손해로 바뀌는 OPS
-- 스크립트: `analysis/bunt-by-ops.py`(환경의 정의는 `analysis/bunt_envs.py`, 계산은 `analysis/sitval/bunt.mjs`), 번트 결과 분포는 `analysis/mlb-bunt-outcomes.py`
+- 스크립트: `bunt/scripts/by-ops.py`(환경의 정의는 `bunt/scripts/envs.py`, 계산은 `analysis/sitval/bunt.mjs`), 번트 결과 분포는 `bunt/scripts/mlb-outcomes.py`

@@ -2,8 +2,11 @@
 MLB 실제 번트 타구의 결과 분포(성공, 선행 주자 아웃, 병살, 아웃 없이 삶)로 번트의 기대값을 다시 계산한다.
 상태 가치는 appendix/data/의 RE24 표(2024·2025 평균, 실제와 sit-val 기본값 두 가지)를 쓴다.
 번트 타구가 나온 타석만 센다(헛스윙·파울 삼진으로 끝난 번트 시도는 Retrosheet bunt 표시에 잡히지 않는다).
-먼저 build-retrosheet-pa.py 1990 2026 실행."""
+먼저 analysis/build-retrosheet-pa.py 1990 2026 실행."""
 import pandas as pd, numpy as np
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
 from paths import RETRO, MLB_RE24
 
 re = pd.read_csv(MLB_RE24).groupby(['outs', 'runner_1b', 'runner_2b', 'runner_3b'])[['actual_re', 'sitval_default']].mean()

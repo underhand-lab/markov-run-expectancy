@@ -1,5 +1,5 @@
 """[타순 실험: 실력 분산] KBO 2025 구단별 타자 9명의 실력 분산을 구해 최선·최악 타순 차이와 비교한다.
-사용: python lineup-dispersion.py  (먼저 lineup-extremes.py, lineup-runner.py)
+사용: python lineup/scripts/dispersion.py  (먼저 lineup/scripts/extremes.py, lineup/scripts/runner.py)
 - 선수 실력: '그 선수 9명으로만 짠 타선'의 9이닝 기대 득점(KBO 2025 리그 공통 주루). 참고로 출루율·장타율도 쓴다.
 - 분산은 9명의 모표준편차로 적는다. 구단은 실력 표준편차가 큰 순서로 정렬한다.
 - 엔트로피: 9명의 실력을 합이 1인 몫으로 바꾼 분포의 섀넌 엔트로피(자연로그). 모두 같으면 ln 9다.
@@ -9,6 +9,9 @@
 import json
 import numpy as np
 import pandas as pd
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
 from paths import DATA, DISPERSION, EXTREMES, RUNNER
 import sitval_engine as sv
 

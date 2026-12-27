@@ -1,6 +1,6 @@
 """[번트 실험] 환경과 현재 타자의 생산성(OPS)별로 무사 1루 강공과 번트(항상 성공, MLB 실제 번트 타구 결과 분포)의
-기대 득점·득점 확률(1점 이상)을 계산한다. 사용: python bunt-by-ops.py
-실험은 둘이고 계산은 같다. 환경의 정의는 bunt_envs.py에 있다.
+기대 득점·득점 확률(1점 이상)을 계산한다. 사용: python bunt/scripts/by-ops.py
+실험은 둘이고 계산은 같다. 환경의 정의는 bunt/scripts/envs.py에 있다.
 - 실제 리그(KBO 2025, MLB 2025) → bunt/league/data/bunt-league*.csv
 - 득점 환경(9이닝 1점~10점, 1점 간격) → bunt/runs/data/bunt-runs*.csv
 실험마다 표가 넷이다.
@@ -14,7 +14,10 @@
 - 타순: 현재 타자만 생산성별 타자, 나머지 8명은 그 환경의 평균 타자. 주루는 sit-val 기본값. 값은 그 이닝이 끝날 때까지다."""
 import numpy as np
 import pandas as pd
-from bunt_envs import FINE, LEAGUES, OUTCOMES, RUNS, SCALES, breakeven, envs
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
+from envs import FINE, LEAGUES, OUTCOMES, RUNS, SCALES, breakeven, envs
 from paths import BUNT_LEAGUE, BUNT_RUNS, ensure
 import sitval_engine as sv
 

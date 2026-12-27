@@ -1,5 +1,5 @@
 """Retrosheet 연도별 plays ZIP에서 필요한 열만 읽어 하나의 피클(work/retrosheet/pa.pkl)로 합친다.
-사용: python build-retrosheet-pa.py 1990 2026  (먼저 fetch/fetch-retrosheet.py 실행)"""
+사용: python analysis/build-retrosheet-pa.py 1990 2026  (먼저 analysis/fetch/fetch-retrosheet.py 실행)"""
 import sys, zipfile, pandas as pd
 from paths import RETRO
 COLS = ['gid','inning','top_bot','batter','pitcher','pa','ab','single','double','triple','hr','sh','sf','hbp','walk','k','iw','roe','fc','gdp',

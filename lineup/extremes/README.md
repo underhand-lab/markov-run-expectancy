@@ -111,4 +111,4 @@
 ## 자료
 
 - 결과 표: [data/kbo-2025-lineup-extremes.csv](data/kbo-2025-lineup-extremes.csv), 생산성 순위: [data/kbo-2025-lineup-rank.csv](data/kbo-2025-lineup-rank.csv)
-- 스크립트: `analysis/lineup-extremes.py`(계산은 `analysis/sitval/lineup-exhaust.mjs`), 순위는 `analysis/lineup-rank.py`
+- 스크립트: `lineup/scripts/extremes.py`(계산은 `analysis/sitval/lineup-exhaust.mjs`), 순위는 `lineup/scripts/rank.py`

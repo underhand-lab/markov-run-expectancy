@@ -2,13 +2,13 @@
 # 무엇을 얼마나 허용하는지는 analysis/check-reproduce.py 맨 위에 있다.
 # - push: 빠른 계산(번트, 순위, 분산, 불확실성)만. 10분 안팎
 # - 수동 실행(Actions → 재현 검사 → Run workflow)에서 full을 켜면 타순 전수 탐색까지(2시간 안팎)
-# 기록실·문자중계·Retrosheet 원본이 필요한 스크립트와 아직 릴리스 전 sit-val 번들이 필요한 lineup-runner.py는 돌리지 않는다.
+# 기록실·문자중계·Retrosheet 원본이 필요한 스크립트와 아직 릴리스 전 sit-val 번들이 필요한 lineup/scripts/runner.py는 돌리지 않는다.
 name: 재현 검사
 
 on:
   push:
     branches: [main]
-    paths: ['analysis/**', '**/data/**', 'datapackage.json', '.github/workflows/reproduce.yml']
+    paths: ['analysis/**', '**/scripts/**', '**/data/**', 'datapackage.json', '.github/workflows/reproduce.yml']
   workflow_dispatch:
     inputs:
       full:
@@ -23,9 +23,6 @@ jobs:
   reproduce:
     runs-on: ubuntu-latest
     timeout-minutes: 240
-    defaults:
-      run:
-        working-directory: analysis
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -34,23 +31,24 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
-      - run: pip install -r requirements.txt
+      - run: pip install -r analysis/requirements.txt
       - name: 타순 전수 탐색
         if: ${{ inputs.full }}
         run: |
-          python lineup-extremes.py
-          python lineup-scale.py
-          python lineup-scale.py league
-          python lineup-scale-league.py
+          python lineup/scripts/extremes.py
+          python lineup/scripts/scale.py
+          python lineup/scripts/scale.py league
+          python lineup/scripts/scale-league.py
       - name: 빠른 계산
         run: |
-          python bunt-by-ops.py
-          python bunt-by-batting-average.py
-          python lineup-rank.py
-          python lineup-dispersion.py
-          python uncertainty.py
+          python bunt/scripts/by-ops.py
+          python appendix/scripts/bunt-by-batting-average.py
+          python lineup/scripts/rank.py
+          python lineup/scripts/dispersion.py
+          python bunt/scripts/uncertainty.py
+          python lineup/scripts/uncertainty.py
       - name: 커밋된 표와 비교
-        run: python check-reproduce.py
+        run: python analysis/check-reproduce.py
       - name: 다르면 다시 만든 표를 남긴다
         if: failure()
         uses: actions/upload-artifact@v7

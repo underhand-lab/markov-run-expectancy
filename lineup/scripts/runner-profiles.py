@@ -1,5 +1,5 @@
 """[타순 실험: 선수별 주루] KBO 2025 정규시즌 문자중계에서 sit-val 주루값(RunnerStats)을 리그 공통값과 선수별 값으로 뽑는다.
-사용: python runner-profiles.py  (work/kbo-relay/에 네이버 스포츠 2025 정규시즌 문자중계 경기별 JSON 720개가 있어야 한다.
+사용: python lineup/scripts/runner-profiles.py  (work/kbo-relay/에 네이버 스포츠 2025 정규시즌 문자중계 경기별 JSON 720개가 있어야 한다.
      문자중계 원본과 받는 스크립트는 공개하지 않는다. 결과 주루값은 lineup/runner/data/에 있다)
 - 주자는 문자중계 상황의 루 값(타순 번호)과 'N번타자 이름' 소개, '대주자 … 교체' 문구로 누구인지 찾는다.
 - 기회와 결과(sit-val 항목과 같은 조건):
@@ -17,6 +17,9 @@ import collections
 import json
 import re
 import pandas as pd
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
 from paths import WORK, RUNNER as RESULT_DIR
 
 TEAMS = {'HT': 'KIA', 'KT': 'KT', 'LG': 'LG', 'NC': 'NC', 'SK': 'SSG', 'OB': '두산', 'LT': '롯데', 'SS': '삼성', 'WO': '키움', 'HH': '한화'}

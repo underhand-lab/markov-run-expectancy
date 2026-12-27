@@ -1,6 +1,8 @@
 """[흡수 마르코프 모델] MLB 실제 RE24(Retrosheet)와 같은 시즌 리그 타격을 넣은 sit-val RE24 비교, 주루 비율, 주루값 보정 효과.
-결과 표를 appendix/data/에, 모델 입력을 data/에 저장한다. 사용: python re24-vs-sitval.py 2024 2025 (먼저 build-retrosheet-pa.py)"""
+결과 표를 appendix/data/에, 모델 입력을 data/에 저장한다. 사용: python appendix/scripts/re24-vs-sitval.py 2024 2025 (먼저 analysis/build-retrosheet-pa.py)"""
 import sys, json, numpy as np, pandas as pd
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
 from paths import RETRO, DATA, MLB_RE24
 import sitval_engine as sv
 

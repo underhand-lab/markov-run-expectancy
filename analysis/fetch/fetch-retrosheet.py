@@ -1,4 +1,4 @@
-"""Retrosheet 연도별 타석 기록(plays CSV)을 내려받는다. 사용: python fetch/fetch-retrosheet.py 1990 2026"""
+"""Retrosheet 연도별 타석 기록(plays CSV)을 내려받는다. 사용: python analysis/fetch/fetch-retrosheet.py 1990 2026"""
 import sys, time, urllib.request
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1]))
 from paths import RETRO, ensure
