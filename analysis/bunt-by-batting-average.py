@@ -1,6 +1,6 @@
 """[부록 번트 실험: 타율 기준] 네 환경(KBO 2025, MLB 2025, 극단적 고득점, 극단적 저득점)과 현재 타자의 타율(.000~.400)별로
 무사 1루 강공과 번트(항상 성공, MLB 실제 번트 타구 결과 분포)의 기대 득점·득점 확률(1점 이상)을 계산한다.
-결과는 data/bunt-by-batting-average.csv. 사용: python bunt-by-batting-average.py
+결과는 appendix/data/bunt-by-batting-average.csv. 사용: python bunt-by-batting-average.py
 - KBO 2025: data/kbo-team-batting-2025.csv의 리그 합계. 몸에 맞는 공은 볼넷에, 희생번트는 뺀다. 인플레이 아웃은 땅볼·뜬공 반씩.
 - MLB 2025: data/sitval-input-mlb-2025.json(Retrosheet 타석 기록 합계)
 - 극단적 고득점·저득점: KBO 2025 평균 타자의 볼넷·안타 비율을 같은 배수로 늘리거나 줄여 9이닝 기대 득점을 10점, 2점에 맞춘다.
@@ -8,7 +8,7 @@
 - 타순: 현재 타자만 타율별 타자, 나머지 8명은 그 환경의 평균 타자. 주루는 sit-val 기본값. 값은 그 이닝이 끝날 때까지다."""
 import json
 import pandas as pd
-from paths import DATA, KBO_TEAM_BATTING_2025
+from paths import DATA, KBO_TEAM_BATTING_2025, APPENDIX
 import sitval_engine as sv
 
 d = pd.read_csv(KBO_TEAM_BATTING_2025).sum(numeric_only=True)
@@ -28,7 +28,7 @@ R['success_d_re'] = R.success_re - R.swing_re
 R['success_d_score'] = R.success_score - R.swing_score
 R['actual_d_re'] = R.actual_re - R.swing_re
 R['actual_d_score'] = R.actual_score - R.swing_score
-R.round(4).to_csv(DATA / 'bunt-by-batting-average.csv', index=False)
+R.round(4).to_csv(APPENDIX / 'bunt-by-batting-average.csv', index=False)
 
 for env, g in R.groupby('env', sort=False):
     f = g.iloc[0]

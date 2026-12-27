@@ -28,7 +28,7 @@
 | 한화 | 0.120 | [0.043, 0.203] | 100.0% | 284 | 3,763 |
 | LG | 0.118 | [0.055, 0.190] | 100.0% | 385 | 4,624 |
 
-[구단별 최선 - 최악 차이와 95% 구간](../../charts/lineup-gap-interval.vl.json)
+[구단별 최선 - 최악 차이와 95% 구간](charts/lineup-gap-interval.vl.json)
 
 - 10개 구단 모두 구간이 0보다 크다.
   - 한 시즌 표본의 흔들림을 넣어도 타순은 경기당 0.04점 이상의 차이를 낸다.
@@ -71,5 +71,5 @@
 
 ## 자료
 
-- 결과 표: [data/uncertainty-lineup-gap.csv](../../data/uncertainty-lineup-gap.csv), [data/uncertainty-dispersion-corr.csv](../../data/uncertainty-dispersion-corr.csv)
+- 결과 표: [data/uncertainty-lineup-gap.csv](data/uncertainty-lineup-gap.csv), [data/uncertainty-dispersion-corr.csv](data/uncertainty-dispersion-corr.csv)
 - 스크립트: `analysis/uncertainty.py`(통계 함수는 `analysis/stats.py`)

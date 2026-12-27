@@ -2,9 +2,9 @@
 사용: python lineup-rank.py (먼저 lineup-extremes.py)
 - 생산성: 그 선수 9명으로만 짠 타선의 9이닝 기대 득점(선수 실력). 주루는 타순 실험과 같은 sit-val 기본값이다.
   순위는 팀 9명 안에서 높은 순서로 1~9위다.
-- 결과: data/kbo-2025-lineup-rank.csv(구단·타순 자리별 선수와 순위), data/kbo-2025-player-solo-default.csv(선수 실력)"""
+- 결과: lineup/extremes/data/kbo-2025-lineup-rank.csv(구단·타순 자리별 선수와 순위), lineup/extremes/data/kbo-2025-player-solo-default.csv(선수 실력)"""
 import pandas as pd
-from paths import DATA
+from paths import DATA, DISPERSION, EXTREMES
 import sitval_engine as sv
 
 KEYS = ['bb', '1B', '2B', '3B', 'hr', 'so', 'go', 'fo']
@@ -12,22 +12,22 @@ P = pd.read_csv(DATA / 'kbo-2025-lineup-players.csv')
 solo = pd.DataFrame(sv.node('player-solo.mjs', {'runner': sv.DEFAULT_RUNNER, 'players': [
     {'team': r.team, 'name': r['name'], 'ability': {k: r[k] / r.pa_model for k in KEYS}} for _, r in P.iterrows()]}))
 solo['rank'] = solo.groupby('team').solo.rank(ascending=False, method='min').astype(int)
-solo.round(4).to_csv(DATA / 'kbo-2025-player-solo-default.csv', index=False)
+solo.round(4).to_csv(EXTREMES / 'kbo-2025-player-solo-default.csv', index=False)
 
-old = pd.read_csv(DATA / 'kbo-2025-player-solo-re.csv')  # 리그 공통 주루로 계산한 선수 실력
+old = pd.read_csv(DISPERSION / 'kbo-2025-player-solo-re.csv')  # 리그 공통 주루로 계산한 선수 실력
 old['rank_common'] = old.groupby('team').solo.rank(ascending=False, method='min').astype(int)
 m = solo.merge(old[['team', 'name', 'rank_common']], on=['team', 'name'])
 print('리그 공통 주루와 순위가 다른 선수:', len(m[m['rank'] != m.rank_common]))
 
 rank = {(r.team, r['name']): r['rank'] for _, r in solo.iterrows()}
-E = pd.read_csv(DATA / 'kbo-2025-lineup-extremes.csv')
+E = pd.read_csv(EXTREMES / 'kbo-2025-lineup-extremes.csv')
 rows = []
 for _, e in E.iterrows():
     for kind in ['best', 'worst']:
         for slot, name in enumerate(e[f'{kind}_order'].split(' / '), 1):
             rows.append(dict(team=e.team, kind=kind, slot=slot, name=name, rank=rank[(e.team, name)]))
 R = pd.DataFrame(rows)
-R.to_csv(DATA / 'kbo-2025-lineup-rank.csv', index=False)
+R.to_csv(EXTREMES / 'kbo-2025-lineup-rank.csv', index=False)
 
 for t, g in R.groupby('team', sort=False):
     print(f'- {t}')

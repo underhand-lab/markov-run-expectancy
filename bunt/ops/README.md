@@ -46,7 +46,7 @@
 - 그래프에서 점선(0)보다 위면 번트, 아래면 강공이 낫다.
 - ◆는 각 환경의 평균 타자 OPS다.
 
-[번트 기대 득점 변화(번트 결과는 실제 분포)](../../charts/bunt-re.vl.json)
+[번트 기대 득점 변화(번트 결과는 실제 분포)](charts/bunt-re.vl.json)
 
 - 기대 득점 변화(번트 결과는 실제 분포)
 
@@ -57,7 +57,7 @@
 | 고득점(9이닝 10점) | +0.416 | +0.154 | -0.114 | -0.387 | -0.666 |
 | 저득점(9이닝 2점) | +0.214 | +0.055 | -0.104 | -0.264 | -0.423 |
 
-[번트 득점 확률 변화(번트 결과는 실제 분포)](../../charts/bunt-score.vl.json)
+[번트 득점 확률 변화(번트 결과는 실제 분포)](charts/bunt-score.vl.json)
 
 - 득점 확률 변화(번트 결과는 실제 분포)
 
@@ -80,11 +80,11 @@
 ## OPS를 바꿔 보기
 
 - 현재 타자의 볼넷·안타 배수를 0\~2 사이에서 0.05 간격으로 바꿔 가며 네 환경의 번트 손익을 본다(번트 결과는 실제 분포).
-  - 값은 [data/bunt-by-ops-fine.csv](../../data/bunt-by-ops-fine.csv)를 읽는다.
+  - 값은 [data/bunt-by-ops-fine.csv](data/bunt-by-ops-fine.csv)를 읽는다.
 - 점선(0)보다 위면 번트, 아래면 강공이 낫다.
 - ◆는 각 환경의 평균 타자 OPS, 세로선과 큰 점은 그래프 아래 슬라이더로 고른 배수의 OPS다.
 
-[볼넷·안타 배수를 바꿔 본 번트 손익(번트 결과는 실제 분포)](../../charts/bunt-ops-slider.vl.json)
+[볼넷·안타 배수를 바꿔 본 번트 손익(번트 결과는 실제 분포)](charts/bunt-ops-slider.vl.json)
 
 ## KBO 2025
 
@@ -140,5 +140,5 @@
 
 ## 자료
 
-- 결과 표: [data/bunt-by-ops.csv](../../data/bunt-by-ops.csv), 0.05 간격 결과는 [data/bunt-by-ops-fine.csv](../../data/bunt-by-ops-fine.csv)
+- 결과 표: [data/bunt-by-ops.csv](data/bunt-by-ops.csv), 0.05 간격 결과는 [data/bunt-by-ops-fine.csv](data/bunt-by-ops-fine.csv)
 - 스크립트: `analysis/bunt-by-ops.py`(계산은 `analysis/sitval/bunt.mjs`), 번트 결과 분포는 `analysis/mlb-bunt-outcomes.py`
