@@ -3,11 +3,11 @@
 - 기준(×1): 구단마다 9명 모두의 출루 odds에 같은 값 c를 곱해, 타석 순 타순의 9이닝 기대 득점을
   KBO 2025 리그 평균 타자 9명 타선과 같게 맞춘다. ×k는 그 위에 출루 odds를 다시 k배 한다.
 - 배율, 주루(sit-val 기본값), 생산성 순위의 정의는 lineup-scale.py와 같다. 탐색은 362,880가지 전수 계산이다.
-- 결과: data/kbo-2025-lineup-scale-league.csv(구단·배율별 최선·최악 타순과 ×1 타순의 값),
-  data/kbo-2025-lineup-scale-league-rank.csv(구단·배율·타순 자리별 선수와 순위)"""
+- 결과: lineup/scale/data/kbo-2025-lineup-scale-league.csv(구단·배율별 최선·최악 타순과 ×1 타순의 값),
+  lineup/scale/data/kbo-2025-lineup-scale-league-rank.csv(구단·배율·타순 자리별 선수와 순위)"""
 from concurrent.futures import ThreadPoolExecutor
 import pandas as pd
-from paths import DATA, KBO_TEAM_BATTING_2025
+from paths import DATA, KBO_TEAM_BATTING_2025, SCALE
 import sitval_engine as sv
 
 SCALES = [0.25, 0.5, 1, 2, 4]
@@ -95,13 +95,13 @@ for _, r in R.iterrows():
         for slot, n in enumerate(r[f'{kind}_order'], 1):
             rows.append(dict(team=r.team, k=r.k, kind=kind, slot=slot, name=n, rank=rank[(r.team, r.k, n)]))
 K = pd.DataFrame(rows)
-K.to_csv(DATA / 'kbo-2025-lineup-scale-league-rank.csv', index=False)
+K.to_csv(SCALE / 'kbo-2025-lineup-scale-league-rank.csv', index=False)
 for kind in ['best', 'worst']:
     R[f'{kind}_ranks'] = [' / '.join(str(rank[(t, k, n)]) for n in o) for t, k, o in zip(R.team, R.k, R[f'{kind}_order'])]
     R[f'{kind}_order'] = R[f'{kind}_order'].map(' / '.join)
 cols = ['team', 'k', 'c', 'base', 'best', 'worst', 'diff', 'median', 'best_same', 'x1_best_loss', 'worst_same', 'x1_worst_gap',
         'best_order', 'best_ranks', 'worst_order', 'worst_ranks']
-R[cols].round(4).to_csv(DATA / 'kbo-2025-lineup-scale-league.csv', index=False)
+R[cols].round(4).to_csv(SCALE / 'kbo-2025-lineup-scale-league.csv', index=False)
 
 print('\n| 배율 | 최선 - 최악(평균) | 최선 타순이 ×1과 같은 구단 | ×1 최선 타순의 손해(평균 / 최대) | 손해 / 차이(평균) | 최악 타순이 ×1과 같은 구단 |')
 print('| --- | --- | --- | --- | --- | --- |')

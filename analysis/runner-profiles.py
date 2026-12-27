@@ -1,6 +1,6 @@
 """[타순 실험: 선수별 주루] KBO 2025 정규시즌 문자중계에서 sit-val 주루값(RunnerStats)을 리그 공통값과 선수별 값으로 뽑는다.
 사용: python runner-profiles.py  (work/kbo-relay/에 네이버 스포츠 2025 정규시즌 문자중계 경기별 JSON 720개가 있어야 한다.
-     문자중계 원본과 받는 스크립트는 공개하지 않는다. 결과 주루값은 data/에 있다)
+     문자중계 원본과 받는 스크립트는 공개하지 않는다. 결과 주루값은 lineup/runner/data/에 있다)
 - 주자는 문자중계 상황의 루 값(타순 번호)과 'N번타자 이름' 소개, '대주자 … 교체' 문구로 누구인지 찾는다.
 - 기회와 결과(sit-val 항목과 같은 조건):
   도루  : 타석 시작에 1루(2루)에 주자가 있고 다음 루가 빈 타석. 그 타석 안의 '도루로 …진루'는 성공, '도루실패아웃'은 실패.
@@ -12,12 +12,12 @@
   폭투  : 주자가 있는 타석 중 폭투·포일로 진루한 타석의 비율. 리그 공통값이다(sit-val도 선수별 값이 없다).
 - 선수별 값은 리그 값을 사전으로 둔 축소 추정이다: (선수 횟수 + K × 리그 비율) / (선수 기회 + K).
   K는 도루 50타석, 나머지 20번이다. 기회가 적은 선수는 리그 값에 가깝다.
-- 결과: data/kbo-2025-runner-league.json(리그 공통 주루), data/kbo-2025-runner-players.csv(선수별 기회·횟수·주루값)."""
+- 결과: lineup/runner/data/kbo-2025-runner-league.json(리그 공통 주루), lineup/runner/data/kbo-2025-runner-players.csv(선수별 기회·횟수·주루값)."""
 import collections
 import json
 import re
 import pandas as pd
-from paths import WORK, DATA
+from paths import WORK, RUNNER as RESULT_DIR
 
 TEAMS = {'HT': 'KIA', 'KT': 'KT', 'LG': 'LG', 'NC': 'NC', 'SK': 'SSG', 'OB': '두산', 'LT': '롯데', 'SS': '삼성', 'WO': '키움', 'HH': '한화'}
 K = {'steal': 50, 'other': 20}
@@ -165,7 +165,7 @@ for g in GROUPS:
 L['go_r1_r2_out'] = league['go:0'] / league['go:n']
 L['go_b_r1_out'] = league['go:1'] / league['go:n']
 L = {k: round(v, 6) for k, v in L.items()}
-(DATA / 'kbo-2025-runner-league.json').write_text(json.dumps(L, ensure_ascii=False, indent=1) + '\n')
+(RESULT_DIR / 'kbo-2025-runner-league.json').write_text(json.dumps(L, ensure_ascii=False, indent=1) + '\n')
 
 rows = []
 for key, c in counts.items():
@@ -180,7 +180,7 @@ for key, c in counts.items():
         row.update({k: round(v, 6) for k, v in rates(c, g, L).items()})
     rows.append(row)
 P = pd.DataFrame(rows).sort_values(['team', 'n_s1'], ascending=[True, False])
-P.to_csv(DATA / 'kbo-2025-runner-players.csv', index=False)
+P.to_csv(RESULT_DIR / 'kbo-2025-runner-players.csv', index=False)
 
 print(f'경기 {len(files)}, 리그 기회:', {g: league[f"{g}:n"] for g in list(GROUPS) + ["go", "wp"]})
 print(json.dumps(L, ensure_ascii=False))

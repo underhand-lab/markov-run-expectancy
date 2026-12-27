@@ -116,7 +116,7 @@
 - 한화
   - 최선: 최재훈 / 문현빈 / 노시환 / 채은성 / 하주석 / 이진영 / 황영묵 / 김태연 / 손아섭
   - 최악: 김태연 / 하주석 / 손아섭 / 황영묵 / 이진영 / 문현빈 / 노시환 / 채은성 / 최재훈
-- 리그 공통 주루로 찾은 최선 타순은 [결과 표](../../data/kbo-2025-lineup-runner.csv)의 `common_best_order`에 있다.
+- 리그 공통 주루로 찾은 최선 타순은 [결과 표](data/kbo-2025-lineup-runner.csv)의 `common_best_order`에 있다.
 
 ## 탐색 방법 확인
 
@@ -143,6 +143,6 @@
 
 ## 자료
 
-- 결과 표: [data/kbo-2025-lineup-runner.csv](../../data/kbo-2025-lineup-runner.csv)
-- 주루값: [data/kbo-2025-runner-league.json](../../data/kbo-2025-runner-league.json)(리그 공통), [data/kbo-2025-runner-players.csv](../../data/kbo-2025-runner-players.csv)(선수별 기회·횟수·값)
+- 결과 표: [data/kbo-2025-lineup-runner.csv](data/kbo-2025-lineup-runner.csv)
+- 주루값: [data/kbo-2025-runner-league.json](data/kbo-2025-runner-league.json)(리그 공통), [data/kbo-2025-runner-players.csv](data/kbo-2025-runner-players.csv)(선수별 기회·횟수·값)
 - 스크립트: `analysis/runner-profiles.py`(주루값), `analysis/lineup-runner.py`(계산은 `analysis/sitval/lineup-runner.mjs`)

@@ -5,7 +5,7 @@
  "resources": [
   {
    "name": "bunt-by-batting-average",
-   "path": "bunt-by-batting-average.csv",
+   "path": "appendix/data/bunt-by-batting-average.csv",
    "title": "번트 실험(부록, 타율 기준): 환경·현재 타자 타율별 강공과 번트",
    "format": "csv",
    "encoding": "utf-8",
@@ -116,7 +116,7 @@
   },
   {
    "name": "bunt-by-ops-env-average",
-   "path": "bunt-by-ops-env-average.csv",
+   "path": "bunt/ops/data/bunt-by-ops-env-average.csv",
    "title": "번트 실험: 각 환경의 평균 타자 OPS에서의 값(그래프의 ◆). 0.05 간격 결과 사이를 직선으로 이었다",
    "format": "csv",
    "encoding": "utf-8",
@@ -167,7 +167,7 @@
   },
   {
    "name": "bunt-by-ops-fine",
-   "path": "bunt-by-ops-fine.csv",
+   "path": "bunt/ops/data/bunt-by-ops-fine.csv",
    "title": "번트 실험: 같은 계산을 볼넷·안타 배수 0~2, 0.05 간격으로",
    "format": "csv",
    "encoding": "utf-8",
@@ -228,7 +228,7 @@
   },
   {
    "name": "bunt-by-ops",
-   "path": "bunt-by-ops.csv",
+   "path": "bunt/ops/data/bunt-by-ops.csv",
    "title": "번트 실험: 환경·현재 타자 생산성(OPS)별 강공과 번트의 기대 득점·득점 확률",
    "format": "csv",
    "encoding": "utf-8",
@@ -344,7 +344,7 @@
   },
   {
    "name": "kbo-2025-lineup-dispersion",
-   "path": "kbo-2025-lineup-dispersion.csv",
+   "path": "lineup/dispersion/data/kbo-2025-lineup-dispersion.csv",
    "title": "타순 실험: 구단별 선수 실력 분산과 최선 - 최악 차이",
    "format": "csv",
    "encoding": "utf-8",
@@ -420,7 +420,7 @@
   },
   {
    "name": "kbo-2025-lineup-extremes",
-   "path": "kbo-2025-lineup-extremes.csv",
+   "path": "lineup/extremes/data/kbo-2025-lineup-extremes.csv",
    "title": "타순 실험: 구단별 최선·최악 타순(전수 계산, sit-val 기본 주루)",
    "format": "csv",
    "encoding": "utf-8",
@@ -511,7 +511,7 @@
   },
   {
    "name": "kbo-2025-lineup-players",
-   "path": "kbo-2025-lineup-players.csv",
+   "path": "data/kbo-2025-lineup-players.csv",
    "title": "타순 실험의 선수: KBO 2025 구단마다 타석이 가장 많은 9명과 능력(횟수)",
    "format": "csv",
    "encoding": "utf-8",
@@ -602,7 +602,7 @@
   },
   {
    "name": "kbo-2025-lineup-rank",
-   "path": "kbo-2025-lineup-rank.csv",
+   "path": "lineup/extremes/data/kbo-2025-lineup-rank.csv",
    "title": "타순 실험: 최선·최악 타순의 자리별 선수와 팀 내 생산성 순위",
    "format": "csv",
    "encoding": "utf-8",
@@ -638,7 +638,7 @@
   },
   {
    "name": "kbo-2025-lineup-runner",
-   "path": "kbo-2025-lineup-runner.csv",
+   "path": "lineup/runner/data/kbo-2025-lineup-runner.csv",
    "title": "타순 실험(선수별 주루): 리그 공통·선수별 주루의 최선·최악 타순",
    "format": "csv",
    "encoding": "utf-8",
@@ -784,7 +784,7 @@
   },
   {
    "name": "kbo-2025-lineup-scale-league-rank",
-   "path": "kbo-2025-lineup-scale-league-rank.csv",
+   "path": "lineup/scale/data/kbo-2025-lineup-scale-league-rank.csv",
    "title": "타순 실험(리그 환경 기준 생산성 배율, 10개 구단): 구단·배율·타순 자리별 선수와 순위",
    "format": "csv",
    "encoding": "utf-8",
@@ -825,7 +825,7 @@
   },
   {
    "name": "kbo-2025-lineup-scale-league",
-   "path": "kbo-2025-lineup-scale-league.csv",
+   "path": "lineup/scale/data/kbo-2025-lineup-scale-league.csv",
    "title": "타순 실험(리그 환경 기준 생산성 배율, 10개 구단): 구단·배율별 최선·최악 타순",
    "format": "csv",
    "encoding": "utf-8",
@@ -916,7 +916,7 @@
   },
   {
    "name": "kbo-2025-player-solo-default",
-   "path": "kbo-2025-player-solo-default.csv",
+   "path": "lineup/extremes/data/kbo-2025-player-solo-default.csv",
    "title": "선수 실력(sit-val 기본 주루)",
    "format": "csv",
    "encoding": "utf-8",
@@ -947,7 +947,7 @@
   },
   {
    "name": "kbo-2025-player-solo-re",
-   "path": "kbo-2025-player-solo-re.csv",
+   "path": "lineup/dispersion/data/kbo-2025-player-solo-re.csv",
    "title": "선수 실력(KBO 2025 리그 공통 주루)",
    "format": "csv",
    "encoding": "utf-8",
@@ -998,7 +998,7 @@
   },
   {
    "name": "kbo-2025-runner-players",
-   "path": "kbo-2025-runner-players.csv",
+   "path": "lineup/runner/data/kbo-2025-runner-players.csv",
    "title": "선수별 주루값(KBO 2025 문자중계, 리그 값으로 축소 추정)",
    "format": "csv",
    "encoding": "utf-8",
@@ -1214,7 +1214,7 @@
   },
   {
    "name": "kbo-team-batting-2025",
-   "path": "kbo-team-batting-2025.csv",
+   "path": "data/kbo-team-batting-2025.csv",
    "title": "KBO 2025 구단별 타격 합계(KBO 기록실)와 리그 합계",
    "format": "csv",
    "encoding": "utf-8",
@@ -1350,7 +1350,7 @@
   },
   {
    "name": "mlb-bunt-outcomes-2015-2026",
-   "path": "mlb-bunt-outcomes-2015-2026.csv",
+   "path": "data/mlb-bunt-outcomes-2015-2026.csv",
    "title": "MLB 2015~2026 1~8회 무사 1루 번트 타구의 결과 상태 분포(Retrosheet)",
    "format": "csv",
    "encoding": "utf-8",
@@ -1396,7 +1396,7 @@
   },
   {
    "name": "mlb-re24-actual-vs-sitval-2024-2025",
-   "path": "mlb-re24-actual-vs-sitval-2024-2025.csv",
+   "path": "appendix/data/mlb-re24-actual-vs-sitval-2024-2025.csv",
    "title": "MLB 2024·2025 상태별 실제 기대 득점과 sit-val 값",
    "format": "csv",
    "encoding": "utf-8",
@@ -1447,7 +1447,7 @@
   },
   {
    "name": "samsung-2025-lineup-scale-league",
-   "path": "samsung-2025-lineup-scale-league.csv",
+   "path": "lineup/scale/data/samsung-2025-lineup-scale-league.csv",
    "title": "타순 실험(리그 환경 기준 생산성 배율): 삼성 2025. ×1은 리그 평균 수준",
    "format": "csv",
    "encoding": "utf-8",
@@ -1528,7 +1528,7 @@
   },
   {
    "name": "samsung-2025-lineup-scale-players-league",
-   "path": "samsung-2025-lineup-scale-players-league.csv",
+   "path": "lineup/scale/data/samsung-2025-lineup-scale-players-league.csv",
    "title": "타순 실험(리그 환경 기준 생산성 배율): 배율별 선수 능력과 순위",
    "format": "csv",
    "encoding": "utf-8",
@@ -1574,7 +1574,7 @@
   },
   {
    "name": "samsung-2025-lineup-scale-players",
-   "path": "samsung-2025-lineup-scale-players.csv",
+   "path": "lineup/scale/data/samsung-2025-lineup-scale-players.csv",
    "title": "타순 실험(생산성 배율): 배율별 선수 능력과 순위",
    "format": "csv",
    "encoding": "utf-8",
@@ -1620,7 +1620,7 @@
   },
   {
    "name": "samsung-2025-lineup-scale",
-   "path": "samsung-2025-lineup-scale.csv",
+   "path": "lineup/scale/data/samsung-2025-lineup-scale.csv",
    "title": "타순 실험(생산성 배율): 삼성 2025 배율별 최선·최악 타순. ×1은 실제 기록",
    "format": "csv",
    "encoding": "utf-8",
@@ -1701,7 +1701,7 @@
   },
   {
    "name": "sensitivity-bunt",
-   "path": "sensitivity-bunt.csv",
+   "path": "bunt/uncertainty/data/sensitivity-bunt.csv",
    "title": "민감도: 주루와 땅볼 비중을 바꿨을 때 번트 손익이 바뀌는 OPS",
    "format": "csv",
    "encoding": "utf-8",
@@ -1732,7 +1732,7 @@
   },
   {
    "name": "uncertainty-bunt-breakeven",
-   "path": "uncertainty-bunt-breakeven.csv",
+   "path": "bunt/uncertainty/data/uncertainty-bunt-breakeven.csv",
    "title": "불확실성: 번트 손익이 바뀌는 OPS의 95% 구간",
    "format": "csv",
    "encoding": "utf-8",
@@ -1768,7 +1768,7 @@
   },
   {
    "name": "uncertainty-bunt",
-   "path": "uncertainty-bunt.csv",
+   "path": "bunt/uncertainty/data/uncertainty-bunt.csv",
    "title": "불확실성: 번트 손익의 95% 구간(번트 결과 분포 3,671개를 5,000번 다시 뽑음)",
    "format": "csv",
    "encoding": "utf-8",
@@ -1824,7 +1824,7 @@
   },
   {
    "name": "uncertainty-dispersion-corr",
-   "path": "uncertainty-dispersion-corr.csv",
+   "path": "lineup/uncertainty/data/uncertainty-dispersion-corr.csv",
    "title": "불확실성: 선수 실력 분산 지표와 타순 차이의 상관(구단 10개)",
    "format": "csv",
    "encoding": "utf-8",
@@ -1880,7 +1880,7 @@
   },
   {
    "name": "uncertainty-lineup-gap",
-   "path": "uncertainty-lineup-gap.csv",
+   "path": "lineup/uncertainty/data/uncertainty-lineup-gap.csv",
    "title": "불확실성: 최선·최악 타순 차이의 95% 구간(선수 타석 결과를 구단마다 500번 다시 뽑음)",
    "format": "csv",
    "encoding": "utf-8",
@@ -1931,21 +1931,21 @@
   },
   {
    "name": "kbo-2025-runner-league",
-   "path": "kbo-2025-runner-league.json",
+   "path": "lineup/runner/data/kbo-2025-runner-league.json",
    "title": "KBO 2025 리그 공통 주루값(sit-val RunnerStats 형식)",
    "format": "json",
    "encoding": "utf-8"
   },
   {
    "name": "sitval-input-mlb-2024",
-   "path": "sitval-input-mlb-2024.json",
+   "path": "data/sitval-input-mlb-2024.json",
    "title": "MLB 2024 리그 타격 합계와 주루(sit-val 입력 형식)",
    "format": "json",
    "encoding": "utf-8"
   },
   {
    "name": "sitval-input-mlb-2025",
-   "path": "sitval-input-mlb-2025.json",
+   "path": "data/sitval-input-mlb-2025.json",
    "title": "MLB 2025 리그 타격 합계와 주루(sit-val 입력 형식)",
    "format": "json",
    "encoding": "utf-8"

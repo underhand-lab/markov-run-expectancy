@@ -1,5 +1,5 @@
-"""재현 검사: 스크립트로 다시 만든 data/의 표를 git에 커밋된 표와 비교하고, data/datapackage.json의 열 설명이 표와 맞는지 본다.
-사용: python check-reproduce.py [비교할 git ref, 기본 HEAD]  (먼저 확인할 스크립트를 돌려 data/를 다시 쓴다)
+"""재현 검사: 스크립트로 다시 만든 표(data/와 실험 폴더의 data/)를 git에 커밋된 표와 비교하고, datapackage.json의 열 설명이 표와 맞는지 본다.
+사용: python check-reproduce.py [비교할 git ref, 기본 HEAD]  (먼저 확인할 스크립트를 돌려 표를 다시 쓴다)
 - 숫자 열은 파일마다 허용 오차(절댓값) 안이면 같다고 본다. 글자 열(타순, 이름)은 정확히 같아야 한다.
   - 기본 0.0001: 결정적 계산이고 표는 넷째 자리까지 저장한다. 마지막 자리 하나의 반올림 차이만 허용한다.
   - 부트스트랩·순열 검정(uncertainty-*.csv) 0.01: 시드를 고정했지만 numpy 판이 바뀌면 난수열이 달라질 수 있다.
@@ -11,26 +11,26 @@ import json
 import subprocess
 import sys
 import pandas as pd
-from paths import DATA
+from paths import DATA, REPO, RESULTS
 
 REF = sys.argv[1] if len(sys.argv) > 1 else 'HEAD'
 TOL = {'default': 1e-4, 'uncertainty-bunt.csv': 0.01, 'uncertainty-bunt-breakeven.csv': 0.01,
        'uncertainty-lineup-gap.csv': 0.01, 'uncertainty-dispersion-corr.csv': 0.01}
 IGNORE = {'kbo-2025-lineup-runner.csv': ['player_best_sec', 'player_worst_sec']}
-REPO = DATA.parent
+TABLES = sorted(f for d in [DATA, *RESULTS] for f in d.glob('*.csv'))
 
 
-def committed(name):
+def committed(path):
     try:
-        out = subprocess.run(['git', 'show', f'{REF}:data/{name}'], cwd=REPO, check=True, capture_output=True).stdout
+        out = subprocess.run(['git', 'show', f'{REF}:{path}'], cwd=REPO, check=True, capture_output=True).stdout
     except subprocess.CalledProcessError:
         return None
     return pd.read_csv(io.BytesIO(out))
 
 
 problems = []
-for f in sorted(DATA.glob('*.csv')):
-    old, new = committed(f.name), pd.read_csv(f)
+for f in TABLES:
+    old, new = committed(f.relative_to(REPO).as_posix()), pd.read_csv(f)
     if old is None:
         print(f'새 파일(비교 대상 없음): {f.name}')
         continue
@@ -54,10 +54,10 @@ for f in sorted(DATA.glob('*.csv')):
             problems.append(f'{f.name}:{c}: 글자 값 {n}행이 다르다(예: {a[a.astype(str) != b.astype(str)].iloc[0]!r} → {b[a.astype(str) != b.astype(str)].iloc[0]!r})')
 
 # datapackage.json: 모든 CSV에 자원이 있고, 열 이름·순서가 같고, 설명이 비어 있지 않아야 한다.
-pkg = json.loads((DATA / 'datapackage.json').read_text(encoding='utf-8'))
+pkg = json.loads((REPO / 'datapackage.json').read_text(encoding='utf-8'))
 res = {r['path']: r for r in pkg['resources']}
-for f in sorted(DATA.glob('*.csv')):
-    r = res.get(f.name)
+for f in TABLES:
+    r = res.get(f.relative_to(REPO).as_posix())
     if r is None:
         problems.append(f'datapackage.json: {f.name}의 설명이 없다')
         continue
@@ -69,7 +69,7 @@ for f in sorted(DATA.glob('*.csv')):
     if empty:
         problems.append(f'datapackage.json: {f.name}에 설명 없는 열 {empty}')
 for p in res:
-    if not (DATA / p).exists():
+    if not (REPO / p).exists():
         problems.append(f'datapackage.json: 없는 파일 {p}')
 
 if problems:
@@ -77,4 +77,4 @@ if problems:
     for p in problems:
         print(' -', p)
     sys.exit(1)
-print(f'재현 검사 통과({REF}와 비교, 표 {len(list(DATA.glob("*.csv")))}개)')
+print(f'재현 검사 통과({REF}와 비교, 표 {len(TABLES)}개)')

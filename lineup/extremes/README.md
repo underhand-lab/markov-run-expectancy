@@ -37,7 +37,7 @@
 ## 최선·최악 타순
 
 - 이름 뒤 괄호는 팀 9명 안의 생산성 순위(1위가 가장 높음)다.
-  - 생산성은 그 선수 9명으로만 짠 타선의 9이닝 기대 득점이고, 주루는 위 계산과 같은 sit-val 기본값이다([표](../../data/kbo-2025-player-solo-default.csv)).
+  - 생산성은 그 선수 9명으로만 짠 타선의 9이닝 기대 득점이고, 주루는 위 계산과 같은 sit-val 기본값이다([표](data/kbo-2025-player-solo-default.csv)).
 
 - KIA
   - 최선: 김선빈(2) / 나성범(3) / 최형우(1) / 위즈덤(4) / 김호령(5) / 오선우(6) / 한준수(9) / 김태군(8) / 박찬호(7)
@@ -96,7 +96,7 @@
   - 1위는 모두 6\~9번에 서고(9번 5곳), 1번은 6·8·9위다.
   - 다만 3번 자리는 최악 타순에서도 평균 4.6위로 상위와 하위가 섞인다.
 
-[타순 자리별 팀 내 생산성 순위(선: 10개 구단 평균, 띠: 범위)](../../charts/lineup-slot-rank.vl.json)
+[타순 자리별 팀 내 생산성 순위(선: 10개 구단 평균, 띠: 범위)](charts/lineup-slot-rank.vl.json)
 
 ## 탐색 방법 확인
 
@@ -110,5 +110,5 @@
 
 ## 자료
 
-- 결과 표: [data/kbo-2025-lineup-extremes.csv](../../data/kbo-2025-lineup-extremes.csv), 생산성 순위: [data/kbo-2025-lineup-rank.csv](../../data/kbo-2025-lineup-rank.csv)
+- 결과 표: [data/kbo-2025-lineup-extremes.csv](data/kbo-2025-lineup-extremes.csv), 생산성 순위: [data/kbo-2025-lineup-rank.csv](data/kbo-2025-lineup-rank.csv)
 - 스크립트: `analysis/lineup-extremes.py`(계산은 `analysis/sitval/lineup-exhaust.mjs`), 순위는 `analysis/lineup-rank.py`

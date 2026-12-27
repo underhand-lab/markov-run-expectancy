@@ -38,9 +38,9 @@
 | 고득점(9이닝 10점) | 0.563 [0.540, 0.586] | 0.795 [0.773, 0.817] |
 | 저득점(9이닝 2점) | 0.478 [0.456, 0.499] | 0.577 [0.555, 0.598] |
 
-[번트가 손해로 바뀌는 OPS와 95% 구간(기대 득점)](../../charts/bunt-breakeven-re.vl.json)
+[번트가 손해로 바뀌는 OPS와 95% 구간(기대 득점)](charts/bunt-breakeven-re.vl.json)
 
-[번트가 손해로 바뀌는 OPS와 95% 구간(득점 확률)](../../charts/bunt-breakeven-score.vl.json)
+[번트가 손해로 바뀌는 OPS와 95% 구간(득점 확률)](charts/bunt-breakeven-score.vl.json)
 
 - 환경끼리의 구간은 기대 득점에서 서로 겹치지만(저득점과 고득점은 겹치지 않는다), 득점 확률에서는 KBO와 MLB만 조금 겹친다.
   - 네 환경이 같은 번트 분포를 쓰므로, 다시 뽑은 표본마다 네 값은 함께 움직인다.
@@ -66,5 +66,5 @@
 
 ## 자료
 
-- 결과 표: [data/uncertainty-bunt.csv](../../data/uncertainty-bunt.csv)(환경·단계별 95% 구간), [data/uncertainty-bunt-breakeven.csv](../../data/uncertainty-bunt-breakeven.csv)(손익이 바뀌는 OPS의 95% 구간), [data/sensitivity-bunt.csv](../../data/sensitivity-bunt.csv)(민감도)
+- 결과 표: [data/uncertainty-bunt.csv](data/uncertainty-bunt.csv)(환경·단계별 95% 구간), [data/uncertainty-bunt-breakeven.csv](data/uncertainty-bunt-breakeven.csv)(손익이 바뀌는 OPS의 95% 구간), [data/sensitivity-bunt.csv](data/sensitivity-bunt.csv)(민감도)
 - 스크립트: `analysis/uncertainty.py`(통계 함수는 `analysis/stats.py`)
