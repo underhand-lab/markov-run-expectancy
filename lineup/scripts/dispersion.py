@@ -4,26 +4,26 @@
 - 분산은 9명의 모표준편차로 적는다. 구단은 실력 표준편차가 큰 순서로 정렬한다.
 - 엔트로피: 9명의 실력을 합이 1인 몫으로 바꾼 분포의 섀넌 엔트로피(자연로그). 모두 같으면 ln 9다.
   유효 선수 수 = e^엔트로피(모두 같으면 9). 작을수록 실력이 몇 명에게 쏠려 있다.
-- 입력: data/kbo-2025-lineup-players.csv, lineup/runner/data/kbo-2025-runner-league.json, lineup/extremes/data/kbo-2025-lineup-extremes.csv, lineup/runner/data/kbo-2025-lineup-runner.csv
-- 결과: lineup/dispersion/data/kbo-2025-lineup-dispersion.csv(구단별), lineup/dispersion/data/kbo-2025-player-solo-re.csv(선수별 실력)"""
+- 입력: data/kbo-2025-lineup-players.csv, lineup/2025/data/kbo-2025-runner-league.json, lineup/2025/data/kbo-2025-lineup-extremes.csv, lineup/2025/data/kbo-2025-lineup-runner.csv
+- 결과: lineup/2025/data/kbo-2025-lineup-dispersion.csv(구단별), lineup/2025/data/kbo-2025-player-solo-re.csv(선수별 실력)"""
 import json
 import numpy as np
 import pandas as pd
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
-from paths import DATA, DISPERSION, EXTREMES, RUNNER
+from paths import DATA, LINEUP
 import sitval_engine as sv
 
 KEYS = ['bb', '1B', '2B', '3B', 'hr', 'so', 'go', 'fo']
-league = json.loads((RUNNER / 'kbo-2025-runner-league.json').read_text())
+league = json.loads((LINEUP / 'kbo-2025-runner-league.json').read_text())
 for *head, last in [['1B_r2_home_safe', '1B_r2_home_out', '1B_r2_r3_safe'], ['1B_r1_r3_safe', '1B_r1_r3_out', '1B_r1_r2_safe'],
                     ['2B_r1_home_safe', '2B_r1_home_out', '2B_r1_r3_safe'], ['fo_r3_home_safe', 'fo_r3_home_out', 'fo_r3_r3_safe']]:
     league[last] = 1 - sum(league[k] for k in head)   # 저장할 때 반올림해서 합을 1로 맞춘다
 P = pd.read_csv(DATA / 'kbo-2025-lineup-players.csv')
 players = [{'team': r.team, 'name': r['name'], 'ability': {k: r[k] / r.pa_model for k in KEYS}} for _, r in P.iterrows()]
 P = P.merge(pd.DataFrame(sv.node('player-solo.mjs', {'runner': league, 'players': players})), on=['team', 'name'])
-P[['team', 'name', 'player_id', 'PA', 'avg', 'obp', 'slg', 'solo']].round(4).to_csv(DISPERSION / 'kbo-2025-player-solo-re.csv', index=False)
+P[['team', 'name', 'player_id', 'PA', 'avg', 'obp', 'slg', 'solo']].round(4).to_csv(LINEUP / 'kbo-2025-player-solo-re.csv', index=False)
 
 sd = lambda x: x.std(ddof=0)
 
@@ -37,13 +37,13 @@ T = P.groupby('team').agg(solo_mean=('solo', 'mean'), solo_sd=('solo', sd), solo
                           obp_sd=('obp', sd), slg_sd=('slg', sd), entropy=('solo', entropy))
 T['effective_n'] = np.exp(T.entropy)
 T['solo_cv'] = T.solo_sd / T.solo_mean
-ext = pd.read_csv(EXTREMES / 'kbo-2025-lineup-extremes.csv').set_index('team')
-run = pd.read_csv(RUNNER / 'kbo-2025-lineup-runner.csv').set_index('team')
+ext = pd.read_csv(LINEUP / 'kbo-2025-lineup-extremes.csv').set_index('team')
+run = pd.read_csv(LINEUP / 'kbo-2025-lineup-runner.csv').set_index('team')
 T['diff_default'] = ext.best - ext.worst
 T['diff_common'] = run.common_diff
 T['diff_player'] = run.player_diff
 T = T.sort_values('solo_sd', ascending=False)
-T.round(4).to_csv(DISPERSION / 'kbo-2025-lineup-dispersion.csv')
+T.round(4).to_csv(LINEUP / 'kbo-2025-lineup-dispersion.csv')
 
 top = P.loc[P.groupby('team').solo.idxmax()].set_index('team')['name']
 low = P.loc[P.groupby('team').solo.idxmin()].set_index('team')['name']

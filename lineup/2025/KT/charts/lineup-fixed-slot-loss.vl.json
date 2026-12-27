@@ -1,0 +1,119 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": "이 자리에 고정하면 피할 수 없는 손실(0.001점, 9이닝당)",
+  "height": 250,
+  "data": {
+    "url": "../../data/lineup-slots.csv"
+  },
+  "transform": [
+    {
+      "filter": "datum.team == 'KT'"
+    },
+    {
+      "filter": "datum.group == 'top1'"
+    },
+    {
+      "calculate": "datum.fixed_slot_loss * 1000",
+      "as": "m"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "slot",
+      "type": "ordinal",
+      "title": "타순",
+      "axis": {
+        "labelAngle": 0
+      }
+    },
+    "y": {
+      "field": "name",
+      "type": "nominal",
+      "title": null,
+      "sort": {
+        "field": "pa_rank",
+        "op": "min"
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rect",
+        "tooltip": true
+      },
+      "encoding": {
+        "color": {
+          "field": "m",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              0,
+              60
+            ],
+            "clamp": true,
+            "range": [
+              "#eef3fb",
+              "#12489a"
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "title": "선수"
+          },
+          {
+            "field": "pa_rank",
+            "title": "타석수 순위"
+          },
+          {
+            "field": "slot",
+            "title": "타순"
+          },
+          {
+            "field": "m",
+            "title": "손실(0.001점)",
+            "format": ".0f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 11
+      },
+      "encoding": {
+        "text": {
+          "field": "m",
+          "type": "quantitative",
+          "format": ".0f"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.m > 27",
+            "value": "#ffffff"
+          },
+          "value": "#1f2430"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.pa_rank == datum.slot"
+        }
+      ],
+      "mark": {
+        "type": "rect",
+        "filled": false,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      }
+    }
+  ],
+  "width": 560
+}

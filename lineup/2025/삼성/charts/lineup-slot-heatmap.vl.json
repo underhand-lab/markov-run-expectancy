@@ -1,0 +1,515 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "vconcat": [
+    {
+      "hconcat": [
+        {
+          "title": "상위 1%: 자리 비율(%)",
+          "width": 290,
+          "height": 250,
+          "data": {
+            "url": "../../data/lineup-slots.csv"
+          },
+          "transform": [
+            {
+              "filter": "datum.team == '삼성'"
+            },
+            {
+              "filter": "datum.group == 'top1'"
+            },
+            {
+              "calculate": "datum.share * 100",
+              "as": "pct"
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "slot",
+              "type": "ordinal",
+              "title": "타순",
+              "axis": {
+                "labelAngle": 0
+              }
+            },
+            "y": {
+              "field": "name",
+              "type": "nominal",
+              "title": null,
+              "sort": {
+                "field": "pa_rank",
+                "op": "min"
+              }
+            }
+          },
+          "layer": [
+            {
+              "mark": {
+                "type": "rect",
+                "tooltip": true
+              },
+              "encoding": {
+                "color": {
+                  "field": "pct",
+                  "type": "quantitative",
+                  "title": null,
+                  "scale": {
+                    "range": [
+                      "#eef3fb",
+                      "#12489a"
+                    ],
+                    "domain": [
+                      0,
+                      100
+                    ],
+                    "clamp": true
+                  },
+                  "legend": null
+                },
+                "tooltip": [
+                  {
+                    "field": "name",
+                    "title": "선수"
+                  },
+                  {
+                    "field": "pa_rank",
+                    "title": "타석수 순위"
+                  },
+                  {
+                    "field": "slot",
+                    "title": "타순"
+                  },
+                  {
+                    "field": "pct",
+                    "title": "비율(%)",
+                    "format": ".0f"
+                  }
+                ]
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "fontSize": 11
+              },
+              "encoding": {
+                "text": {
+                  "field": "pct",
+                  "type": "quantitative",
+                  "format": ".0f"
+                },
+                "color": {
+                  "condition": {
+                    "test": "datum.pct > 45",
+                    "value": "#ffffff"
+                  },
+                  "value": "#1f2430"
+                }
+              }
+            },
+            {
+              "transform": [
+                {
+                  "filter": "datum.pa_rank == datum.slot"
+                }
+              ],
+              "mark": {
+                "type": "rect",
+                "filled": false,
+                "stroke": "#111111",
+                "strokeWidth": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "하위 1%: 자리 비율(%)",
+          "width": 290,
+          "height": 250,
+          "data": {
+            "url": "../../data/lineup-slots.csv"
+          },
+          "transform": [
+            {
+              "filter": "datum.team == '삼성'"
+            },
+            {
+              "filter": "datum.group == 'bottom1'"
+            },
+            {
+              "calculate": "datum.share * 100",
+              "as": "pct"
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "slot",
+              "type": "ordinal",
+              "title": "타순",
+              "axis": {
+                "labelAngle": 0
+              }
+            },
+            "y": {
+              "field": "name",
+              "type": "nominal",
+              "title": null,
+              "sort": {
+                "field": "pa_rank",
+                "op": "min"
+              }
+            }
+          },
+          "layer": [
+            {
+              "mark": {
+                "type": "rect",
+                "tooltip": true
+              },
+              "encoding": {
+                "color": {
+                  "field": "pct",
+                  "type": "quantitative",
+                  "title": null,
+                  "scale": {
+                    "range": [
+                      "#eef3fb",
+                      "#12489a"
+                    ],
+                    "domain": [
+                      0,
+                      100
+                    ],
+                    "clamp": true
+                  },
+                  "legend": null
+                },
+                "tooltip": [
+                  {
+                    "field": "name",
+                    "title": "선수"
+                  },
+                  {
+                    "field": "pa_rank",
+                    "title": "타석수 순위"
+                  },
+                  {
+                    "field": "slot",
+                    "title": "타순"
+                  },
+                  {
+                    "field": "pct",
+                    "title": "비율(%)",
+                    "format": ".0f"
+                  }
+                ]
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "fontSize": 11
+              },
+              "encoding": {
+                "text": {
+                  "field": "pct",
+                  "type": "quantitative",
+                  "format": ".0f"
+                },
+                "color": {
+                  "condition": {
+                    "test": "datum.pct > 45",
+                    "value": "#ffffff"
+                  },
+                  "value": "#1f2430"
+                }
+              }
+            },
+            {
+              "transform": [
+                {
+                  "filter": "datum.pa_rank == datum.slot"
+                }
+              ],
+              "mark": {
+                "type": "rect",
+                "filled": false,
+                "stroke": "#111111",
+                "strokeWidth": 2
+              }
+            }
+          ]
+        }
+      ],
+      "resolve": {
+        "scale": {
+          "color": "independent"
+        }
+      }
+    },
+    {
+      "hconcat": [
+        {
+          "title": "상위 - 하위(%p)",
+          "width": 290,
+          "height": 250,
+          "data": {
+            "url": "../../data/lineup-slots.csv"
+          },
+          "transform": [
+            {
+              "filter": "datum.team == '삼성'"
+            },
+            {
+              "filter": "datum.group == 'top1' || datum.group == 'bottom1'"
+            },
+            {
+              "calculate": "datum.group == 'top1' ? datum.share * 100 : -datum.share * 100",
+              "as": "signed"
+            },
+            {
+              "aggregate": [
+                {
+                  "op": "sum",
+                  "field": "signed",
+                  "as": "d"
+                }
+              ],
+              "groupby": [
+                "name",
+                "pa_rank",
+                "slot"
+              ]
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "slot",
+              "type": "ordinal",
+              "title": "타순",
+              "axis": {
+                "labelAngle": 0
+              }
+            },
+            "y": {
+              "field": "name",
+              "type": "nominal",
+              "title": null,
+              "sort": {
+                "field": "pa_rank",
+                "op": "min"
+              }
+            }
+          },
+          "layer": [
+            {
+              "mark": {
+                "type": "rect",
+                "tooltip": true
+              },
+              "encoding": {
+                "color": {
+                  "field": "d",
+                  "type": "quantitative",
+                  "title": null,
+                  "scale": {
+                    "domain": [
+                      -100,
+                      0,
+                      100
+                    ],
+                    "range": [
+                      "#b4471a",
+                      "#f1f1f1",
+                      "#12489a"
+                    ]
+                  },
+                  "legend": null
+                },
+                "tooltip": [
+                  {
+                    "field": "name",
+                    "title": "선수"
+                  },
+                  {
+                    "field": "pa_rank",
+                    "title": "타석수 순위"
+                  },
+                  {
+                    "field": "slot",
+                    "title": "타순"
+                  },
+                  {
+                    "field": "d",
+                    "title": "차이(%p)",
+                    "format": "+.0f"
+                  }
+                ]
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "fontSize": 11
+              },
+              "encoding": {
+                "text": {
+                  "field": "d",
+                  "type": "quantitative",
+                  "format": "+.0f"
+                },
+                "color": {
+                  "condition": {
+                    "test": "abs(datum.d) > 45",
+                    "value": "#ffffff"
+                  },
+                  "value": "#1f2430"
+                }
+              }
+            },
+            {
+              "transform": [
+                {
+                  "filter": "datum.pa_rank == datum.slot"
+                }
+              ],
+              "mark": {
+                "type": "rect",
+                "filled": false,
+                "stroke": "#111111",
+                "strokeWidth": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "최선에서 0.010점 이내: 자리 비율(%)",
+          "width": 290,
+          "height": 250,
+          "data": {
+            "url": "../../data/lineup-slots.csv"
+          },
+          "transform": [
+            {
+              "filter": "datum.team == '삼성'"
+            },
+            {
+              "filter": "datum.group == 'within010'"
+            },
+            {
+              "calculate": "datum.share * 100",
+              "as": "pct"
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "slot",
+              "type": "ordinal",
+              "title": "타순",
+              "axis": {
+                "labelAngle": 0
+              }
+            },
+            "y": {
+              "field": "name",
+              "type": "nominal",
+              "title": null,
+              "sort": {
+                "field": "pa_rank",
+                "op": "min"
+              }
+            }
+          },
+          "layer": [
+            {
+              "mark": {
+                "type": "rect",
+                "tooltip": true
+              },
+              "encoding": {
+                "color": {
+                  "field": "pct",
+                  "type": "quantitative",
+                  "title": null,
+                  "scale": {
+                    "range": [
+                      "#eef3fb",
+                      "#12489a"
+                    ],
+                    "domain": [
+                      0,
+                      100
+                    ],
+                    "clamp": true
+                  },
+                  "legend": null
+                },
+                "tooltip": [
+                  {
+                    "field": "name",
+                    "title": "선수"
+                  },
+                  {
+                    "field": "pa_rank",
+                    "title": "타석수 순위"
+                  },
+                  {
+                    "field": "slot",
+                    "title": "타순"
+                  },
+                  {
+                    "field": "pct",
+                    "title": "비율(%)",
+                    "format": ".0f"
+                  }
+                ]
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "fontSize": 11
+              },
+              "encoding": {
+                "text": {
+                  "field": "pct",
+                  "type": "quantitative",
+                  "format": ".0f"
+                },
+                "color": {
+                  "condition": {
+                    "test": "datum.pct > 45",
+                    "value": "#ffffff"
+                  },
+                  "value": "#1f2430"
+                }
+              }
+            },
+            {
+              "transform": [
+                {
+                  "filter": "datum.pa_rank == datum.slot"
+                }
+              ],
+              "mark": {
+                "type": "rect",
+                "filled": false,
+                "stroke": "#111111",
+                "strokeWidth": 2
+              }
+            }
+          ]
+        }
+      ],
+      "resolve": {
+        "scale": {
+          "color": "independent"
+        }
+      }
+    }
+  ],
+  "resolve": {
+    "scale": {
+      "color": "independent"
+    }
+  }
+}

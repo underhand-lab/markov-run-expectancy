@@ -5,12 +5,12 @@
   거기서 9명을 다시 골라 이 표를 새로 쓴다. 기록실 원본과 받는 스크립트는 공개하지 않는다.
 - 능력: 몸에 맞는 공은 볼넷에 합치고 희생번트는 타석에서 뺀다. 인플레이 아웃은 땅볼·뜬공 반씩(KBO 기록에 구분이 없다).
 - 주루: 모두 sit-val 기본값(선수별 주루 없음). 기준 타순은 타석이 많은 순서다(실제 타순이 아니다).
-- 결과: lineup/extremes/data/kbo-2025-lineup-extremes.csv. 시즌 환산은 144경기 × 9이닝 기대 득점 차이다. 구단마다 약 1분 걸린다."""
+- 결과: lineup/2025/data/kbo-2025-lineup-extremes.csv. 시즌 환산은 144경기 × 9이닝 기대 득점 차이다. 구단마다 약 1분 걸린다."""
 import pandas as pd
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
-from paths import WORK, DATA, EXTREMES
+from paths import DATA, LINEUP, WORK
 import sitval_engine as sv
 
 SRC, PLAYERS = WORK / 'kbo-hitters' / '2025.csv', DATA / 'kbo-2025-lineup-players.csv'
@@ -37,7 +37,7 @@ res['app_best_gap'] = res.best - res.app_best
 res['app_worst_gap'] = res.app_worst - res.worst
 for c in ['best_order', 'worst_order', 'app_best_order', 'app_worst_order']:
     res[c] = res[c].map(lambda o: ' / '.join(o))
-res.round(4).to_csv(EXTREMES / 'kbo-2025-lineup-extremes.csv', index=False)
+res.round(4).to_csv(LINEUP / 'kbo-2025-lineup-extremes.csv', index=False)
 
 print('| 구단 | 최선 | 최악 | 차이(경기당) | 시즌 환산(144경기) | 중앙값 | 앱 최선과의 차 | 앱 최악과의 차 |')
 print('| --- | --- | --- | --- | --- | --- | --- | --- |')

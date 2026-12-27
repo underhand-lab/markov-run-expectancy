@@ -15,11 +15,11 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
 from envs import FINE, OUTCOMES, SCALES, breakeven, envs
-from paths import BUNT_UNCERTAINTY, RUNNER
+from paths import BUNT_UNCERTAINTY, LINEUP
 import sitval_engine as sv
 import stats
 
-LEAGUE_RUNNER = json.load(open(RUNNER / 'kbo-2025-runner-league.json'))
+LEAGUE_RUNNER = json.load(open(LINEUP / 'kbo-2025-runner-league.json'))
 
 
 def per_outcome(scales, runner=sv.DEFAULT_RUNNER, go_share=0.5):

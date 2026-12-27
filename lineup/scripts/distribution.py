@@ -7,13 +7,13 @@
   - 타수는 표에 없어서 반올림한 타율·장타율과 모두 맞는 희생플라이 수를 찾아 구한다. 후보가 여럿이면 가운데 값을 쓰되,
     어느 후보를 써도 정렬이 같은지 확인하고 다르면 멈춘다.
 - 분위수는 오름차순 ceil(pN)번째 값이고, 값의 차이가 1e-9점 이하이면 동률로 본다.
-- 결과(lineup/distribution/data/)
-  - lineup-benchmarks.csv, lineup-distribution.csv, lineup-slots.csv, lineup-histogram.csv, run-manifest.json
+- 결과(lineup/2025/data/)
+  - lineup-benchmarks.csv, lineup-distribution.csv, lineup-slots.csv, lineup-histogram.csv(손실), lineup-density.csv(기대 득점과 정규분포), run-manifest.json
   - 순열별 값 전체는 커서 저장소에 넣지 않고 work/lineup-distribution/lineup-runs.parquet에 둔다(해시는 run-manifest.json)."""
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from itertools import permutations
-from math import ceil
+from math import ceil, erf, floor, sqrt
 import hashlib
 import json
 import os
@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
-from paths import DATA, DISTRIBUTION, EXTREMES, REPO, WORK, ensure
+from paths import DATA, ensure, LINEUP, REPO, WORK
 import sitval_engine as sv
 
 KEYS = ['bb', '1B', '2B', '3B', 'hr', 'so', 'go', 'fo']
@@ -87,7 +87,7 @@ control = V.pop('control')
 
 # ---------------------------------------------------------------- 요약
 rank_of = {tuple(p): i for i, p in enumerate(PERMS.tolist())}
-bench, dist, slots, hist, cross = [], [], [], [], []
+bench, dist, slots, hist, dens, cross = [], [], [], [], [], []
 checks = {}
 for t, g in teams.items():
     v = V[t]
@@ -116,7 +116,7 @@ for t, g in teams.items():
     groups = {'top1': v >= s[N - TOP] - TOL, 'bottom1': v <= s[TOP - 1] + TOL, 'within010': hi - v <= 0.010 + TOL}
     q = {f'p{p}': s[ceil(p * N / 100) - 1] for p in QUANTILES}
     near = {f'near_{d:.3f}'.replace('0.', ''): int((hi - v <= d + TOL).sum()) for d in DELTAS}
-    dist.append(dict(team=t, scenario=SCENARIO, n=N, mean=mean, sd=v.std(), min=lo, **q, max=hi, range=hi - lo, mid80=q['p90'] - q['p10'],
+    dist.append(dict(team=t, scenario=SCENARIO, n=N, mean=mean, sd=v.std(), skew=((v - mean) ** 3).mean() / v.std() ** 3, kurtosis_excess=((v - mean) ** 4).mean() / v.std() ** 4 - 3, min=lo, **q, max=hi, range=hi - lo, mid80=q['p90'] - q['p10'],
                      loss_pa=hi - v[0], loss_ops=hi - v[rank_of[tuple(rules['ops'][0])]], loss_mean=hi - mean,
                      n_best=len(best), n_worst=len(worst), n_top1=int(groups['top1'].sum()), n_bottom1=int(groups['bottom1'].sum()),
                      n_overlap=int((groups['top1'] & groups['bottom1']).sum()), **near))
@@ -132,6 +132,16 @@ for t, g in teams.items():
                 slots.append(dict(team=t, scenario=SCENARIO, group=name, n=int(m.sum()), player_id=ids[i], name=names[i], pa_rank=i + 1,
                                   slot=j + 1, share=share[i, j], fixed_slot_loss=fixed[i, j]))
 
+    # 기대 득점 0.002점 구간별 비율과, 평균·표준편차가 같은 정규분포에서의 비율(정규분포는 양쪽 표준편차 4배까지)
+    sd = v.std()
+    k0, k1 = floor(min(lo, mean - 4 * sd) / BIN), floor(max(hi, mean + 4 * sd) / BIN)
+    cnt = np.bincount(np.floor(v / BIN).astype(int) - k0, minlength=k1 - k0 + 1)
+    cdf = lambda x: 0.5 * (1 + erf((x - mean) / sd / sqrt(2)))
+    for k, c in zip(range(k0, k1 + 1), cnt):
+        dens.append(dict(team=t, scenario=SCENARIO, re9=(k + 0.5) * BIN, z=((k + 0.5) * BIN - mean) / sd, share=100 * c / N,
+                         normal=100 * (cdf((k + 1) * BIN) - cdf(k * BIN))))
+    assert cnt.sum() == N
+
     # 0.002점 구간 [왼쪽 초과, 오른쪽 이하]. 최선(손실 0)은 첫 구간에 넣는다.
     b = np.maximum(np.ceil((hi - v - TOL) / BIN).astype(int) - 1, 0)
     cnt = np.bincount(b)
@@ -140,11 +150,12 @@ for t, g in teams.items():
         hist.append(dict(team=t, scenario=SCENARIO, loss_lo=k * BIN, loss_hi=(k + 1) * BIN, count=int(c), share=100 * c / N, cum_share=100 * cum[k] / N))
     assert cum[4] == near['near_010'] and cum[-1] == N
 
-B, D, S, H = map(pd.DataFrame, (bench, dist, slots, hist))
-B.round(6).to_csv(DISTRIBUTION / 'lineup-benchmarks.csv', index=False)
-D.round(6).to_csv(DISTRIBUTION / 'lineup-distribution.csv', index=False)
-S.round(6).to_csv(DISTRIBUTION / 'lineup-slots.csv', index=False)
-H.round(6).to_csv(DISTRIBUTION / 'lineup-histogram.csv', index=False)
+B, D, S, H, G = map(pd.DataFrame, (bench, dist, slots, hist, dens))
+B.round(6).to_csv(LINEUP / 'lineup-benchmarks.csv', index=False)
+D.round(6).to_csv(LINEUP / 'lineup-distribution.csv', index=False)
+S.round(6).to_csv(LINEUP / 'lineup-slots.csv', index=False)
+H.round(6).to_csv(LINEUP / 'lineup-histogram.csv', index=False)
+G.round(6).to_csv(LINEUP / 'lineup-density.csv', index=False)
 
 # ---------------------------------------------------------------- 순열별 값
 R = pd.concat([pd.DataFrame({'team': t, 'scenario': SCENARIO, **{f'batter_{j + 1}': g.player_id.to_numpy()[PERMS[:, j]] for j in range(9)},
@@ -161,7 +172,7 @@ for t, r in R.groupby('team', observed=True):
         assert (r[c].value_counts() == 40320).all() and r[c].nunique() == 9
     assert (r[cols].nunique(axis=1) == 9).all()
 checks['permutations'] = '구단마다 고유 순열 362,880개, 선수·자리마다 40,320번'
-E0 = pd.read_csv(EXTREMES / 'kbo-2025-lineup-extremes.csv').set_index('team')
+E0 = pd.read_csv(LINEUP / 'kbo-2025-lineup-extremes.csv').set_index('team')
 for rule, col in [('best', 'best'), ('worst', 'worst'), ('pa', 'base')]:
     b = B[B.rule == rule]
     checks[f'extremes_{rule}_max_abs_diff'] = float(max(abs(r.re9 - E0.loc[r.team, col]) for r in b.itertuples()))
@@ -175,14 +186,14 @@ assert checks['control_spread'] <= TOL and checks['engine_max_abs_error'] <= TOL
 
 sha = lambda f: hashlib.sha256(Path(f).read_bytes()).hexdigest()
 lock = json.loads((sv.SITVAL / 'package-lock.json').read_text())['packages']['node_modules/@underhand-lab/sit-val-core']
-(DISTRIBUTION / 'run-manifest.json').write_text(json.dumps({
+(LINEUP / 'run-manifest.json').write_text(json.dumps({
     'created_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
     'command': ' '.join(['python', 'lineup/scripts/distribution.py', *sys.argv[1:]]),
     'engine': {'name': '@underhand-lab/sit-val-core', 'version': lock['version'], 'integrity': lock.get('integrity')},
     'environment': {'python': platform.python_version(), 'numpy': np.__version__, 'pandas': pd.__version__,
                     'node': subprocess.check_output(['node', '--version'], text=True).strip()},
-    'inputs_sha256': {str(f.relative_to(REPO)): sha(f) for f in [PLAYERS, EXTREMES / 'kbo-2025-lineup-extremes.csv']},
-    'outputs_sha256': {**{f.name: sha(f) for f in sorted(DISTRIBUTION.glob('lineup-*.csv')) if f.name != 'lineup-stability.csv'}, PARQUET.name: sha(PARQUET)},
+    'inputs_sha256': {str(f.relative_to(REPO)): sha(f) for f in [PLAYERS, LINEUP / 'kbo-2025-lineup-extremes.csv']},
+    'outputs_sha256': {**{f.name: sha(f) for f in sorted(LINEUP.glob('lineup-*.csv')) if f.name != 'lineup-stability.csv'}, PARQUET.name: sha(PARQUET)},
     'settings': {'scenario': SCENARIO, 'runner': sv.DEFAULT_RUNNER, 'innings': 9, 'permutations_per_team': N, 'tolerance': TOL, 'deltas': DELTAS,
                  'quantile_rule': '오름차순 ceil(pN)번째 값', 'histogram_bin': BIN, 'top_n': TOP},
     'ordering': {'pa': 'PA 내림차순', 'ops_obp_slg': '타석 결과 수로 다시 계산한 값 내림차순', 'ties': '선수 ID 오름차순'},

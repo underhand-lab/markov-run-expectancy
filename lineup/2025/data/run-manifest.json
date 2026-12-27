@@ -1,0 +1,76 @@
+{
+ "created_at": "2026-12-27T07:45:54+00:00",
+ "command": "python lineup/scripts/distribution.py --reuse",
+ "engine": {
+  "name": "@underhand-lab/sit-val-core",
+  "version": "0.1.1",
+  "integrity": "sha512-RtmdbGshEja3UBkEXWSh9OgPeCwzWoeP2vgSwoGG6SLOQPKx7HXY9wiGIvnpmU4quDeMK8HaPcSBu2gpWoADsw=="
+ },
+ "environment": {
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "node": "v24.14.0"
+ },
+ "inputs_sha256": {
+  "data/kbo-2025-lineup-players.csv": "f6bed7521fa0c4e0290ff3d988d88339fbb5bc20ff7db39d414d992c0172bad2",
+  "lineup/2025/data/kbo-2025-lineup-extremes.csv": "ab0c21c922ef15d49d175d382563c028d03cfa239bbf192f7eda574f8f03323a"
+ },
+ "outputs_sha256": {
+  "lineup-benchmarks.csv": "a6054b51f28e65ca02d97cccac965d4ef3c3e368abfd407304753519e0f9ca2a",
+  "lineup-density.csv": "a7d6463ca4e361d015fe46a19f0e417c4e1730845bcef89843fa152ecb088482",
+  "lineup-distribution.csv": "e20f3bc62b088b3e8f74d0a73b24c28b81968077fe59cd4cc26e323baa9bd713",
+  "lineup-histogram.csv": "6822abdbf1d63f65c0dc860fea5cdf45e2e4c1186d627a2b5f918613f3239ca8",
+  "lineup-slots.csv": "a3fda0b1c9f833615dca6837842d28576ea92d10f97c26bed201cb00e7afe962",
+  "lineup-runs.parquet": "b40aa48a0ff6aa46c6e8857f977d293432ec46c8a50397460526666359ac0861"
+ },
+ "settings": {
+  "scenario": "default-runner",
+  "runner": {
+   "passedball": 0.03,
+   "s_r1_r2_safe": 0.1,
+   "s_r1_r2_out": 0.03,
+   "s_r2_r3_safe": 0.004,
+   "s_r2_r3_out": 0.001,
+   "1B_r2_home_safe": 0.4,
+   "1B_r2_home_out": 0.05,
+   "1B_r2_r3_safe": 0.55,
+   "1B_r1_r3_safe": 0.3,
+   "1B_r1_r3_out": 0.05,
+   "1B_r1_r2_safe": 0.65,
+   "2B_r1_home_safe": 0.7,
+   "2B_r1_home_out": 0.05,
+   "2B_r1_r3_safe": 0.25,
+   "fo_r3_home_safe": 0.85,
+   "fo_r3_home_out": 0.05,
+   "fo_r3_r3_safe": 0.1,
+   "go_r1_r2_out": 0.3,
+   "go_b_r1_out": 0.3
+  },
+  "innings": 9,
+  "permutations_per_team": 362880,
+  "tolerance": 1e-09,
+  "deltas": [
+   0.005,
+   0.01,
+   0.02,
+   0.05
+  ],
+  "quantile_rule": "오름차순 ceil(pN)번째 값",
+  "histogram_bin": 0.002,
+  "top_n": 3629
+ },
+ "ordering": {
+  "pa": "PA 내림차순",
+  "ops_obp_slg": "타석 결과 수로 다시 계산한 값 내림차순",
+  "ties": "선수 ID 오름차순"
+ },
+ "checks": {
+  "permutations": "구단마다 고유 순열 362,880개, 선수·자리마다 40,320번",
+  "extremes_best_max_abs_diff": 4.7724418092975895e-05,
+  "extremes_worst_max_abs_diff": 4.919583245932557e-05,
+  "extremes_pa_max_abs_diff": 4.5733729598040895e-05,
+  "control_spread": 0.0,
+  "engine_max_abs_error": 3.6628478028433165e-11
+ }
+}

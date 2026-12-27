@@ -1,0 +1,147 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "height": 320,
+  "data": {
+    "url": "../data/lineup-density.csv"
+  },
+  "encoding": {
+    "x": {
+      "field": "re9",
+      "type": "quantitative",
+      "title": "9이닝 기대 득점",
+      "scale": {
+        "zero": false,
+        "nice": false
+      },
+      "axis": {
+        "format": ".2f",
+        "tickCount": 10
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "area",
+        "color": "#8a94a6",
+        "opacity": 0.28,
+        "interpolate": "monotone"
+      },
+      "encoding": {
+        "detail": {
+          "field": "team"
+        },
+        "y": {
+          "field": "share",
+          "type": "quantitative",
+          "stack": null,
+          "title": "0.002점 구간별 타순 비율(%)"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "color": "#2a78d6",
+        "strokeWidth": 1.6,
+        "interpolate": "monotone"
+      },
+      "encoding": {
+        "detail": {
+          "field": "team"
+        },
+        "y": {
+          "field": "normal",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 50,
+        "opacity": 0,
+        "tooltip": true
+      },
+      "encoding": {
+        "y": {
+          "field": "share",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "team",
+            "title": "구단"
+          },
+          {
+            "field": "re9",
+            "title": "9이닝 기대 득점",
+            "format": ".3f"
+          },
+          {
+            "field": "z",
+            "title": "평균에서 표준편차의 몇 배",
+            "format": "+.2f"
+          },
+          {
+            "field": "share",
+            "title": "실제 비율(%)",
+            "format": ".2f"
+          },
+          {
+            "field": "normal",
+            "title": "정규분포(%)",
+            "format": ".2f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "n"
+            }
+          ],
+          "groupby": [
+            "team"
+          ],
+          "sort": [
+            {
+              "field": "normal",
+              "order": "descending"
+            }
+          ]
+        },
+        {
+          "filter": "datum.n == 1"
+        },
+        {
+          "calculate": "datum.re9 - (datum.team == 'SSG' ? 0.03 : 0)",
+          "as": "label_x"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": -9,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "x": {
+          "field": "label_x",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "normal",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "team"
+        }
+      }
+    }
+  ]
+}

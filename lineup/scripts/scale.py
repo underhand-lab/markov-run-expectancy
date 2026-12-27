@@ -6,13 +6,13 @@
 - 배율: 출루 대 아웃의 비(출루 odds = 출루 / 아웃)에 곱한다. 볼넷·안타를 그대로 곱하면 ×4에서 출루율이 1을 넘기 때문이다.
   출루 안의 볼넷·1루타·2루타·3루타·홈런 비율과 아웃 안의 삼진·땅볼·뜬공 비율은 그대로 둔다. ×1은 실제 기록이다.
 - 주루는 타순 실험과 같은 sit-val 기본값. 생산성 순위는 그 배율에서 '그 선수 9명으로만 짠 타선'의 9이닝 기대 득점 순위다.
-- 결과: lineup/scale/data/samsung-2025-lineup-scale.csv(배율별 최선·최악 타순), lineup/scale/data/samsung-2025-lineup-scale-players.csv(배율별 선수 능력과 순위).
+- 결과: lineup/2025/data/samsung-2025-lineup-scale.csv(배율별 최선·최악 타순), lineup/2025/data/samsung-2025-lineup-scale-players.csv(배율별 선수 능력과 순위).
   league 기준은 파일 이름 끝에 -league가 붙는다."""
 import sys
 import pandas as pd
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
-from paths import DATA, KBO_TEAM_BATTING_2025, SCALE
+from paths import DATA, KBO_TEAM_BATTING_2025, LINEUP
 import sitval_engine as sv
 
 TEAM, SCALES = '삼성', [0.25, 0.5, 1, 2, 4]
@@ -67,7 +67,7 @@ S = pd.DataFrame([{k: v for k, v in p.items() if k != 'ability'} for p in player
 S['solo'] = [s['solo'] for s in solo]
 S['rank'] = S.groupby('k').solo.rank(ascending=False, method='min').astype(int)
 S['ops'] = S.obp + S.slg
-S.round(4).to_csv(SCALE / f'samsung-2025-lineup-scale-players{SUFFIX}.csv', index=False)
+S.round(4).to_csv(LINEUP / f'samsung-2025-lineup-scale-players{SUFFIX}.csv', index=False)
 
 res = pd.DataFrame(sv.node('lineup-exhaust.mjs', {'runner': sv.DEFAULT_RUNNER, 'teams': teams}))
 res.insert(0, 'k', SCALES)
@@ -86,7 +86,7 @@ res['x1_best_loss'] = res.best - res.x1_best_value
 res['x1_worst_gap'] = res.x1_worst_value - res.worst
 cols = ['k', 'base', 'best', 'worst', 'diff', 'median', 'x1_best_value', 'x1_best_loss', 'x1_worst_value', 'x1_worst_gap',
         'best_order', 'best_ranks', 'worst_order', 'worst_ranks']
-res[cols].round(4).to_csv(SCALE / f'samsung-2025-lineup-scale{SUFFIX}.csv', index=False)
+res[cols].round(4).to_csv(LINEUP / f'samsung-2025-lineup-scale{SUFFIX}.csv', index=False)
 
 print('| 배율 | 팀 평균 OPS | 최선 | 최악 | 차이 | 최선 타순이 ×1과 같은가 | ×1 최선 타순의 손해 | 최악 타순이 ×1과 같은가 | ×1 최악 타순과 최악의 차 |')
 print('| --- | --- | --- | --- | --- | --- | --- | --- | --- |')

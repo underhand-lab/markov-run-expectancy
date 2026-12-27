@@ -1,0 +1,218 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "height": 280,
+  "data": {
+    "url": "../../data/lineup-density.csv"
+  },
+  "transform": [
+    {
+      "filter": "datum.team == 'NC'"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "area",
+        "color": "#8a94a6",
+        "opacity": 0.45,
+        "interpolate": "monotone"
+      },
+      "encoding": {
+        "x": {
+          "field": "re9",
+          "type": "quantitative",
+          "title": "9이닝 기대 득점",
+          "scale": {
+            "zero": false,
+            "nice": false
+          },
+          "axis": {
+            "format": ".2f",
+            "tickCount": 10
+          }
+        },
+        "y": {
+          "field": "share",
+          "type": "quantitative",
+          "title": "0.002점 구간별 타순 비율(%)"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "color": "#2a78d6",
+        "strokeWidth": 2,
+        "interpolate": "monotone"
+      },
+      "encoding": {
+        "x": {
+          "field": "re9",
+          "type": "quantitative",
+          "title": "9이닝 기대 득점",
+          "scale": {
+            "zero": false,
+            "nice": false
+          },
+          "axis": {
+            "format": ".2f",
+            "tickCount": 10
+          }
+        },
+        "y": {
+          "field": "normal",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "opacity": 0.001,
+        "strokeWidth": 6,
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "re9",
+          "type": "quantitative",
+          "title": "9이닝 기대 득점",
+          "scale": {
+            "zero": false,
+            "nice": false
+          },
+          "axis": {
+            "format": ".2f",
+            "tickCount": 10
+          }
+        },
+        "tooltip": [
+          {
+            "field": "re9",
+            "title": "9이닝 기대 득점",
+            "format": ".3f"
+          },
+          {
+            "field": "z",
+            "title": "평균에서 표준편차의 몇 배",
+            "format": "+.2f"
+          },
+          {
+            "field": "share",
+            "title": "실제 비율(%)",
+            "format": ".2f"
+          },
+          {
+            "field": "normal",
+            "title": "정규분포(%)",
+            "format": ".2f"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "../../data/lineup-benchmarks.csv"
+      },
+      "transform": [
+        {
+          "filter": "datum.team == 'NC' && (datum.rule == 'pa' || datum.rule == 'ops' || datum.rule == 'best' || datum.rule == 'worst')"
+        },
+        {
+          "calculate": "datum.rule == 'pa' ? '타석수순' : datum.rule == 'ops' ? 'OPS순' : datum.rule == 'best' ? '최선' : '최악'",
+          "as": "타순"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 2,
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "re9",
+          "type": "quantitative",
+          "title": "9이닝 기대 득점",
+          "scale": {
+            "zero": false,
+            "nice": false
+          },
+          "axis": {
+            "format": ".2f",
+            "tickCount": 10
+          }
+        },
+        "color": {
+          "field": "타순",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "타석수순",
+              "OPS순",
+              "최선",
+              "최악"
+            ],
+            "range": [
+              "#1baf7a",
+              "#d9622b",
+              "#7a7a7a",
+              "#7a7a7a"
+            ]
+          },
+          "legend": {
+            "orient": "top"
+          }
+        },
+        "strokeDash": {
+          "field": "타순",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "타석수순",
+              "OPS순",
+              "최선",
+              "최악"
+            ],
+            "range": [
+              [
+                1,
+                0
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                8,
+                3,
+                2,
+                3
+              ]
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "타순"
+          },
+          {
+            "field": "re9",
+            "title": "9이닝 기대 득점",
+            "format": ".4f"
+          },
+          {
+            "field": "percentile",
+            "title": "백분위",
+            "format": ".1f"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -3,13 +3,13 @@
 - 구단마다 원래 최선, 타석수순, OPS순을 고정하고, 선수마다 모델 타석 수만큼 타석 결과를 다항 분포로 다시 뽑아(1,000번) 같은 표본으로 세 타순을 계산한다.
   다시 뽑은 능력으로 최선 타순을 새로 찾지는 않는다.
 - 우열이 뒤집힌 비율: 차이의 부호가 원래 기록에서의 부호와 반대인 표본의 비율.
-- 난수 시드 20261227. 결과: lineup/distribution/data/lineup-stability.csv"""
+- 난수 시드 20261227. 결과: lineup/2025/data/lineup-stability.csv"""
 import numpy as np
 import pandas as pd
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
-from paths import DATA, DISTRIBUTION
+from paths import DATA, LINEUP
 import sitval_engine as sv
 import stats
 
@@ -17,7 +17,7 @@ KEYS = ['bb', '1B', '2B', '3B', 'hr', 'so', 'go', 'fo']
 SEED, N_BOOT = 20261227, 1000
 PAIRS = [('best', 'pa'), ('best', 'ops'), ('ops', 'pa')]
 P = pd.read_csv(DATA / 'kbo-2025-lineup-players.csv')
-B = pd.read_csv(DISTRIBUTION / 'lineup-benchmarks.csv').drop_duplicates(['team', 'rule']).set_index(['team', 'rule'])
+B = pd.read_csv(LINEUP / 'lineup-benchmarks.csv').drop_duplicates(['team', 'rule']).set_index(['team', 'rule'])
 g = stats.rng(SEED)
 rows = []
 for t, gg in P.groupby('team', sort=True):
@@ -35,5 +35,5 @@ for t, gg in P.groupby('team', sort=True):
         rows.append(dict(team=t, a=a, b=b, diff=point, median=np.median(boot), lo=lo, hi=hi,
                          share_flipped=float((np.sign(boot) == -np.sign(point)).mean()), n_boot=N_BOOT))
 R = pd.DataFrame(rows)
-R.round(6).to_csv(DISTRIBUTION / 'lineup-stability.csv', index=False)
+R.round(6).to_csv(LINEUP / 'lineup-stability.csv', index=False)
 print(R.round(4).to_string(index=False))

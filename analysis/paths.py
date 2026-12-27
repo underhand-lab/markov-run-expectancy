@@ -13,14 +13,9 @@ KBO_TEAM_BATTING_2025 = DATA / 'kbo-team-batting-2025.csv'
 BUNT_LEAGUE = REPO / 'bunt' / 'league' / 'data'
 BUNT_RUNS = REPO / 'bunt' / 'runs' / 'data'
 BUNT_UNCERTAINTY = REPO / 'bunt' / 'uncertainty' / 'data'
-EXTREMES = REPO / 'lineup' / 'extremes' / 'data'
-RUNNER = REPO / 'lineup' / 'runner' / 'data'
-DISTRIBUTION = REPO / 'lineup' / 'distribution' / 'data'
-DISPERSION = REPO / 'lineup' / 'dispersion' / 'data'
-LINEUP_UNCERTAINTY = REPO / 'lineup' / 'uncertainty' / 'data'
-SCALE = REPO / 'lineup' / 'scale' / 'data'
+LINEUP = REPO / 'lineup' / '2025' / 'data'                    # 타순 실험은 연도별로 한 폴더
 APPENDIX = REPO / 'appendix' / 'data'
-RESULTS = [BUNT_LEAGUE, BUNT_RUNS, BUNT_UNCERTAINTY, EXTREMES, DISTRIBUTION, RUNNER, DISPERSION, LINEUP_UNCERTAINTY, SCALE, APPENDIX]
+RESULTS = [BUNT_LEAGUE, BUNT_RUNS, BUNT_UNCERTAINTY, LINEUP, APPENDIX]
 
 MLB_RE24 = APPENDIX / 'mlb-re24-actual-vs-sitval-2024-2025.csv'
 

@@ -1,6 +1,6 @@
 """[타순 실험: 선수별 주루] KBO 2025 정규시즌 문자중계에서 sit-val 주루값(RunnerStats)을 리그 공통값과 선수별 값으로 뽑는다.
 사용: python lineup/scripts/runner-profiles.py  (work/kbo-relay/에 네이버 스포츠 2025 정규시즌 문자중계 경기별 JSON 720개가 있어야 한다.
-     문자중계 원본과 받는 스크립트는 공개하지 않는다. 결과 주루값은 lineup/runner/data/에 있다)
+     문자중계 원본과 받는 스크립트는 공개하지 않는다. 결과 주루값은 lineup/2025/data/에 있다)
 - 주자는 문자중계 상황의 루 값(타순 번호)과 'N번타자 이름' 소개, '대주자 … 교체' 문구로 누구인지 찾는다.
 - 기회와 결과(sit-val 항목과 같은 조건):
   도루  : 타석 시작에 1루(2루)에 주자가 있고 다음 루가 빈 타석. 그 타석 안의 '도루로 …진루'는 성공, '도루실패아웃'은 실패.
@@ -12,7 +12,7 @@
   폭투  : 주자가 있는 타석 중 폭투·포일로 진루한 타석의 비율. 리그 공통값이다(sit-val도 선수별 값이 없다).
 - 선수별 값은 리그 값을 사전으로 둔 축소 추정이다: (선수 횟수 + K × 리그 비율) / (선수 기회 + K).
   K는 도루 50타석, 나머지 20번이다. 기회가 적은 선수는 리그 값에 가깝다.
-- 결과: lineup/runner/data/kbo-2025-runner-league.json(리그 공통 주루), lineup/runner/data/kbo-2025-runner-players.csv(선수별 기회·횟수·주루값)."""
+- 결과: lineup/2025/data/kbo-2025-runner-league.json(리그 공통 주루), lineup/2025/data/kbo-2025-runner-players.csv(선수별 기회·횟수·주루값)."""
 import collections
 import json
 import re
@@ -20,7 +20,7 @@ import pandas as pd
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
-from paths import WORK, RUNNER as RESULT_DIR
+from paths import LINEUP as RESULT_DIR, WORK
 
 TEAMS = {'HT': 'KIA', 'KT': 'KT', 'LG': 'LG', 'NC': 'NC', 'SK': 'SSG', 'OB': '두산', 'LT': '롯데', 'SS': '삼성', 'WO': '키움', 'HH': '한화'}
 K = {'steal': 50, 'other': 20}
