@@ -27,7 +27,7 @@
     },
     {
       "data": {
-        "url": "../data/bunt-by-ops-fine.csv"
+        "url": "../data/bunt-runs-fine.csv"
       },
       "transform": [
         {
@@ -57,20 +57,38 @@
             "clear": false
           },
           "bind": {
-            "legend": "click[event.item && event.item.datum && (event.item.datum.value == 'KBO 2025' || event.item.datum.value == 'MLB 2025' || event.item.datum.value == '고득점(9이닝 10점)' || event.item.datum.value == '저득점(9이닝 2점)')]"
+            "legend": "click[event.item && event.item.datum && (event.item.datum.value == '9이닝 1점' || event.item.datum.value == '9이닝 2점' || event.item.datum.value == '9이닝 3점' || event.item.datum.value == '9이닝 4점' || event.item.datum.value == '9이닝 5점' || event.item.datum.value == '9이닝 6점' || event.item.datum.value == '9이닝 7점' || event.item.datum.value == '9이닝 8점' || event.item.datum.value == '9이닝 9점' || event.item.datum.value == '9이닝 10점')]"
           },
           "value": [
             {
-              "env": "KBO 2025"
+              "env": "9이닝 1점"
             },
             {
-              "env": "MLB 2025"
+              "env": "9이닝 2점"
             },
             {
-              "env": "고득점(9이닝 10점)"
+              "env": "9이닝 3점"
             },
             {
-              "env": "저득점(9이닝 2점)"
+              "env": "9이닝 4점"
+            },
+            {
+              "env": "9이닝 5점"
+            },
+            {
+              "env": "9이닝 6점"
+            },
+            {
+              "env": "9이닝 7점"
+            },
+            {
+              "env": "9이닝 8점"
+            },
+            {
+              "env": "9이닝 9점"
+            },
+            {
+              "env": "9이닝 10점"
             }
           ]
         }
@@ -92,22 +110,40 @@
           "title": null,
           "scale": {
             "domain": [
-              "KBO 2025",
-              "MLB 2025",
-              "고득점(9이닝 10점)",
-              "저득점(9이닝 2점)"
+              "9이닝 1점",
+              "9이닝 2점",
+              "9이닝 3점",
+              "9이닝 4점",
+              "9이닝 5점",
+              "9이닝 6점",
+              "9이닝 7점",
+              "9이닝 8점",
+              "9이닝 9점",
+              "9이닝 10점"
+            ],
+            "range": [
+              "#86b6ef",
+              "#7aace7",
+              "#6ea2e0",
+              "#6398d8",
+              "#578ed1",
+              "#4b84c9",
+              "#3f7ac2",
+              "#3470ba",
+              "#2866b3",
+              "#1c5cab"
             ]
           },
           "legend": {
             "orient": "bottom",
-            "direction": "horizontal"
+            "columns": 5
           }
         }
       }
     },
     {
       "data": {
-        "url": "../data/bunt-by-ops.csv"
+        "url": "../data/bunt-runs.csv"
       },
       "transform": [
         {
@@ -145,10 +181,28 @@
           "title": null,
           "scale": {
             "domain": [
-              "KBO 2025",
-              "MLB 2025",
-              "고득점(9이닝 10점)",
-              "저득점(9이닝 2점)"
+              "9이닝 1점",
+              "9이닝 2점",
+              "9이닝 3점",
+              "9이닝 4점",
+              "9이닝 5점",
+              "9이닝 6점",
+              "9이닝 7점",
+              "9이닝 8점",
+              "9이닝 9점",
+              "9이닝 10점"
+            ],
+            "range": [
+              "#86b6ef",
+              "#7aace7",
+              "#6ea2e0",
+              "#6398d8",
+              "#578ed1",
+              "#4b84c9",
+              "#3f7ac2",
+              "#3470ba",
+              "#2866b3",
+              "#1c5cab"
             ]
           },
           "legend": null
@@ -173,7 +227,7 @@
     },
     {
       "data": {
-        "url": "../data/bunt-by-ops-env-average.csv"
+        "url": "../data/bunt-runs-env-average.csv"
       },
       "transform": [
         {
@@ -213,10 +267,28 @@
           "title": null,
           "scale": {
             "domain": [
-              "KBO 2025",
-              "MLB 2025",
-              "고득점(9이닝 10점)",
-              "저득점(9이닝 2점)"
+              "9이닝 1점",
+              "9이닝 2점",
+              "9이닝 3점",
+              "9이닝 4점",
+              "9이닝 5점",
+              "9이닝 6점",
+              "9이닝 7점",
+              "9이닝 8점",
+              "9이닝 9점",
+              "9이닝 10점"
+            ],
+            "range": [
+              "#86b6ef",
+              "#7aace7",
+              "#6ea2e0",
+              "#6398d8",
+              "#578ed1",
+              "#4b84c9",
+              "#3f7ac2",
+              "#3470ba",
+              "#2866b3",
+              "#1c5cab"
             ]
           },
           "legend": null
@@ -249,6 +321,50 @@
             "format": "+.3f"
           }
         ]
+      }
+    },
+    {
+      "data": {
+        "url": "../data/bunt-runs.csv"
+      },
+      "transform": [
+        {
+          "filter": {
+            "param": "envs",
+            "empty": false
+          }
+        },
+        {
+          "filter": "datum.k == 2 && (datum.env == '9이닝 1점' || datum.env == '9이닝 10점')"
+        },
+        {
+          "calculate": "datum.actual_d_re * 1",
+          "as": "v"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8
+      },
+      "encoding": {
+        "x": {
+          "field": "ops",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1.8
+            ]
+          }
+        },
+        "y": {
+          "field": "v",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "env"
+        }
       }
     }
   ]

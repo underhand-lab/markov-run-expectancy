@@ -12,7 +12,8 @@
 
 - [흡수 마르코프 연쇄 기대 득점 모델: 실험 결과](흡수-마르코프-연쇄-기대-득점-모델.md): 첫 화면, 실험 결과 요약
 - [번트 실험](bunt/번트-실험.md)(종합)
-  - [환경과 타자 생산성(OPS)](bunt/ops/README.md): 네 환경(KBO 2025, MLB 2025, 9이닝 10점, 9이닝 2점)과 현재 타자의 생산성(OPS .000\~1.552, KBO 2025 평균 타자의 볼넷·안타 0\~2배)별 번트의 기대 득점·득점 확률 변화
+  - [실제 리그(KBO·MLB)](bunt/league/README.md): KBO 2025, MLB 2025에서 현재 타자의 생산성(OPS .000\~1.552, KBO 2025 평균 타자의 볼넷·안타 0\~2배)별 번트의 기대 득점·득점 확률 변화
+  - [득점 환경(9이닝 1\~10점)](bunt/runs/README.md): 9이닝 기대 득점을 1점부터 10점까지 바꾼 열 환경에서 한 같은 계산
   - [불확실성과 민감도](bunt/uncertainty/README.md): 번트 결과 분포 재표집 95% 구간, 주루·땅볼 비중 민감도
 - [타순 실험](lineup/타순-실험.md)(종합)
   - [KBO 2025 구단별 최선·최악 타순](lineup/extremes/README.md): KBO 2025 10개 구단의 최선·최악 타순(9! 전수 계산)
@@ -49,9 +50,14 @@
 
 | 파일 | 내용 | 출처 |
 | --- | --- | --- |
-| [bunt/ops/data/bunt-by-ops.csv](bunt/ops/data/bunt-by-ops.csv) | 번트 실험 결과: 환경·타자 생산성(OPS)별 강공과 번트(항상 성공, 실제 분포)의 기대 득점과 득점 확률 | 모델 계산 |
-| [bunt/ops/data/bunt-by-ops-fine.csv](bunt/ops/data/bunt-by-ops-fine.csv) | 같은 계산을 볼넷·안타 배수 0\~2, 0.05 간격으로 한 결과(번트 실험의 그래프와 OPS 슬라이더) | 모델 계산 |
-| [bunt/ops/data/bunt-by-ops-env-average.csv](bunt/ops/data/bunt-by-ops-env-average.csv) | 각 환경의 평균 타자 OPS에서의 번트 손익(번트 실험 그래프의 ◆, 0.05 간격 사이는 직선으로 이은 값) | 모델 계산 |
+| [bunt/league/data/bunt-league.csv](bunt/league/data/bunt-league.csv) | 실제 리그(KBO 2025, MLB 2025): 타자 생산성(OPS)별 강공과 번트(항상 성공, 실제 분포)의 기대 득점과 득점 확률 | 모델 계산 |
+| [bunt/league/data/bunt-league-fine.csv](bunt/league/data/bunt-league-fine.csv) | 실제 리그(KBO 2025, MLB 2025): 같은 계산을 볼넷·안타 배수 0\~2, 0.05 간격으로 한 결과(그래프와 OPS 슬라이더) | 모델 계산 |
+| [bunt/league/data/bunt-league-env-average.csv](bunt/league/data/bunt-league-env-average.csv) | 실제 리그(KBO 2025, MLB 2025): 각 환경의 평균 타자 OPS에서의 번트 손익(그래프의 ◆) | 모델 계산 |
+| [bunt/league/data/bunt-league-breakeven.csv](bunt/league/data/bunt-league-breakeven.csv) | 실제 리그(KBO 2025, MLB 2025): 환경별로 번트가 손해로 바뀌는 OPS | 모델 계산 |
+| [bunt/runs/data/bunt-runs.csv](bunt/runs/data/bunt-runs.csv) | 득점 환경(9이닝 1\~10점): 타자 생산성(OPS)별 강공과 번트(항상 성공, 실제 분포)의 기대 득점과 득점 확률 | 모델 계산 |
+| [bunt/runs/data/bunt-runs-fine.csv](bunt/runs/data/bunt-runs-fine.csv) | 득점 환경(9이닝 1\~10점): 같은 계산을 볼넷·안타 배수 0\~2, 0.05 간격으로 한 결과(그래프와 OPS 슬라이더) | 모델 계산 |
+| [bunt/runs/data/bunt-runs-env-average.csv](bunt/runs/data/bunt-runs-env-average.csv) | 득점 환경(9이닝 1\~10점): 각 환경의 평균 타자 OPS에서의 번트 손익(그래프의 ◆) | 모델 계산 |
+| [bunt/runs/data/bunt-runs-breakeven.csv](bunt/runs/data/bunt-runs-breakeven.csv) | 득점 환경(9이닝 1\~10점): 환경별로 번트가 손해로 바뀌는 OPS | 모델 계산 |
 | [bunt/uncertainty/data/uncertainty-bunt.csv](bunt/uncertainty/data/uncertainty-bunt.csv), [bunt/uncertainty/data/uncertainty-bunt-breakeven.csv](bunt/uncertainty/data/uncertainty-bunt-breakeven.csv), [bunt/uncertainty/data/sensitivity-bunt.csv](bunt/uncertainty/data/sensitivity-bunt.csv) | 번트 실험의 95% 구간(번트 결과 분포 재표집)과 손익이 바뀌는 OPS의 민감도(주루, 땅볼 비중) | 모델 계산 |
 
 ### 타순 실험
@@ -110,7 +116,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 | `re24-vs-sitval.py 2024 2025` | 부록 모델 검증: MLB 실제 RE24와 sit-val 모델 RE24 비교. 결과 표를 `appendix/data/`에 저장 | Retrosheet, sit-val |
 | `bunt-outcome-re.py` | 부록 번트 처음 실험: 번트 결과 분포를 넣은 재계산 | Retrosheet, `appendix/data/`의 RE24 표 |
 | `markov-kbo-re24.py [땅볼 비율]` | 부록 모델 검증: KBO 2025 입력 모델 RE24와 타석당 득점 | sit-val |
-| `bunt-by-ops.py` | 번트 실험: 환경·타자 생산성(OPS)별 번트 손익. 결과를 `bunt/ops/data/`에 저장 | `data/`의 리그 합계와 번트 결과 분포, sit-val |
+| `bunt-by-ops.py` | 번트 실험: 실제 리그와 득점 환경(9이닝 1\~10점)의 타자 생산성(OPS)별 번트 손익. 결과를 `bunt/league/data/`와 `bunt/runs/data/`에 저장 | `data/`의 리그 합계와 번트 결과 분포, sit-val |
 | `bunt-by-batting-average.py` | 부록 번트 실험(타율 기준): 환경·타율별 번트 손익. 결과를 `appendix/data/`에 저장 | `data/`의 리그 합계와 번트 결과 분포, sit-val |
 | `mlb-bunt-outcomes.py` | 번트 실험의 MLB 번트 타구 결과 분포 → `data/` | Retrosheet |
 | `lineup-extremes.py` | 타순 실험: 구단별 9! 타순 전수 계산(구단당 약 2분). 결과를 `lineup/extremes/data/`에 저장 | `data/`의 선수 표, sit-val |
@@ -120,10 +126,10 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 | `lineup-runner.py` | 타순 실험(선수별 주루): 구단별 최선·최악 타순. `SITVAL_CORE`로 sit-val `ccc1384` 이후 번들을 넘긴다 | 위 주루값, sit-val |
 | `lineup-dispersion.py` | 타순 실험: 구단별 선수 실력 분산과 최선·최악 차이 비교 | 위 두 타순 결과, sit-val |
 | `lineup-scale-league.py` | 타순 실험(리그 환경 기준 생산성 배율, 10개 구단): 구단 10개 × 배율 5개의 9! 전수 계산(6코어에서 1시간 남짓) | `data/`의 선수 능력, sit-val |
-| `uncertainty.py` | 번트·타순 실험의 신뢰구간, 민감도, 상관 검정과 비교 횟수 보정(2분 남짓, 난수 시드 고정) | `data/`와 실험 폴더의 표, sit-val |
+| `uncertainty.py [bunt\|lineup]` | 번트·타순 실험의 신뢰구간, 민감도, 상관 검정과 비교 횟수 보정(2분 남짓, 난수 시드 고정). 인자를 주면 그 실험만 계산한다 | `data/`와 실험 폴더의 표, sit-val |
 | `check-reproduce.py [기준 커밋]` | 재현 검사: 저장소의 CSV를 기준 커밋(기본 `HEAD`)의 것과 비교하고 `datapackage.json`의 열 설명을 확인한다 | git |
 
-- 공통 코드: `stats.py`(신뢰구간, 순위 상관, 순열 검정, Holm 보정, 다항 재표집. 난수 시드 고정).
+- 공통 코드: `stats.py`(신뢰구간, 순위 상관, 순열 검정, Holm 보정, 다항 재표집. 난수 시드 고정), `bunt_envs.py`(번트 실험의 환경, 타자 단계, 번트 결과 분포).
 - 그래프: 문서의 그래프는 실험 폴더마다 있는 `charts/`의 Vega-Lite 파일(`.vl.json`)이고, 같은 실험 폴더 `data/`의 표를 그대로 읽는다.
   - 사이트 빌더는 코드를 실행하지 않으므로 그래프에 필요한 값(예: ◆ 위치)은 스크립트가 미리 표로 만든다.
 - 재현 검사: `.github/workflows/reproduce.yml`이 `analysis/`나 표(`data/`, 실험 폴더의 `data/`)가 바뀐 push마다 빠른 계산(번트, 순위, 분산, 불확실성)을 다시 돌려 `check-reproduce.py`로 커밋된 표와 비교한다.
