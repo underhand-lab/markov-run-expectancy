@@ -5,11 +5,12 @@
 ## 웹에서 보기
 
 - 문서 사이트: https://underhand-lab.github.io/markov-run-expectancy/
-- `main`에 push하면 [research-site](https://github.com/Easy-H/research-site)가 사이트를 다시 만든다. 사이트 설정은 `configure.yaml`에 있다.
+- `main`에 push하면 [research-site](https://github.com/Easy-H/research-site)가 사이트를 다시 만든다.
+  - 사이트 설정은 `configure.yaml`에 있다.
 
 ## 기록
 
-- [흡수 마르코프 연쇄 기대 득점 모델: 실험 결과](흡수-마르코프-연쇄-기대-득점-모델.md): 첫 화면. 실험 결과 요약
+- [흡수 마르코프 연쇄 기대 득점 모델: 실험 결과](흡수-마르코프-연쇄-기대-득점-모델.md): 첫 화면, 실험 결과 요약
 - [번트 실험](bunt/번트-실험.md)(종합)
   - [환경과 타자 생산성(OPS)](bunt/ops/README.md): 네 환경(KBO 2025, MLB 2025, 9이닝 10점, 9이닝 2점)과 현재 타자의 생산성(OPS .000\~1.552, KBO 2025 평균 타자의 볼넷·안타 0\~2배)별 번트의 기대 득점·득점 확률 변화
   - [불확실성과 민감도](bunt/uncertainty/README.md): 번트 결과 분포 재표집 95% 구간, 주루·땅볼 비중 민감도
@@ -56,9 +57,11 @@
 | [data/uncertainty-lineup-gap.csv](data/uncertainty-lineup-gap.csv), [data/uncertainty-dispersion-corr.csv](data/uncertainty-dispersion-corr.csv) | 타순 실험의 최선 - 최악 차이 95% 구간(선수 타석 재표집), 실력 분산과의 상관 구간·p값·Holm 보정 | 모델 계산 |
 | [data/datapackage.json](data/datapackage.json) | 위 파일들의 열 설명([Frictionless Data Package](https://specs.frictionlessdata.io/data-package/) 형식) | |
 
-- 실제 기대 득점은 1\~8회와 9회 초의 타석만 썼다(끝내기와 연장 승부치기 제외). 3아웃으로 끝나지 않은 이닝도 뺐다.
+- 실제 기대 득점은 1\~8회와 9회 초의 타석만 썼다(끝내기와 연장 승부치기 제외).
+- 3아웃으로 끝나지 않은 이닝도 뺐다.
 - 모델 입력에서 몸에 맞는 공은 볼넷에, 실책 출루는 아웃에 넣고 희생번트는 뺐다.
-- 수집일은 2026-12-23\~24다. 모델 값은 sit-val-core v0.1.1로 2026-12-26에 다시 계산했다.
+- 수집일은 2026-12-23\~24다.
+- 모델 값은 sit-val-core v0.1.1로 2026-12-26에 다시 계산했다.
 - The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".
 
 ## 분석
@@ -68,9 +71,15 @@ cd analysis
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
-- sit-val 엔진을 쓰는 스크립트는 node와 npm이 필요하다. 엔진 버전은 `sitval/package.json`에 고정돼 있다(지금 v0.1.1). 처음 실행할 때 `sitval/`에서 `npm install`을 자동으로 한다. 버전을 올리려면 `sitval/package.json`의 릴리스 주소를 바꾼다.
-- 내려받은 원본(Retrosheet)은 `analysis/work/`(git 제외)에 쌓인다. 다른 곳을 쓰려면 `ANALYSIS_WORK` 환경 변수로 경로를 준다.
-- KBO 기록실 기록과 네이버 스포츠 문자중계는 원본과 받는 스크립트를 공개하지 않는다. 그 자료로 만든 표(`data/`의 팀 타격, 선수 표, 주루값)만 두며, 분석 스크립트는 이 표에서 다시 돌릴 수 있다. 주루값을 새로 뽑는 `runner-profiles.py`만 문자중계 원본이 있어야 한다.
+- sit-val 엔진을 쓰는 스크립트는 node와 npm이 필요하다.
+  - 엔진 버전은 `sitval/package.json`에 고정돼 있다(지금 v0.1.1).
+  - 처음 실행할 때 `sitval/`에서 `npm install`을 자동으로 한다.
+  - 버전을 올리려면 `sitval/package.json`의 릴리스 주소를 바꾼다.
+- 내려받은 원본(Retrosheet)은 `analysis/work/`(git 제외)에 쌓인다.
+  - 다른 곳을 쓰려면 `ANALYSIS_WORK` 환경 변수로 경로를 준다.
+- KBO 기록실 기록과 네이버 스포츠 문자중계는 원본과 받는 스크립트를 공개하지 않는다.
+  - 그 자료로 만든 표(`data/`의 팀 타격, 선수 표, 주루값)만 두며, 분석 스크립트는 이 표에서 다시 돌릴 수 있다.
+  - 주루값을 새로 뽑는 `runner-profiles.py`만 문자중계 원본이 있어야 한다.
 
 | 스크립트 | 하는 일 | 필요한 원본 |
 | --- | --- | --- |
@@ -93,6 +102,12 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 | `check-reproduce.py [기준 커밋]` | 재현 검사: `data/`의 CSV를 기준 커밋(기본 `HEAD`)의 것과 비교하고 `datapackage.json`의 열 설명을 확인한다 | git |
 
 - 공통 코드: `stats.py`(신뢰구간, 순위 상관, 순열 검정, Holm 보정, 다항 재표집. 난수 시드 고정).
-- 그래프: 문서의 그래프는 `charts/`의 Vega-Lite 파일(`.vl.json`)이고, `data/`의 표를 그대로 읽는다. 사이트 빌더는 코드를 실행하지 않으므로 그래프에 필요한 값(예: ◆ 위치)은 스크립트가 미리 표로 만든다.
-- 재현 검사: `.github/workflows/reproduce.yml`이 `analysis/`나 `data/`가 바뀐 push마다 빠른 계산(번트, 순위, 분산, 불확실성)을 다시 돌려 `check-reproduce.py`로 커밋된 표와 비교한다. 허용 오차는 결정적 계산 1e-4, 재표집 구간 0.01이다. 타순 전수 탐색까지 다시 돌리려면 Actions에서 `full`을 켜고 수동 실행한다(2시간 안팎). 기록실·문자중계·Retrosheet 원본이 필요한 스크립트와 `lineup-runner.py`는 돌리지 않는다.
-- 2026-12-23의 번트 실험(KBO 2025 입력, 9인 타순에서 5·6번 타자만 바꾼 비교)은 스크립트가 남아 있지 않다. 설계는 [번트 실험: 처음 실험](appendix/번트-실험-초기.md)에 있다. 다시 돌리려면 `sitval/run.mjs`를 타자별 능력을 받도록 고쳐야 한다.
+- 그래프: 문서의 그래프는 `charts/`의 Vega-Lite 파일(`.vl.json`)이고, `data/`의 표를 그대로 읽는다.
+  - 사이트 빌더는 코드를 실행하지 않으므로 그래프에 필요한 값(예: ◆ 위치)은 스크립트가 미리 표로 만든다.
+- 재현 검사: `.github/workflows/reproduce.yml`이 `analysis/`나 `data/`가 바뀐 push마다 빠른 계산(번트, 순위, 분산, 불확실성)을 다시 돌려 `check-reproduce.py`로 커밋된 표와 비교한다.
+  - 허용 오차는 결정적 계산 1e-4, 재표집 구간 0.01이다.
+  - 타순 전수 탐색까지 다시 돌리려면 Actions에서 `full`을 켜고 수동 실행한다(2시간 안팎).
+  - 기록실·문자중계·Retrosheet 원본이 필요한 스크립트와 `lineup-runner.py`는 돌리지 않는다.
+- 2026-12-23의 번트 실험(KBO 2025 입력, 9인 타순에서 5·6번 타자만 바꾼 비교)은 스크립트가 남아 있지 않다.
+  - 설계는 [번트 실험: 처음 실험](appendix/번트-실험-초기.md)에 있다.
+  - 다시 돌리려면 `sitval/run.mjs`를 타자별 능력을 받도록 고쳐야 한다.
