@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       full:
-        description: 타순 전수 탐색(lineup-extremes, lineup-scale, lineup-scale-league)까지 다시 계산
+        description: 타순 전수 탐색(extremes, distribution, scale, scale-league)까지 다시 계산
         type: boolean
         default: false
 
@@ -36,6 +36,8 @@ jobs:
         if: ${{ inputs.full }}
         run: |
           python lineup/scripts/extremes.py
+          python lineup/scripts/distribution.py
+          python lineup/scripts/distribution.py
           python lineup/scripts/scale.py
           python lineup/scripts/scale.py league
           python lineup/scripts/scale-league.py
@@ -47,6 +49,8 @@ jobs:
           python lineup/scripts/dispersion.py
           python bunt/scripts/uncertainty.py
           python lineup/scripts/uncertainty.py
+          python lineup/scripts/distribution-stability.py
+          python lineup/scripts/distribution-stability.py
       - name: 커밋된 표와 비교
         run: python analysis/check-reproduce.py
       - name: 다르면 다시 만든 표를 남긴다

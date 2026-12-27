@@ -1,0 +1,212 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "../data/lineup-histogram.csv"
+  },
+  "transform": [
+    {
+      "lookup": "team",
+      "from": {
+        "data": {
+          "url": "../data/lineup-distribution.csv"
+        },
+        "key": "team",
+        "fields": [
+          "loss_pa",
+          "loss_ops",
+          "loss_mean"
+        ]
+      }
+    }
+  ],
+  "facet": {
+    "field": "team",
+    "type": "nominal",
+    "title": null,
+    "header": {
+      "labelFontWeight": "bold"
+    }
+  },
+  "columns": 2,
+  "spec": {
+    "width": 310,
+    "height": 110,
+    "layer": [
+      {
+        "mark": {
+          "type": "bar",
+          "color": "#8a94a6",
+          "opacity": 0.6,
+          "tooltip": true
+        },
+        "encoding": {
+          "x": {
+            "field": "loss_lo",
+            "type": "quantitative",
+            "bin": {
+              "binned": true,
+              "step": 0.002
+            },
+            "title": "최선 대비 손실(점, 9이닝당)",
+            "axis": {
+              "format": ".2f",
+              "values": [
+                0,
+                0.05,
+                0.1,
+                0.15,
+                0.2
+              ]
+            }
+          },
+          "x2": {
+            "field": "loss_hi"
+          },
+          "y": {
+            "field": "share",
+            "type": "quantitative",
+            "title": "타순 비율(%)"
+          },
+          "tooltip": [
+            {
+              "field": "team",
+              "title": "구단"
+            },
+            {
+              "field": "loss_lo",
+              "title": "손실 초과",
+              "format": ".3f"
+            },
+            {
+              "field": "loss_hi",
+              "title": "손실 이하",
+              "format": ".3f"
+            },
+            {
+              "field": "share",
+              "title": "비율(%)",
+              "format": ".2f"
+            },
+            {
+              "field": "cum_share",
+              "title": "누적(%)",
+              "format": ".2f"
+            }
+          ]
+        }
+      },
+      {
+        "transform": [
+          {
+            "aggregate": [
+              {
+                "op": "min",
+                "field": "loss_pa",
+                "as": "loss_pa"
+              },
+              {
+                "op": "min",
+                "field": "loss_ops",
+                "as": "loss_ops"
+              },
+              {
+                "op": "min",
+                "field": "loss_mean",
+                "as": "loss_mean"
+              }
+            ],
+            "groupby": [
+              "team"
+            ]
+          },
+          {
+            "fold": [
+              "loss_pa",
+              "loss_ops",
+              "loss_mean"
+            ],
+            "as": [
+              "k",
+              "loss"
+            ]
+          },
+          {
+            "calculate": "datum.k == 'loss_pa' ? '타석수순' : datum.k == 'loss_ops' ? 'OPS순' : '전체 평균'",
+            "as": "기준"
+          }
+        ],
+        "mark": {
+          "type": "rule",
+          "strokeWidth": 2,
+          "tooltip": true
+        },
+        "encoding": {
+          "x": {
+            "field": "loss",
+            "type": "quantitative"
+          },
+          "color": {
+            "field": "기준",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "타석수순",
+                "OPS순",
+                "전체 평균"
+              ],
+              "range": [
+                "#2a78d6",
+                "#d9622b",
+                "#7a7a7a"
+              ]
+            },
+            "legend": {
+              "orient": "top"
+            }
+          },
+          "strokeDash": {
+            "field": "기준",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "타석수순",
+                "OPS순",
+                "전체 평균"
+              ],
+              "range": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  2,
+                  2
+                ]
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "team",
+              "title": "구단"
+            },
+            {
+              "field": "기준"
+            },
+            {
+              "field": "loss",
+              "title": "손실",
+              "format": ".4f"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

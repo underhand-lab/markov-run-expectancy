@@ -2,7 +2,7 @@
 사용: python analysis/check-reproduce.py [비교할 git ref, 기본 HEAD]  (먼저 확인할 스크립트를 돌려 표를 다시 쓴다)
 - 숫자 열은 파일마다 허용 오차(절댓값) 안이면 같다고 본다. 글자 열(타순, 이름)은 정확히 같아야 한다.
   - 기본 0.0001: 결정적 계산이고 표는 넷째 자리까지 저장한다. 마지막 자리 하나의 반올림 차이만 허용한다.
-  - 부트스트랩·순열 검정(uncertainty-*.csv) 0.01: 시드를 고정했지만 numpy 판이 바뀌면 난수열이 달라질 수 있다.
+  - 부트스트랩·순열 검정(uncertainty-*.csv, lineup-stability.csv) 0.01: 시드를 고정했지만 numpy 판이 바뀌면 난수열이 달라질 수 있다.
     구간 끝이나 p값이 0.01보다 크게 움직이면 표본 수를 늘려야 한다는 신호로 본다.
 - 무시하는 열: 실행 시간(초).
 - 행 수, 열 이름이 다르면 실패다. 다른 값은 파일·열·행마다 최대 차이를 적는다."""
@@ -15,7 +15,7 @@ from paths import DATA, REPO, RESULTS
 
 REF = sys.argv[1] if len(sys.argv) > 1 else 'HEAD'
 TOL = {'default': 1e-4, 'uncertainty-bunt.csv': 0.01, 'uncertainty-bunt-breakeven.csv': 0.01,
-       'uncertainty-lineup-gap.csv': 0.01, 'uncertainty-dispersion-corr.csv': 0.01}
+       'uncertainty-lineup-gap.csv': 0.01, 'uncertainty-dispersion-corr.csv': 0.01, 'lineup-stability.csv': 0.01}
 IGNORE = {'kbo-2025-lineup-runner.csv': ['player_best_sec', 'player_worst_sec']}
 TABLES = sorted(f for d in [DATA, *RESULTS] for f in d.glob('*.csv'))
 

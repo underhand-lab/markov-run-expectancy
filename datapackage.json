@@ -2269,6 +2269,393 @@
    "title": "MLB 2025 리그 타격 합계와 주루(sit-val 입력 형식)",
    "format": "json",
    "encoding": "utf-8"
+  },
+  {
+   "name": "lineup-benchmarks",
+   "path": "lineup/distribution/data/lineup-benchmarks.csv",
+   "title": "타순 실험(득점 분포): 비교 타순의 9이닝 기대 득점과 전체 분포 안의 위치",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "team",
+      "type": "string",
+      "description": "KBO 구단"
+     },
+     {
+      "name": "scenario",
+      "type": "string",
+      "description": "계산 조건(default-runner: 모든 선수에게 sit-val 기본 주루)"
+     },
+     {
+      "name": "rule",
+      "type": "string",
+      "description": "타순을 정한 규칙(pa: 타석수순, ops·obp·slg: 그 값 내림차순, best: 최선, worst: 최악, mean: 전체 순열의 평균)"
+     },
+     {
+      "name": "re9",
+      "type": "number",
+      "description": "9이닝 기대 득점"
+     },
+     {
+      "name": "loss",
+      "type": "number",
+      "description": "최선 대비 손실(최선 - 이 타순, 9이닝당 점)"
+     },
+     {
+      "name": "loss_season",
+      "type": "number",
+      "description": "최선 대비 손실 × 144경기"
+     },
+     {
+      "name": "gain_vs_mean",
+      "type": "number",
+      "description": "이 타순 - 전체 평균(9이닝당 점)"
+     },
+     {
+      "name": "percentile",
+      "type": "number",
+      "description": "중간순위 백분위: 100 × (더 낮은 타순 수 + 0.5 × 동률 수) / 362,880"
+     },
+     {
+      "name": "range_position",
+      "type": "number",
+      "description": "범위 내 위치: 100 × (이 타순 - 최악) / (최선 - 최악)"
+     },
+     {
+      "name": "order",
+      "type": "string",
+      "description": "1번부터 9번까지 선수 이름을 \" / \"로 이음(mean은 빈칸)"
+     },
+     {
+      "name": "order_ids",
+      "type": "string",
+      "description": "1번부터 9번까지 선수 ID를 \" / \"로 이음(mean은 빈칸)"
+     }
+    ]
+   }
+  },
+  {
+   "name": "lineup-distribution",
+   "path": "lineup/distribution/data/lineup-distribution.csv",
+   "title": "타순 실험(득점 분포): 구단별 362,880개 타순 값의 분포 요약",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "team",
+      "type": "string",
+      "description": "KBO 구단"
+     },
+     {
+      "name": "scenario",
+      "type": "string",
+      "description": "계산 조건(default-runner: 모든 선수에게 sit-val 기본 주루)"
+     },
+     {
+      "name": "n",
+      "type": "integer",
+      "description": "계산한 타순 수"
+     },
+     {
+      "name": "mean",
+      "type": "number",
+      "description": "평균"
+     },
+     {
+      "name": "sd",
+      "type": "number",
+      "description": "모집단 표준편차"
+     },
+     {
+      "name": "min",
+      "type": "number",
+      "description": "최악 타순의 값"
+     },
+     {
+      "name": "p1",
+      "type": "number",
+      "description": "1백분위수(오름차순 ceil(pN)번째 값)"
+     },
+     {
+      "name": "p5",
+      "type": "number",
+      "description": "5백분위수(오름차순 ceil(pN)번째 값)"
+     },
+     {
+      "name": "p10",
+      "type": "number",
+      "description": "10백분위수(오름차순 ceil(pN)번째 값)"
+     },
+     {
+      "name": "p50",
+      "type": "number",
+      "description": "50백분위수(오름차순 ceil(pN)번째 값)"
+     },
+     {
+      "name": "p90",
+      "type": "number",
+      "description": "90백분위수(오름차순 ceil(pN)번째 값)"
+     },
+     {
+      "name": "p95",
+      "type": "number",
+      "description": "95백분위수(오름차순 ceil(pN)번째 값)"
+     },
+     {
+      "name": "p99",
+      "type": "number",
+      "description": "99백분위수(오름차순 ceil(pN)번째 값)"
+     },
+     {
+      "name": "max",
+      "type": "number",
+      "description": "최선 타순의 값"
+     },
+     {
+      "name": "range",
+      "type": "number",
+      "description": "최선 - 최악"
+     },
+     {
+      "name": "mid80",
+      "type": "number",
+      "description": "중앙 80% 폭(P90 - P10)"
+     },
+     {
+      "name": "loss_pa",
+      "type": "number",
+      "description": "타석수순의 최선 대비 손실"
+     },
+     {
+      "name": "loss_ops",
+      "type": "number",
+      "description": "OPS순의 최선 대비 손실"
+     },
+     {
+      "name": "loss_mean",
+      "type": "number",
+      "description": "전체 평균의 최선 대비 손실"
+     },
+     {
+      "name": "n_best",
+      "type": "integer",
+      "description": "최선과 동률인 타순 수"
+     },
+     {
+      "name": "n_worst",
+      "type": "integer",
+      "description": "최악과 동률인 타순 수"
+     },
+     {
+      "name": "n_top1",
+      "type": "integer",
+      "description": "상위 1% 집합의 타순 수(경계 동률 포함)"
+     },
+     {
+      "name": "n_bottom1",
+      "type": "integer",
+      "description": "하위 1% 집합의 타순 수(경계 동률 포함)"
+     },
+     {
+      "name": "n_overlap",
+      "type": "integer",
+      "description": "상위·하위 1%에 모두 든 타순 수"
+     },
+     {
+      "name": "near_005",
+      "type": "integer",
+      "description": "최선 대비 손실이 0.005점 이하인 타순 수"
+     },
+     {
+      "name": "near_010",
+      "type": "integer",
+      "description": "최선 대비 손실이 0.010점 이하인 타순 수"
+     },
+     {
+      "name": "near_020",
+      "type": "integer",
+      "description": "최선 대비 손실이 0.020점 이하인 타순 수"
+     },
+     {
+      "name": "near_050",
+      "type": "integer",
+      "description": "최선 대비 손실이 0.050점 이하인 타순 수"
+     }
+    ]
+   }
+  },
+  {
+   "name": "lineup-slots",
+   "path": "lineup/distribution/data/lineup-slots.csv",
+   "title": "타순 실험(득점 분포): 상·하위 타순에서 선수별 자리 비율과 자리 고정 손실",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "team",
+      "type": "string",
+      "description": "KBO 구단"
+     },
+     {
+      "name": "scenario",
+      "type": "string",
+      "description": "계산 조건(default-runner: 모든 선수에게 sit-val 기본 주루)"
+     },
+     {
+      "name": "group",
+      "type": "string",
+      "description": "타순 집합(top1: 상위 1%, bottom1: 하위 1%, within010: 최선에서 0.010점 이내)"
+     },
+     {
+      "name": "n",
+      "type": "integer",
+      "description": "집합의 타순 수"
+     },
+     {
+      "name": "player_id",
+      "type": "integer",
+      "description": "KBO 선수 ID"
+     },
+     {
+      "name": "name",
+      "type": "string",
+      "description": "선수 이름"
+     },
+     {
+      "name": "pa_rank",
+      "type": "integer",
+      "description": "팀 9명 안의 타석수 순위(타석수순에서 서는 자리)"
+     },
+     {
+      "name": "slot",
+      "type": "integer",
+      "description": "타순 자리(1~9번)"
+     },
+     {
+      "name": "share",
+      "type": "number",
+      "description": "집합에서 이 선수가 이 자리에 선 비율(전체 순열이면 1/9)"
+     },
+     {
+      "name": "fixed_slot_loss",
+      "type": "number",
+      "description": "이 선수를 이 자리에 고정하고 나머지를 가장 좋게 짰을 때의 최선 대비 손실(집합과 무관)"
+     }
+    ]
+   }
+  },
+  {
+   "name": "lineup-histogram",
+   "path": "lineup/distribution/data/lineup-histogram.csv",
+   "title": "타순 실험(득점 분포): 최선 대비 손실 0.002점 구간별 타순 수",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "team",
+      "type": "string",
+      "description": "KBO 구단"
+     },
+     {
+      "name": "scenario",
+      "type": "string",
+      "description": "계산 조건(default-runner: 모든 선수에게 sit-val 기본 주루)"
+     },
+     {
+      "name": "loss_lo",
+      "type": "number",
+      "description": "구간 왼쪽(초과. 첫 구간은 손실 0을 포함)"
+     },
+     {
+      "name": "loss_hi",
+      "type": "number",
+      "description": "구간 오른쪽(이하)"
+     },
+     {
+      "name": "count",
+      "type": "integer",
+      "description": "타순 수"
+     },
+     {
+      "name": "share",
+      "type": "number",
+      "description": "타순 비율(%)"
+     },
+     {
+      "name": "cum_share",
+      "type": "number",
+      "description": "손실이 loss_hi 이하인 타순의 비율(%)"
+     }
+    ]
+   }
+  },
+  {
+   "name": "lineup-stability",
+   "path": "lineup/distribution/data/lineup-stability.csv",
+   "title": "타순 실험(득점 분포): 선수 타석을 다시 뽑았을 때 최선·타석수순·OPS순의 차이",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "team",
+      "type": "string",
+      "description": "KBO 구단"
+     },
+     {
+      "name": "a",
+      "type": "string",
+      "description": "앞 타순(best, ops)"
+     },
+     {
+      "name": "b",
+      "type": "string",
+      "description": "뒤 타순(pa, ops)"
+     },
+     {
+      "name": "diff",
+      "type": "number",
+      "description": "원래 기록에서 a - b(9이닝당 점)"
+     },
+     {
+      "name": "median",
+      "type": "number",
+      "description": "다시 뽑은 표본에서 a - b의 중앙값"
+     },
+     {
+      "name": "lo",
+      "type": "number",
+      "description": "2.5백분위"
+     },
+     {
+      "name": "hi",
+      "type": "number",
+      "description": "97.5백분위"
+     },
+     {
+      "name": "share_flipped",
+      "type": "number",
+      "description": "차이의 부호가 원래와 반대인 표본의 비율"
+     },
+     {
+      "name": "n_boot",
+      "type": "integer",
+      "description": "다시 뽑은 횟수"
+     }
+    ]
+   }
+  },
+  {
+   "name": "run-manifest",
+   "path": "lineup/distribution/data/run-manifest.json",
+   "title": "타순 실험(득점 분포): 입력·결과 해시, 엔진 버전, 설정, 검증 결과",
+   "format": "json",
+   "encoding": "utf-8"
   }
  ]
 }

@@ -15,11 +15,12 @@ BUNT_RUNS = REPO / 'bunt' / 'runs' / 'data'
 BUNT_UNCERTAINTY = REPO / 'bunt' / 'uncertainty' / 'data'
 EXTREMES = REPO / 'lineup' / 'extremes' / 'data'
 RUNNER = REPO / 'lineup' / 'runner' / 'data'
+DISTRIBUTION = REPO / 'lineup' / 'distribution' / 'data'
 DISPERSION = REPO / 'lineup' / 'dispersion' / 'data'
 LINEUP_UNCERTAINTY = REPO / 'lineup' / 'uncertainty' / 'data'
 SCALE = REPO / 'lineup' / 'scale' / 'data'
 APPENDIX = REPO / 'appendix' / 'data'
-RESULTS = [BUNT_LEAGUE, BUNT_RUNS, BUNT_UNCERTAINTY, EXTREMES, RUNNER, DISPERSION, LINEUP_UNCERTAINTY, SCALE, APPENDIX]
+RESULTS = [BUNT_LEAGUE, BUNT_RUNS, BUNT_UNCERTAINTY, EXTREMES, DISTRIBUTION, RUNNER, DISPERSION, LINEUP_UNCERTAINTY, SCALE, APPENDIX]
 
 MLB_RE24 = APPENDIX / 'mlb-re24-actual-vs-sitval-2024-2025.csv'
 
