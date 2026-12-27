@@ -1,12 +1,15 @@
-"""[타순 실험: 리그 환경 기준 생산성 배율, 10개 구단] lineup-scale.py league를 KBO 2025 10개 구단 모두에 적용하고 평균을 낸다.
-사용: python lineup-scale-league.py  (계산 50번을 5개씩 동시에 돌린다. 20분 안팎)
+"""[타순 실험: 리그 환경 기준 생산성 배율, 10개 구단] lineup/scripts/scale.py league를 KBO 2025 10개 구단 모두에 적용하고 평균을 낸다.
+사용: python lineup/scripts/scale-league.py  (계산 50번을 5개씩 동시에 돌린다. 20분 안팎)
 - 기준(×1): 구단마다 9명 모두의 출루 odds에 같은 값 c를 곱해, 타석 순 타순의 9이닝 기대 득점을
   KBO 2025 리그 평균 타자 9명 타선과 같게 맞춘다. ×k는 그 위에 출루 odds를 다시 k배 한다.
-- 배율, 주루(sit-val 기본값), 생산성 순위의 정의는 lineup-scale.py와 같다. 탐색은 362,880가지 전수 계산이다.
+- 배율, 주루(sit-val 기본값), 생산성 순위의 정의는 lineup/scripts/scale.py와 같다. 탐색은 362,880가지 전수 계산이다.
 - 결과: lineup/scale/data/kbo-2025-lineup-scale-league.csv(구단·배율별 최선·최악 타순과 ×1 타순의 값),
   lineup/scale/data/kbo-2025-lineup-scale-league-rank.csv(구단·배율·타순 자리별 선수와 순위)"""
 from concurrent.futures import ThreadPoolExecutor
 import pandas as pd
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
 from paths import DATA, KBO_TEAM_BATTING_2025, SCALE
 import sitval_engine as sv
 
@@ -30,7 +33,7 @@ def evaluate(abilities, orders):
 
 
 BASE = [[str(i) for i in range(9)]]
-d = pd.read_csv(KBO_TEAM_BATTING_2025).sum(numeric_only=True)   # bunt-by-ops.py와 같은 리그 평균 타자
+d = pd.read_csv(KBO_TEAM_BATTING_2025).sum(numeric_only=True)   # bunt/scripts/by-ops.py와 같은 리그 평균 타자
 bb, hits, pa = d['BB'] + d['HBP'], d['H'], d['PA'] - d['SAC']
 bip = pa - bb - hits - d['SO']
 lg = {'bb': bb, '1B': hits - d['2B'] - d['3B'] - d['HR'], '2B': d['2B'], '3B': d['3B'], 'hr': d['HR'], 'so': d['SO'], 'go': bip / 2, 'fo': bip / 2}

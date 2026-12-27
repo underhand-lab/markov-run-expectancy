@@ -53,5 +53,5 @@
 - 구단이 10개뿐이라 상관값은 불안정하다.
   - 선수 하나를 바꾸면 크게 달라질 수 있다.
   - 구간과 비교 횟수 보정은 [불확실성](../uncertainty/README.md)에 적었다.
-- 자료: [data/kbo-2025-lineup-dispersion.csv](data/kbo-2025-lineup-dispersion.csv)(구단별), [data/kbo-2025-player-solo-re.csv](data/kbo-2025-player-solo-re.csv)(선수별 실력), 스크립트 `analysis/lineup-dispersion.py`
+- 자료: [data/kbo-2025-lineup-dispersion.csv](data/kbo-2025-lineup-dispersion.csv)(구단별), [data/kbo-2025-player-solo-re.csv](data/kbo-2025-player-solo-re.csv)(선수별 실력), 스크립트 `lineup/scripts/dispersion.py`
 

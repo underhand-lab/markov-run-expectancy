@@ -1,5 +1,5 @@
 """[타순 실험: 생산성 배율] KBO 2025 삼성 9명의 생산성을 모두 같은 배율(×0.25, ×0.5, ×1, ×2, ×4)로 바꿨을 때
-최선·최악 타순(362,880가지 전수 계산)이 바뀌는지 본다. 사용: python lineup-scale.py [league]
+최선·최악 타순(362,880가지 전수 계산)이 바뀌는지 본다. 사용: python lineup/scripts/scale.py [league]
 - 기준(×1): 인자 없이는 실제 기록. league를 주면 KBO 2025 리그 환경 기준으로, 삼성 9명 모두의 출루 odds에 같은 값 c를 곱해
   타석 순 타순의 9이닝 기대 득점을 리그 평균 타자 9명 타선(data/kbo-team-batting-2025.csv의 리그 합계)과 같게 맞춘 것을 ×1로 둔다.
   선수 사이의 차이는 그대로이고 팀 수준만 리그 평균이 된다. ×k는 그 위에 다시 k를 곱한다.
@@ -10,6 +10,8 @@
   league 기준은 파일 이름 끝에 -league가 붙는다."""
 import sys
 import pandas as pd
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
 from paths import DATA, KBO_TEAM_BATTING_2025, SCALE
 import sitval_engine as sv
 
@@ -35,7 +37,7 @@ def base_re(abilities):
 LEAGUE = len(sys.argv) > 1 and sys.argv[1] == 'league'
 SUFFIX, c = ('-league', None) if LEAGUE else ('', 1.0)
 if LEAGUE:
-    d = pd.read_csv(KBO_TEAM_BATTING_2025).sum(numeric_only=True)   # bunt-by-ops.py와 같은 리그 평균 타자
+    d = pd.read_csv(KBO_TEAM_BATTING_2025).sum(numeric_only=True)   # bunt/scripts/by-ops.py와 같은 리그 평균 타자
     bb, hits, pa = d['BB'] + d['HBP'], d['H'], d['PA'] - d['SAC']
     bip = pa - bb - hits - d['SO']
     lg = {'bb': bb, '1B': hits - d['2B'] - d['3B'] - d['HR'], '2B': d['2B'], '3B': d['3B'], 'hr': d['HR'],

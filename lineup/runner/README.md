@@ -145,4 +145,4 @@
 
 - 결과 표: [data/kbo-2025-lineup-runner.csv](data/kbo-2025-lineup-runner.csv)
 - 주루값: [data/kbo-2025-runner-league.json](data/kbo-2025-runner-league.json)(리그 공통), [data/kbo-2025-runner-players.csv](data/kbo-2025-runner-players.csv)(선수별 기회·횟수·값)
-- 스크립트: `analysis/runner-profiles.py`(주루값), `analysis/lineup-runner.py`(계산은 `analysis/sitval/lineup-runner.mjs`)
+- 스크립트: `lineup/scripts/runner-profiles.py`(주루값), `lineup/scripts/runner.py`(계산은 `analysis/sitval/lineup-runner.mjs`)

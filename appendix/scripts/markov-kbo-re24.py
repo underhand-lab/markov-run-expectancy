@@ -1,7 +1,9 @@
 """[흡수 마르코프 모델] KBO 2025 리그 타격 합계를 넣은 sit-val 모델 RE24와 타석당 득점.
 몸에 맞는 공은 볼넷에 합치고 희생번트는 빼며, 희생플라이를 포함한 인플레이 아웃은 땅볼·뜬공으로 반씩 나눈다.
-사용: python markov-kbo-re24.py [땅볼 비율, 기본 0.5]"""
+사용: python appendix/scripts/markov-kbo-re24.py [땅볼 비율, 기본 0.5]"""
 import sys, numpy as np, pandas as pd
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
 from paths import KBO_TEAM_BATTING_2025
 import sitval_engine as sv
 

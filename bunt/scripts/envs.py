@@ -1,4 +1,4 @@
-"""번트 실험의 공통 입력: 환경(리그 2개, 9이닝 득점 10단계), 현재 타자 단계, 번트 결과 분포. bunt-by-ops.py와 uncertainty.py가 함께 쓴다.
+"""번트 실험의 공통 입력: 환경(리그 2개, 9이닝 득점 10단계), 현재 타자 단계, 번트 결과 분포. bunt/scripts/by-ops.py와 bunt/scripts/uncertainty.py가 함께 쓴다.
 - KBO 2025: data/kbo-team-batting-2025.csv의 리그 합계. 몸에 맞는 공은 볼넷에, 희생번트는 뺀다. 인플레이 아웃은 땅볼·뜬공 반씩(go_share).
 - MLB 2025: data/sitval-input-mlb-2025.json(Retrosheet 타석 기록 합계)
 - 9이닝 1점~10점: KBO 2025 평균 타자의 볼넷·안타 비율을 같은 배수로 늘리거나 줄여 9이닝 기대 득점을 그 점수에 맞춘다."""

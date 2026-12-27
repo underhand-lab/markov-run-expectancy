@@ -1,12 +1,15 @@
 """[타순 실험] KBO 2025 10개 구단마다 타석이 가장 많은 타자 9명으로 타순 362,880가지를 모두 계산해
 최선·최악 타순의 9이닝 기대 득점과 그 차이를 구한다. sit-val 앱의 타순 찾기 결과도 함께 비교한다.
-사용: python lineup-extremes.py
+사용: python lineup/scripts/extremes.py
 - 입력: data/kbo-2025-lineup-players.csv(고른 9명과 능력). work/kbo-hitters/2025.csv(KBO 기록실 선수 타격 기록)가 있으면
   거기서 9명을 다시 골라 이 표를 새로 쓴다. 기록실 원본과 받는 스크립트는 공개하지 않는다.
 - 능력: 몸에 맞는 공은 볼넷에 합치고 희생번트는 타석에서 뺀다. 인플레이 아웃은 땅볼·뜬공 반씩(KBO 기록에 구분이 없다).
 - 주루: 모두 sit-val 기본값(선수별 주루 없음). 기준 타순은 타석이 많은 순서다(실제 타순이 아니다).
 - 결과: lineup/extremes/data/kbo-2025-lineup-extremes.csv. 시즌 환산은 144경기 × 9이닝 기대 득점 차이다. 구단마다 약 1분 걸린다."""
 import pandas as pd
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
 from paths import WORK, DATA, EXTREMES
 import sitval_engine as sv
 
