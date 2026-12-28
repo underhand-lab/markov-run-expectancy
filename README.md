@@ -5,7 +5,7 @@
 ## 웹에서 보기
 
 - 문서 사이트: https://underhand-lab.github.io/markov-run-expectancy/
-- `main`에 push하면 [research-site](https://github.com/Easy-H/research-site)가 사이트를 다시 만든다.
+- `main`에 push하면 [docvenance](https://github.com/Easy-H/docvenance)가 사이트를 다시 만든다.
   - 사이트 설정은 `configure.yaml`에 있다.
 
 ## 기록
