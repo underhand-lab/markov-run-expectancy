@@ -1,0 +1,212 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "height": 320,
+  "data": {
+    "url": "../data/lineup-histogram.csv"
+  },
+  "params": [
+    {
+      "name": "Team",
+      "value": "Samsung",
+      "bind": {
+        "input": "select",
+        "options": [
+          "KIA",
+          "KT",
+          "LG",
+          "NC",
+          "SSG",
+          "Doosan",
+          "Lotte",
+          "Samsung",
+          "Kiwoom",
+          "Hanwha"
+        ],
+        "name": "Highlight team "
+      }
+    }
+  ],
+  "transform": [
+    {
+      "calculate": "{'두산':'Doosan','롯데':'Lotte','삼성':'Samsung','키움':'Kiwoom','한화':'Hanwha'}[datum.team] || datum.team",
+      "as": "team"
+    },
+    {
+      "filter": "datum.loss_hi <= 0.0601"
+    }
+  ],
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "x": 0.01
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          5,
+          4
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "color": "#9aa3b0",
+        "strokeWidth": 1.2,
+        "opacity": 0.7
+      },
+      "encoding": {
+        "detail": {
+          "field": "team"
+        },
+        "x": {
+          "field": "loss_hi",
+          "type": "quantitative",
+          "title": "Allowed loss (runs per 9)",
+          "axis": {
+            "format": ".2f",
+            "values": [
+              0,
+              0.01,
+              0.02,
+              0.03,
+              0.04,
+              0.05,
+              0.06
+            ]
+          }
+        },
+        "y": {
+          "field": "cum_share",
+          "type": "quantitative",
+          "title": "Lineups within allowed loss (%, log scale)",
+          "scale": {
+            "type": "log",
+            "domain": [
+              0.0002,
+              100
+            ]
+          },
+          "axis": {
+            "values": [
+              0.001,
+              0.01,
+              0.1,
+              1,
+              10,
+              100
+            ],
+            "format": "~g"
+          }
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 60,
+        "opacity": 0,
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "loss_hi",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "cum_share",
+          "type": "quantitative",
+          "scale": {
+            "type": "log",
+            "domain": [
+              0.0002,
+              100
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "team",
+            "title": "Team"
+          },
+          {
+            "field": "loss_hi",
+            "title": "Allowed loss",
+            "format": ".3f"
+          },
+          {
+            "field": "cum_share",
+            "title": "Lineups (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "count",
+            "title": "Lineups in this bin",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.team == Team"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "color": "#2a78d6",
+        "strokeWidth": 3,
+        "point": {
+          "color": "#2a78d6",
+          "size": 30
+        },
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "loss_hi",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "cum_share",
+          "type": "quantitative",
+          "scale": {
+            "type": "log",
+            "domain": [
+              0.0002,
+              100
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "team",
+            "title": "Team"
+          },
+          {
+            "field": "loss_hi",
+            "title": "Allowed loss",
+            "format": ".3f"
+          },
+          {
+            "field": "cum_share",
+            "title": "Lineups (%)",
+            "format": ".2f"
+          }
+        ]
+      }
+    }
+  ]
+}

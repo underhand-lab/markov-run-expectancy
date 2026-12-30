@@ -1,0 +1,123 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "height": 260,
+  "data": {
+    "url": "../data/kbo-2025-lineup-dispersion.csv"
+  },
+  "transform": [
+    {
+      "calculate": "{'두산':'Doosan','롯데':'Lotte','삼성':'Samsung','키움':'Kiwoom','한화':'Hanwha'}[datum.team] || datum.team",
+      "as": "team"
+    },
+    {
+      "fold": [
+        "diff_default",
+        "diff_common",
+        "diff_player"
+      ],
+      "as": [
+        "run",
+        "diff"
+      ]
+    },
+    {
+      "calculate": "datum.run == 'diff_default' ? 'Default baserunning' : datum.run == 'diff_common' ? 'League baserunning' : datum.run == 'diff_player' ? 'Player baserunning' : ''",
+      "as": "Baserunning"
+    },
+    {
+      "filter": {
+        "param": "runs",
+        "empty": false
+      }
+    }
+  ],
+  "params": [
+    {
+      "name": "runs",
+      "select": {
+        "type": "point",
+        "fields": [
+          "Baserunning"
+        ],
+        "toggle": "true",
+        "clear": false
+      },
+      "bind": {
+        "legend": "click[event.item && event.item.datum && (event.item.datum.value == 'Default baserunning' || event.item.datum.value == 'League baserunning' || event.item.datum.value == 'Player baserunning')]"
+      },
+      "value": [
+        {
+          "Baserunning": "Default baserunning"
+        },
+        {
+          "Baserunning": "League baserunning"
+        },
+        {
+          "Baserunning": "Player baserunning"
+        }
+      ]
+    }
+  ],
+  "mark": {
+    "type": "bar",
+    "tooltip": true
+  },
+  "encoding": {
+    "x": {
+      "field": "team",
+      "type": "nominal",
+      "title": "Team (by skill SD, largest first)",
+      "sort": {
+        "field": "solo_sd",
+        "order": "descending"
+      },
+      "axis": {
+        "labelAngle": 0
+      }
+    },
+    "xOffset": {
+      "field": "Baserunning",
+      "scale": {
+        "domain": [
+          "Default baserunning",
+          "League baserunning",
+          "Player baserunning"
+        ]
+      }
+    },
+    "y": {
+      "field": "diff",
+      "type": "quantitative",
+      "title": "Best − worst (runs)"
+    },
+    "color": {
+      "field": "Baserunning",
+      "type": "nominal",
+      "scale": {
+        "domain": [
+          "Default baserunning",
+          "League baserunning",
+          "Player baserunning"
+        ]
+      },
+      "title": null,
+      "legend": {
+        "orient": "bottom"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "team",
+        "title": "Team"
+      },
+      {
+        "field": "Baserunning"
+      },
+      {
+        "field": "diff",
+        "title": "Best − worst",
+        "format": ".3f"
+      }
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "height": 300,
+  "data": {
+    "url": "../data/bunt-runs-breakeven.csv"
+  },
+  "transform": [
+    {
+      "calculate": "{'9이닝 1점':'9イニング1点','9이닝 2점':'9イニング2点','9이닝 3점':'9イニング3点','9이닝 4점':'9イニング4点','9이닝 5점':'9イニング5点','9이닝 6점':'9イニング6点','9이닝 7점':'9イニング7点','9이닝 8점':'9イニング8点','9이닝 9점':'9イニング9点','9이닝 10점':'9イニング10点'}[datum.env] || datum.env",
+      "as": "env"
+    },
+    {
+      "calculate": "datum.actual_re",
+      "as": "バント損益分岐 OPS（期待得点）"
+    },
+    {
+      "calculate": "datum.actual_score",
+      "as": "バント損益分岐 OPS（得点確率）"
+    },
+    {
+      "calculate": "datum.env_ops",
+      "as": "環境の平均打者 OPS"
+    },
+    {
+      "fold": [
+        "バント損益分岐 OPS（期待得点）",
+        "バント損益分岐 OPS（得点確率）",
+        "環境の平均打者 OPS"
+      ],
+      "as": [
+        "項目",
+        "OPS"
+      ]
+    }
+  ],
+  "mark": {
+    "type": "line",
+    "strokeWidth": 2,
+    "point": {
+      "size": 60,
+      "filled": true
+    },
+    "tooltip": true
+  },
+  "encoding": {
+    "x": {
+      "field": "env_runs9",
+      "type": "quantitative",
+      "title": "環境の9イニング期待得点",
+      "scale": {
+        "domain": [
+          1,
+          10
+        ]
+      },
+      "axis": {
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "format": "d",
+        "grid": false
+      }
+    },
+    "y": {
+      "field": "OPS",
+      "type": "quantitative",
+      "title": "OPS"
+    },
+    "color": {
+      "field": "項目",
+      "type": "nominal",
+      "title": null,
+      "scale": {
+        "domain": [
+          "バント損益分岐 OPS（期待得点）",
+          "バント損益分岐 OPS（得点確率）",
+          "環境の平均打者 OPS"
+        ]
+      },
+      "legend": {
+        "orient": "bottom",
+        "columns": 1,
+        "labelLimit": 400
+      }
+    },
+    "strokeDash": {
+      "field": "項目",
+      "type": "nominal",
+      "scale": {
+        "domain": [
+          "バント損益分岐 OPS（期待得点）",
+          "バント損益分岐 OPS（得点確率）",
+          "環境の平均打者 OPS"
+        ],
+        "range": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            5,
+            4
+          ]
+        ]
+      },
+      "legend": null
+    },
+    "tooltip": [
+      {
+        "field": "env",
+        "title": "環境"
+      },
+      {
+        "field": "項目"
+      },
+      {
+        "field": "OPS",
+        "format": ".3f"
+      }
+    ]
+  }
+}

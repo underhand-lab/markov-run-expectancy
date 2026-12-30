@@ -1,0 +1,387 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "height": 300,
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "y": 0
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          5,
+          4
+        ],
+        "strokeWidth": 1.2
+      },
+      "encoding": {
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "../data/bunt-runs-fine.csv"
+      },
+      "transform": [
+        {
+          "calculate": "{'9이닝 1점':'9イニング1点','9이닝 2점':'9イニング2点','9이닝 3점':'9イニング3点','9이닝 4점':'9イニング4点','9이닝 5점':'9イニング5点','9이닝 6점':'9イニング6点','9이닝 7점':'9イニング7点','9이닝 8점':'9イニング8点','9이닝 9점':'9イニング9点','9이닝 10점':'9イニング10点'}[datum.env] || datum.env",
+          "as": "env"
+        },
+        {
+          "filter": {
+            "param": "envs",
+            "empty": false
+          }
+        },
+        {
+          "calculate": "datum.actual_d_re * 1",
+          "as": "v"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2
+      },
+      "params": [
+        {
+          "name": "envs",
+          "select": {
+            "type": "point",
+            "fields": [
+              "env"
+            ],
+            "toggle": "true",
+            "clear": false
+          },
+          "bind": {
+            "legend": "click[event.item && event.item.datum && (event.item.datum.value == '9イニング1点' || event.item.datum.value == '9イニング2点' || event.item.datum.value == '9イニング3点' || event.item.datum.value == '9イニング4点' || event.item.datum.value == '9イニング5点' || event.item.datum.value == '9イニング6点' || event.item.datum.value == '9イニング7点' || event.item.datum.value == '9イニング8点' || event.item.datum.value == '9イニング9点' || event.item.datum.value == '9イニング10点')]"
+          },
+          "value": [
+            {
+              "env": "9イニング1点"
+            },
+            {
+              "env": "9イニング2点"
+            },
+            {
+              "env": "9イニング3点"
+            },
+            {
+              "env": "9イニング4点"
+            },
+            {
+              "env": "9イニング5点"
+            },
+            {
+              "env": "9イニング6点"
+            },
+            {
+              "env": "9イニング7点"
+            },
+            {
+              "env": "9イニング8点"
+            },
+            {
+              "env": "9イニング9点"
+            },
+            {
+              "env": "9イニング10点"
+            }
+          ]
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "ops",
+          "type": "quantitative",
+          "title": "打者の OPS"
+        },
+        "y": {
+          "field": "v",
+          "type": "quantitative",
+          "title": "バント − 強攻（点）"
+        },
+        "color": {
+          "field": "env",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "9イニング1点",
+              "9イニング2点",
+              "9イニング3点",
+              "9イニング4点",
+              "9イニング5点",
+              "9イニング6点",
+              "9イニング7点",
+              "9イニング8点",
+              "9イニング9点",
+              "9イニング10点"
+            ],
+            "range": [
+              "#86b6ef",
+              "#7aace7",
+              "#6ea2e0",
+              "#6398d8",
+              "#578ed1",
+              "#4b84c9",
+              "#3f7ac2",
+              "#3470ba",
+              "#2866b3",
+              "#1c5cab"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "columns": 5
+          }
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "../data/bunt-runs.csv"
+      },
+      "transform": [
+        {
+          "calculate": "{'9이닝 1점':'9イニング1点','9이닝 2점':'9イニング2点','9이닝 3점':'9イニング3点','9이닝 4점':'9イニング4点','9이닝 5점':'9イニング5点','9이닝 6점':'9イニング6点','9이닝 7점':'9イニング7点','9이닝 8점':'9イニング8点','9이닝 9점':'9イニング9点','9이닝 10점':'9イニング10点'}[datum.env] || datum.env",
+          "as": "env"
+        },
+        {
+          "filter": {
+            "param": "envs",
+            "empty": false
+          }
+        },
+        {
+          "calculate": "datum.actual_d_re * 1",
+          "as": "v"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 30,
+        "opacity": 1,
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "ops",
+          "type": "quantitative",
+          "title": "打者の OPS"
+        },
+        "y": {
+          "field": "v",
+          "type": "quantitative",
+          "title": "バント − 強攻（点）"
+        },
+        "color": {
+          "field": "env",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "9イニング1点",
+              "9イニング2点",
+              "9イニング3点",
+              "9イニング4点",
+              "9イニング5点",
+              "9イニング6点",
+              "9イニング7点",
+              "9イニング8点",
+              "9イニング9点",
+              "9イニング10点"
+            ],
+            "range": [
+              "#86b6ef",
+              "#7aace7",
+              "#6ea2e0",
+              "#6398d8",
+              "#578ed1",
+              "#4b84c9",
+              "#3f7ac2",
+              "#3470ba",
+              "#2866b3",
+              "#1c5cab"
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "env",
+            "title": "環境"
+          },
+          {
+            "field": "ops",
+            "title": "OPS",
+            "format": ".3f"
+          },
+          {
+            "field": "v",
+            "title": "バント − 強攻（点）",
+            "format": "+.3f"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "../data/bunt-runs-env-average.csv"
+      },
+      "transform": [
+        {
+          "calculate": "{'9이닝 1점':'9イニング1点','9이닝 2점':'9イニング2点','9이닝 3점':'9イニング3点','9이닝 4점':'9イニング4点','9이닝 5점':'9イニング5点','9이닝 6점':'9イニング6点','9이닝 7점':'9イニング7点','9이닝 8점':'9イニング8点','9이닝 9점':'9イニング9点','9이닝 10점':'9イニング10点'}[datum.env] || datum.env",
+          "as": "env"
+        },
+        {
+          "filter": {
+            "param": "envs",
+            "empty": false
+          }
+        },
+        {
+          "calculate": "datum.actual_d_re * 1",
+          "as": "v"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 150,
+        "opacity": 1,
+        "stroke": "currentColor",
+        "strokeWidth": 1,
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "ops",
+          "type": "quantitative",
+          "title": "打者の OPS"
+        },
+        "y": {
+          "field": "v",
+          "type": "quantitative",
+          "title": "バント − 強攻（点）"
+        },
+        "color": {
+          "field": "env",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "9イニング1点",
+              "9イニング2点",
+              "9イニング3点",
+              "9イニング4点",
+              "9イニング5点",
+              "9イニング6点",
+              "9イニング7点",
+              "9イニング8点",
+              "9イニング9点",
+              "9イニング10点"
+            ],
+            "range": [
+              "#86b6ef",
+              "#7aace7",
+              "#6ea2e0",
+              "#6398d8",
+              "#578ed1",
+              "#4b84c9",
+              "#3f7ac2",
+              "#3470ba",
+              "#2866b3",
+              "#1c5cab"
+            ]
+          },
+          "legend": null
+        },
+        "shape": {
+          "datum": "環境の平均打者 OPS",
+          "scale": {
+            "range": [
+              "diamond"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "title": null
+          }
+        },
+        "tooltip": [
+          {
+            "field": "env",
+            "title": "環境"
+          },
+          {
+            "field": "ops",
+            "title": "平均打者の OPS",
+            "format": ".3f"
+          },
+          {
+            "field": "v",
+            "title": "バント − 強攻（点）",
+            "format": "+.3f"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "../data/bunt-runs.csv"
+      },
+      "transform": [
+        {
+          "calculate": "{'9이닝 1점':'9イニング1点','9이닝 2점':'9イニング2点','9이닝 3점':'9イニング3点','9이닝 4점':'9イニング4点','9이닝 5점':'9イニング5点','9이닝 6점':'9イニング6点','9이닝 7점':'9イニング7点','9이닝 8점':'9イニング8点','9이닝 9점':'9イニング9点','9이닝 10점':'9イニング10点'}[datum.env] || datum.env",
+          "as": "env"
+        },
+        {
+          "filter": {
+            "param": "envs",
+            "empty": false
+          }
+        },
+        {
+          "filter": "datum.k == 2 && (datum.env == '9イニング1点' || datum.env == '9イニング10点')"
+        },
+        {
+          "calculate": "datum.actual_d_re * 1",
+          "as": "v"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8
+      },
+      "encoding": {
+        "x": {
+          "field": "ops",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1.8
+            ]
+          }
+        },
+        "y": {
+          "field": "v",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "env"
+        }
+      }
+    }
+  ]
+}

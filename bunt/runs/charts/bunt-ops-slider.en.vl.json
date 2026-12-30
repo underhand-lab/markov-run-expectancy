@@ -1,0 +1,847 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "params": [
+    {
+      "name": "Multiplier",
+      "value": 1,
+      "bind": {
+        "input": "range",
+        "min": 0,
+        "max": 2,
+        "step": 0.05,
+        "name": "Walk/hit multiplier "
+      }
+    }
+  ],
+  "vconcat": [
+    {
+      "width": 700,
+      "height": 20,
+      "data": {
+        "url": "../data/bunt-runs-fine.csv"
+      },
+      "transform": [
+        {
+          "calculate": "{'9이닝 1점':'1 R/9','9이닝 2점':'2 R/9','9이닝 3점':'3 R/9','9이닝 4점':'4 R/9','9이닝 5점':'5 R/9','9이닝 6점':'6 R/9','9이닝 7점':'7 R/9','9이닝 8점':'8 R/9','9이닝 9점':'9 R/9','9이닝 10점':'10 R/9'}[datum.env] || datum.env",
+          "as": "env"
+        },
+        {
+          "filter": "abs(datum.k - Multiplier) < 1e-6"
+        },
+        {
+          "filter": "datum.env == '1 R/9'"
+        },
+        {
+          "calculate": "'Walk/hit multiplier ' + format(datum.k, '.2f') + ' → OPS ' + replace(format(datum.ops, '.3f'), /^0/, '')",
+          "as": "t"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "fontSize": 14,
+        "x": 0,
+        "y": 10
+      },
+      "encoding": {
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "hconcat": [
+        {
+          "width": 330,
+          "height": 240,
+          "layer": [
+            {
+              "data": {
+                "values": [
+                  {
+                    "y": 0
+                  }
+                ]
+              },
+              "mark": {
+                "type": "rule",
+                "strokeDash": [
+                  5,
+                  4
+                ],
+                "strokeWidth": 1.2
+              },
+              "encoding": {
+                "y": {
+                  "field": "y",
+                  "type": "quantitative"
+                }
+              }
+            },
+            {
+              "data": {
+                "url": "../data/bunt-runs-fine.csv"
+              },
+              "transform": [
+                {
+                  "calculate": "{'9이닝 1점':'1 R/9','9이닝 2점':'2 R/9','9이닝 3점':'3 R/9','9이닝 4점':'4 R/9','9이닝 5점':'5 R/9','9이닝 6점':'6 R/9','9이닝 7점':'7 R/9','9이닝 8점':'8 R/9','9이닝 9점':'9 R/9','9이닝 10점':'10 R/9'}[datum.env] || datum.env",
+                  "as": "env"
+                },
+                {
+                  "filter": "abs(datum.k - Multiplier) < 1e-6"
+                },
+                {
+                  "filter": "datum.env == '1 R/9'"
+                }
+              ],
+              "mark": {
+                "type": "rule",
+                "opacity": 0.4
+              },
+              "encoding": {
+                "x": {
+                  "field": "ops",
+                  "type": "quantitative"
+                }
+              }
+            },
+            {
+              "data": {
+                "url": "../data/bunt-runs-fine.csv"
+              },
+              "transform": [
+                {
+                  "calculate": "{'9이닝 1점':'1 R/9','9이닝 2점':'2 R/9','9이닝 3점':'3 R/9','9이닝 4점':'4 R/9','9이닝 5점':'5 R/9','9이닝 6점':'6 R/9','9이닝 7점':'7 R/9','9이닝 8점':'8 R/9','9이닝 9점':'9 R/9','9이닝 10점':'10 R/9'}[datum.env] || datum.env",
+                  "as": "env"
+                },
+                {
+                  "filter": {
+                    "param": "envs",
+                    "empty": false
+                  }
+                },
+                {
+                  "calculate": "datum.actual_d_re * 1",
+                  "as": "v"
+                }
+              ],
+              "mark": {
+                "type": "line",
+                "strokeWidth": 2
+              },
+              "params": [
+                {
+                  "name": "envs",
+                  "select": {
+                    "type": "point",
+                    "fields": [
+                      "env"
+                    ],
+                    "toggle": "true",
+                    "clear": false
+                  },
+                  "bind": {
+                    "legend": "click[event.item && event.item.datum && (event.item.datum.value == '1 R/9' || event.item.datum.value == '2 R/9' || event.item.datum.value == '3 R/9' || event.item.datum.value == '4 R/9' || event.item.datum.value == '5 R/9' || event.item.datum.value == '6 R/9' || event.item.datum.value == '7 R/9' || event.item.datum.value == '8 R/9' || event.item.datum.value == '9 R/9' || event.item.datum.value == '10 R/9')]"
+                  },
+                  "value": [
+                    {
+                      "env": "1 R/9"
+                    },
+                    {
+                      "env": "2 R/9"
+                    },
+                    {
+                      "env": "3 R/9"
+                    },
+                    {
+                      "env": "4 R/9"
+                    },
+                    {
+                      "env": "5 R/9"
+                    },
+                    {
+                      "env": "6 R/9"
+                    },
+                    {
+                      "env": "7 R/9"
+                    },
+                    {
+                      "env": "8 R/9"
+                    },
+                    {
+                      "env": "9 R/9"
+                    },
+                    {
+                      "env": "10 R/9"
+                    }
+                  ]
+                }
+              ],
+              "encoding": {
+                "x": {
+                  "field": "ops",
+                  "type": "quantitative",
+                  "title": "Current batter OPS"
+                },
+                "y": {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Bunt − swing (runs)"
+                },
+                "color": {
+                  "field": "env",
+                  "type": "nominal",
+                  "title": null,
+                  "scale": {
+                    "domain": [
+                      "1 R/9",
+                      "2 R/9",
+                      "3 R/9",
+                      "4 R/9",
+                      "5 R/9",
+                      "6 R/9",
+                      "7 R/9",
+                      "8 R/9",
+                      "9 R/9",
+                      "10 R/9"
+                    ],
+                    "range": [
+                      "#86b6ef",
+                      "#7aace7",
+                      "#6ea2e0",
+                      "#6398d8",
+                      "#578ed1",
+                      "#4b84c9",
+                      "#3f7ac2",
+                      "#3470ba",
+                      "#2866b3",
+                      "#1c5cab"
+                    ]
+                  },
+                  "legend": {
+                    "orient": "bottom",
+                    "columns": 5
+                  }
+                }
+              }
+            },
+            {
+              "data": {
+                "url": "../data/bunt-runs-env-average.csv"
+              },
+              "transform": [
+                {
+                  "calculate": "{'9이닝 1점':'1 R/9','9이닝 2점':'2 R/9','9이닝 3점':'3 R/9','9이닝 4점':'4 R/9','9이닝 5점':'5 R/9','9이닝 6점':'6 R/9','9이닝 7점':'7 R/9','9이닝 8점':'8 R/9','9이닝 9점':'9 R/9','9이닝 10점':'10 R/9'}[datum.env] || datum.env",
+                  "as": "env"
+                },
+                {
+                  "filter": {
+                    "param": "envs",
+                    "empty": false
+                  }
+                },
+                {
+                  "calculate": "datum.actual_d_re * 1",
+                  "as": "v"
+                }
+              ],
+              "mark": {
+                "type": "point",
+                "filled": true,
+                "size": 150,
+                "opacity": 1,
+                "stroke": "currentColor",
+                "strokeWidth": 1,
+                "tooltip": true
+              },
+              "encoding": {
+                "x": {
+                  "field": "ops",
+                  "type": "quantitative",
+                  "title": "Current batter OPS"
+                },
+                "y": {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Bunt − swing (runs)"
+                },
+                "color": {
+                  "field": "env",
+                  "type": "nominal",
+                  "title": null,
+                  "scale": {
+                    "domain": [
+                      "1 R/9",
+                      "2 R/9",
+                      "3 R/9",
+                      "4 R/9",
+                      "5 R/9",
+                      "6 R/9",
+                      "7 R/9",
+                      "8 R/9",
+                      "9 R/9",
+                      "10 R/9"
+                    ],
+                    "range": [
+                      "#86b6ef",
+                      "#7aace7",
+                      "#6ea2e0",
+                      "#6398d8",
+                      "#578ed1",
+                      "#4b84c9",
+                      "#3f7ac2",
+                      "#3470ba",
+                      "#2866b3",
+                      "#1c5cab"
+                    ]
+                  },
+                  "legend": null
+                },
+                "shape": {
+                  "datum": "Average batter OPS",
+                  "scale": {
+                    "range": [
+                      "diamond"
+                    ]
+                  },
+                  "legend": {
+                    "orient": "bottom",
+                    "title": null
+                  }
+                },
+                "tooltip": [
+                  {
+                    "field": "env",
+                    "title": "Environment"
+                  },
+                  {
+                    "field": "ops",
+                    "title": "Average batter OPS",
+                    "format": ".3f"
+                  },
+                  {
+                    "field": "v",
+                    "title": "Bunt − swing (runs)",
+                    "format": "+.3f"
+                  }
+                ]
+              }
+            },
+            {
+              "data": {
+                "url": "../data/bunt-runs-fine.csv"
+              },
+              "transform": [
+                {
+                  "calculate": "{'9이닝 1점':'1 R/9','9이닝 2점':'2 R/9','9이닝 3점':'3 R/9','9이닝 4점':'4 R/9','9이닝 5점':'5 R/9','9이닝 6점':'6 R/9','9이닝 7점':'7 R/9','9이닝 8점':'8 R/9','9이닝 9점':'9 R/9','9이닝 10점':'10 R/9'}[datum.env] || datum.env",
+                  "as": "env"
+                },
+                {
+                  "filter": "abs(datum.k - Multiplier) < 1e-6"
+                },
+                {
+                  "filter": {
+                    "param": "envs",
+                    "empty": false
+                  }
+                },
+                {
+                  "calculate": "datum.actual_d_re * 1",
+                  "as": "v"
+                }
+              ],
+              "mark": {
+                "type": "point",
+                "filled": true,
+                "size": 70,
+                "opacity": 1,
+                "tooltip": true
+              },
+              "encoding": {
+                "x": {
+                  "field": "ops",
+                  "type": "quantitative"
+                },
+                "y": {
+                  "field": "v",
+                  "type": "quantitative"
+                },
+                "color": {
+                  "field": "env",
+                  "type": "nominal",
+                  "title": null,
+                  "scale": {
+                    "domain": [
+                      "1 R/9",
+                      "2 R/9",
+                      "3 R/9",
+                      "4 R/9",
+                      "5 R/9",
+                      "6 R/9",
+                      "7 R/9",
+                      "8 R/9",
+                      "9 R/9",
+                      "10 R/9"
+                    ],
+                    "range": [
+                      "#86b6ef",
+                      "#7aace7",
+                      "#6ea2e0",
+                      "#6398d8",
+                      "#578ed1",
+                      "#4b84c9",
+                      "#3f7ac2",
+                      "#3470ba",
+                      "#2866b3",
+                      "#1c5cab"
+                    ]
+                  },
+                  "legend": null
+                },
+                "tooltip": [
+                  {
+                    "field": "env",
+                    "title": "Environment"
+                  },
+                  {
+                    "field": "v",
+                    "title": "Bunt − swing (runs)",
+                    "format": "+.3f"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "width": 330,
+          "height": 240,
+          "layer": [
+            {
+              "data": {
+                "values": [
+                  {
+                    "y": 0
+                  }
+                ]
+              },
+              "mark": {
+                "type": "rule",
+                "strokeDash": [
+                  5,
+                  4
+                ],
+                "strokeWidth": 1.2
+              },
+              "encoding": {
+                "y": {
+                  "field": "y",
+                  "type": "quantitative"
+                }
+              }
+            },
+            {
+              "data": {
+                "url": "../data/bunt-runs-fine.csv"
+              },
+              "transform": [
+                {
+                  "calculate": "{'9이닝 1점':'1 R/9','9이닝 2점':'2 R/9','9이닝 3점':'3 R/9','9이닝 4점':'4 R/9','9이닝 5점':'5 R/9','9이닝 6점':'6 R/9','9이닝 7점':'7 R/9','9이닝 8점':'8 R/9','9이닝 9점':'9 R/9','9이닝 10점':'10 R/9'}[datum.env] || datum.env",
+                  "as": "env"
+                },
+                {
+                  "filter": "abs(datum.k - Multiplier) < 1e-6"
+                },
+                {
+                  "filter": "datum.env == '1 R/9'"
+                }
+              ],
+              "mark": {
+                "type": "rule",
+                "opacity": 0.4
+              },
+              "encoding": {
+                "x": {
+                  "field": "ops",
+                  "type": "quantitative"
+                }
+              }
+            },
+            {
+              "data": {
+                "url": "../data/bunt-runs-fine.csv"
+              },
+              "transform": [
+                {
+                  "calculate": "{'9이닝 1점':'1 R/9','9이닝 2점':'2 R/9','9이닝 3점':'3 R/9','9이닝 4점':'4 R/9','9이닝 5점':'5 R/9','9이닝 6점':'6 R/9','9이닝 7점':'7 R/9','9이닝 8점':'8 R/9','9이닝 9점':'9 R/9','9이닝 10점':'10 R/9'}[datum.env] || datum.env",
+                  "as": "env"
+                },
+                {
+                  "filter": {
+                    "param": "envs",
+                    "empty": false
+                  }
+                },
+                {
+                  "calculate": "datum.actual_d_score * 100",
+                  "as": "v"
+                }
+              ],
+              "mark": {
+                "type": "line",
+                "strokeWidth": 2
+              },
+              "encoding": {
+                "x": {
+                  "field": "ops",
+                  "type": "quantitative",
+                  "title": "Current batter OPS"
+                },
+                "y": {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Bunt − swing (pp)"
+                },
+                "color": {
+                  "field": "env",
+                  "type": "nominal",
+                  "title": null,
+                  "scale": {
+                    "domain": [
+                      "1 R/9",
+                      "2 R/9",
+                      "3 R/9",
+                      "4 R/9",
+                      "5 R/9",
+                      "6 R/9",
+                      "7 R/9",
+                      "8 R/9",
+                      "9 R/9",
+                      "10 R/9"
+                    ],
+                    "range": [
+                      "#86b6ef",
+                      "#7aace7",
+                      "#6ea2e0",
+                      "#6398d8",
+                      "#578ed1",
+                      "#4b84c9",
+                      "#3f7ac2",
+                      "#3470ba",
+                      "#2866b3",
+                      "#1c5cab"
+                    ]
+                  },
+                  "legend": {
+                    "orient": "bottom",
+                    "columns": 5
+                  }
+                }
+              }
+            },
+            {
+              "data": {
+                "url": "../data/bunt-runs-env-average.csv"
+              },
+              "transform": [
+                {
+                  "calculate": "{'9이닝 1점':'1 R/9','9이닝 2점':'2 R/9','9이닝 3점':'3 R/9','9이닝 4점':'4 R/9','9이닝 5점':'5 R/9','9이닝 6점':'6 R/9','9이닝 7점':'7 R/9','9이닝 8점':'8 R/9','9이닝 9점':'9 R/9','9이닝 10점':'10 R/9'}[datum.env] || datum.env",
+                  "as": "env"
+                },
+                {
+                  "filter": {
+                    "param": "envs",
+                    "empty": false
+                  }
+                },
+                {
+                  "calculate": "datum.actual_d_score * 100",
+                  "as": "v"
+                }
+              ],
+              "mark": {
+                "type": "point",
+                "filled": true,
+                "size": 150,
+                "opacity": 1,
+                "stroke": "currentColor",
+                "strokeWidth": 1,
+                "tooltip": true
+              },
+              "encoding": {
+                "x": {
+                  "field": "ops",
+                  "type": "quantitative",
+                  "title": "Current batter OPS"
+                },
+                "y": {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Bunt − swing (pp)"
+                },
+                "color": {
+                  "field": "env",
+                  "type": "nominal",
+                  "title": null,
+                  "scale": {
+                    "domain": [
+                      "1 R/9",
+                      "2 R/9",
+                      "3 R/9",
+                      "4 R/9",
+                      "5 R/9",
+                      "6 R/9",
+                      "7 R/9",
+                      "8 R/9",
+                      "9 R/9",
+                      "10 R/9"
+                    ],
+                    "range": [
+                      "#86b6ef",
+                      "#7aace7",
+                      "#6ea2e0",
+                      "#6398d8",
+                      "#578ed1",
+                      "#4b84c9",
+                      "#3f7ac2",
+                      "#3470ba",
+                      "#2866b3",
+                      "#1c5cab"
+                    ]
+                  },
+                  "legend": null
+                },
+                "shape": {
+                  "datum": "Average batter OPS",
+                  "scale": {
+                    "range": [
+                      "diamond"
+                    ]
+                  },
+                  "legend": {
+                    "orient": "bottom",
+                    "title": null
+                  }
+                },
+                "tooltip": [
+                  {
+                    "field": "env",
+                    "title": "Environment"
+                  },
+                  {
+                    "field": "ops",
+                    "title": "Average batter OPS",
+                    "format": ".3f"
+                  },
+                  {
+                    "field": "v",
+                    "title": "Bunt − swing (pp)",
+                    "format": "+.1f"
+                  }
+                ]
+              }
+            },
+            {
+              "data": {
+                "url": "../data/bunt-runs-fine.csv"
+              },
+              "transform": [
+                {
+                  "calculate": "{'9이닝 1점':'1 R/9','9이닝 2점':'2 R/9','9이닝 3점':'3 R/9','9이닝 4점':'4 R/9','9이닝 5점':'5 R/9','9이닝 6점':'6 R/9','9이닝 7점':'7 R/9','9이닝 8점':'8 R/9','9이닝 9점':'9 R/9','9이닝 10점':'10 R/9'}[datum.env] || datum.env",
+                  "as": "env"
+                },
+                {
+                  "filter": "abs(datum.k - Multiplier) < 1e-6"
+                },
+                {
+                  "filter": {
+                    "param": "envs",
+                    "empty": false
+                  }
+                },
+                {
+                  "calculate": "datum.actual_d_score * 100",
+                  "as": "v"
+                }
+              ],
+              "mark": {
+                "type": "point",
+                "filled": true,
+                "size": 70,
+                "opacity": 1,
+                "tooltip": true
+              },
+              "encoding": {
+                "x": {
+                  "field": "ops",
+                  "type": "quantitative"
+                },
+                "y": {
+                  "field": "v",
+                  "type": "quantitative"
+                },
+                "color": {
+                  "field": "env",
+                  "type": "nominal",
+                  "title": null,
+                  "scale": {
+                    "domain": [
+                      "1 R/9",
+                      "2 R/9",
+                      "3 R/9",
+                      "4 R/9",
+                      "5 R/9",
+                      "6 R/9",
+                      "7 R/9",
+                      "8 R/9",
+                      "9 R/9",
+                      "10 R/9"
+                    ],
+                    "range": [
+                      "#86b6ef",
+                      "#7aace7",
+                      "#6ea2e0",
+                      "#6398d8",
+                      "#578ed1",
+                      "#4b84c9",
+                      "#3f7ac2",
+                      "#3470ba",
+                      "#2866b3",
+                      "#1c5cab"
+                    ]
+                  },
+                  "legend": null
+                },
+                "tooltip": [
+                  {
+                    "field": "env",
+                    "title": "Environment"
+                  },
+                  {
+                    "field": "v",
+                    "title": "Bunt − swing (pp)",
+                    "format": "+.1f"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 700,
+      "height": {
+        "step": 22
+      },
+      "data": {
+        "url": "../data/bunt-runs-fine.csv"
+      },
+      "transform": [
+        {
+          "calculate": "{'9이닝 1점':'1 R/9','9이닝 2점':'2 R/9','9이닝 3점':'3 R/9','9이닝 4점':'4 R/9','9이닝 5점':'5 R/9','9이닝 6점':'6 R/9','9이닝 7점':'7 R/9','9이닝 8점':'8 R/9','9이닝 9점':'9 R/9','9이닝 10점':'10 R/9'}[datum.env] || datum.env",
+          "as": "env"
+        },
+        {
+          "filter": "abs(datum.k - Multiplier) < 1e-6"
+        },
+        {
+          "filter": {
+            "param": "envs",
+            "empty": false
+          }
+        },
+        {
+          "calculate": "datum.env",
+          "as": "Environment"
+        },
+        {
+          "calculate": "format(datum.swing_re, '.3f')",
+          "as": "Expected runs, swing away"
+        },
+        {
+          "calculate": "((datum.actual_d_re) > 0 ? '+' : (datum.actual_d_re) < 0 ? '−' : '') + format(abs(datum.actual_d_re), '.3f')",
+          "as": "Change in expected runs"
+        },
+        {
+          "calculate": "format(datum.swing_score * 100, '.1f') + '%'",
+          "as": "Scoring probability, swing away"
+        },
+        {
+          "calculate": "((datum.actual_d_score * 100) > 0 ? '+' : (datum.actual_d_score * 100) < 0 ? '−' : '') + format(abs(datum.actual_d_score * 100), '.1f') + '%p'",
+          "as": "Change in scoring probability"
+        },
+        {
+          "fold": [
+            "Environment",
+            "Expected runs, swing away",
+            "Change in expected runs",
+            "Scoring probability, swing away",
+            "Change in scoring probability"
+          ],
+          "as": [
+            "Column",
+            "Value"
+          ]
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left"
+      },
+      "encoding": {
+        "x": {
+          "field": "Column",
+          "type": "ordinal",
+          "sort": [
+            "Environment",
+            "Expected runs, swing away",
+            "Change in expected runs",
+            "Scoring probability, swing away",
+            "Change in scoring probability"
+          ],
+          "title": null,
+          "axis": {
+            "orient": "top",
+            "domain": false,
+            "ticks": false,
+            "labelAngle": 0,
+            "labelAlign": "left",
+            "labelFontWeight": "bold"
+          },
+          "scale": {
+            "paddingOuter": 0,
+            "align": 0
+          }
+        },
+        "y": {
+          "field": "env",
+          "type": "nominal",
+          "sort": [
+            "1 R/9",
+            "2 R/9",
+            "3 R/9",
+            "4 R/9",
+            "5 R/9",
+            "6 R/9",
+            "7 R/9",
+            "8 R/9",
+            "9 R/9",
+            "10 R/9"
+          ],
+          "axis": null
+        },
+        "text": {
+          "field": "Value"
+        }
+      }
+    }
+  ],
+  "resolve": {
+    "legend": {
+      "color": "shared",
+      "shape": "shared"
+    }
+  }
+}

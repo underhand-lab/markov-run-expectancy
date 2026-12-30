@@ -1,0 +1,230 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "../data/lineup-histogram.csv"
+  },
+  "transform": [
+    {
+      "lookup": "team",
+      "from": {
+        "data": {
+          "url": "../data/lineup-distribution.csv"
+        },
+        "key": "team",
+        "fields": [
+          "loss_pa",
+          "loss_games",
+          "loss_ops",
+          "loss_mean"
+        ]
+      }
+    },
+    {
+      "calculate": "{'두산':'Doosan','롯데':'Lotte','삼성':'Samsung','키움':'Kiwoom','한화':'Hanwha'}[datum.team] || datum.team",
+      "as": "team"
+    }
+  ],
+  "facet": {
+    "field": "team",
+    "type": "nominal",
+    "title": null,
+    "header": {
+      "labelFontWeight": "bold"
+    }
+  },
+  "columns": 2,
+  "spec": {
+    "width": 310,
+    "height": 110,
+    "layer": [
+      {
+        "mark": {
+          "type": "bar",
+          "color": "#8a94a6",
+          "opacity": 0.6,
+          "tooltip": true
+        },
+        "encoding": {
+          "x": {
+            "field": "loss_lo",
+            "type": "quantitative",
+            "bin": {
+              "binned": true,
+              "step": 0.002
+            },
+            "title": "Loss vs. best (runs per 9)",
+            "axis": {
+              "format": ".2f",
+              "values": [
+                0,
+                0.05,
+                0.1,
+                0.15,
+                0.2
+              ]
+            }
+          },
+          "x2": {
+            "field": "loss_hi"
+          },
+          "y": {
+            "field": "share",
+            "type": "quantitative",
+            "title": "Share of lineups (%)"
+          },
+          "tooltip": [
+            {
+              "field": "team",
+              "title": "Team"
+            },
+            {
+              "field": "loss_lo",
+              "title": "Loss above",
+              "format": ".3f"
+            },
+            {
+              "field": "loss_hi",
+              "title": "Loss up to",
+              "format": ".3f"
+            },
+            {
+              "field": "share",
+              "title": "Share (%)",
+              "format": ".2f"
+            },
+            {
+              "field": "cum_share",
+              "title": "Cumulative (%)",
+              "format": ".2f"
+            }
+          ]
+        }
+      },
+      {
+        "transform": [
+          {
+            "aggregate": [
+              {
+                "op": "min",
+                "field": "loss_pa",
+                "as": "loss_pa"
+              },
+              {
+                "op": "min",
+                "field": "loss_games",
+                "as": "loss_games"
+              },
+              {
+                "op": "min",
+                "field": "loss_ops",
+                "as": "loss_ops"
+              },
+              {
+                "op": "min",
+                "field": "loss_mean",
+                "as": "loss_mean"
+              }
+            ],
+            "groupby": [
+              "team"
+            ]
+          },
+          {
+            "fold": [
+              "loss_pa",
+              "loss_games",
+              "loss_ops",
+              "loss_mean"
+            ],
+            "as": [
+              "k",
+              "loss"
+            ]
+          },
+          {
+            "calculate": "datum.k == 'loss_pa' ? 'By PA' : datum.k == 'loss_games' ? 'By games' : datum.k == 'loss_ops' ? 'By OPS' : 'Overall mean'",
+            "as": "Rule"
+          }
+        ],
+        "mark": {
+          "type": "rule",
+          "strokeWidth": 2,
+          "tooltip": true
+        },
+        "encoding": {
+          "x": {
+            "field": "loss",
+            "type": "quantitative"
+          },
+          "color": {
+            "field": "Rule",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "By PA",
+                "By games",
+                "By OPS",
+                "Overall mean"
+              ],
+              "range": [
+                "#1baf7a",
+                "#8a5cd6",
+                "#d9622b",
+                "#7a7a7a"
+              ]
+            },
+            "legend": {
+              "orient": "top"
+            }
+          },
+          "strokeDash": {
+            "field": "Rule",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "By PA",
+                "By games",
+                "By OPS",
+                "Overall mean"
+              ],
+              "range": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  10,
+                  3
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  2,
+                  2
+                ]
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "team",
+              "title": "Team"
+            },
+            {
+              "field": "Rule"
+            },
+            {
+              "field": "loss",
+              "title": "Loss",
+              "format": ".4f"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

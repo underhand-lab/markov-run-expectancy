@@ -1,0 +1,98 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "height": 300,
+  "data": {
+    "url": "../data/kbo-2025-lineup-dispersion.csv"
+  },
+  "encoding": {
+    "x": {
+      "field": "solo_sd",
+      "type": "quantitative",
+      "title": "SD of player skill (expected runs per 9)",
+      "scale": {
+        "zero": false,
+        "padding": 20
+      }
+    },
+    "y": {
+      "field": "diff_common",
+      "type": "quantitative",
+      "title": "Best − worst (runs, league baserunning)",
+      "scale": {
+        "zero": false,
+        "padding": 20
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 60,
+        "opacity": 1,
+        "tooltip": true
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "team",
+            "title": "Team"
+          },
+          {
+            "field": "solo_sd",
+            "title": "Skill SD",
+            "format": ".3f"
+          },
+          {
+            "field": "diff_common",
+            "title": "Best − worst",
+            "format": ".3f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.team != 'LG'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "dy": -6
+      },
+      "encoding": {
+        "text": {
+          "field": "team"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.team == 'LG'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "dy": 10
+      },
+      "encoding": {
+        "text": {
+          "field": "team"
+        }
+      }
+    }
+  ],
+  "transform": [
+    {
+      "calculate": "{'두산':'Doosan','롯데':'Lotte','삼성':'Samsung','키움':'Kiwoom','한화':'Hanwha'}[datum.team] || datum.team",
+      "as": "team"
+    }
+  ]
+}

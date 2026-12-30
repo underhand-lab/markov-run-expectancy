@@ -1,0 +1,153 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "height": 320,
+  "data": {
+    "url": "../data/lineup-density.csv"
+  },
+  "encoding": {
+    "x": {
+      "field": "re9",
+      "type": "quantitative",
+      "title": "Expected runs per 9 innings",
+      "scale": {
+        "zero": false,
+        "nice": false
+      },
+      "axis": {
+        "format": ".2f",
+        "tickCount": 10
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "area",
+        "color": "#8a94a6",
+        "opacity": 0.28,
+        "interpolate": "monotone"
+      },
+      "encoding": {
+        "detail": {
+          "field": "team"
+        },
+        "y": {
+          "field": "share",
+          "type": "quantitative",
+          "stack": null,
+          "title": "Lineups per 0.002-run bin (%)"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "color": "#2a78d6",
+        "strokeWidth": 1.6,
+        "interpolate": "monotone"
+      },
+      "encoding": {
+        "detail": {
+          "field": "team"
+        },
+        "y": {
+          "field": "normal",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 50,
+        "opacity": 0,
+        "tooltip": true
+      },
+      "encoding": {
+        "y": {
+          "field": "share",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "team",
+            "title": "Team"
+          },
+          {
+            "field": "re9",
+            "title": "Expected runs per 9 innings",
+            "format": ".3f"
+          },
+          {
+            "field": "z",
+            "title": "Standard deviations from mean",
+            "format": "+.2f"
+          },
+          {
+            "field": "share",
+            "title": "Actual share (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "normal",
+            "title": "Normal (%)",
+            "format": ".2f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "n"
+            }
+          ],
+          "groupby": [
+            "team"
+          ],
+          "sort": [
+            {
+              "field": "normal",
+              "order": "descending"
+            }
+          ]
+        },
+        {
+          "filter": "datum.n == 1"
+        },
+        {
+          "calculate": "datum.re9 - (datum.team == 'SSG' ? 0.03 : 0)",
+          "as": "label_x"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": -9,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "x": {
+          "field": "label_x",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "normal",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "team"
+        }
+      }
+    }
+  ],
+  "transform": [
+    {
+      "calculate": "{'두산':'Doosan','롯데':'Lotte','삼성':'Samsung','키움':'Kiwoom','한화':'Hanwha'}[datum.team] || datum.team",
+      "as": "team"
+    }
+  ]
+}

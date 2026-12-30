@@ -1,0 +1,233 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "height": 280,
+  "data": {
+    "url": "../../data/lineup-density.csv"
+  },
+  "transform": [
+    {
+      "calculate": "{'두산':'斗山','롯데':'ロッテ','삼성':'サムスン','키움':'キウム','한화':'ハンファ'}[datum.team] || datum.team",
+      "as": "team"
+    },
+    {
+      "filter": "datum.team == 'NC'"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "area",
+        "color": "#8a94a6",
+        "opacity": 0.45,
+        "interpolate": "monotone"
+      },
+      "encoding": {
+        "x": {
+          "field": "re9",
+          "type": "quantitative",
+          "title": "9イニング期待得点",
+          "scale": {
+            "zero": false,
+            "nice": false
+          },
+          "axis": {
+            "format": ".2f",
+            "tickCount": 10
+          }
+        },
+        "y": {
+          "field": "share",
+          "type": "quantitative",
+          "title": "0.002点区間ごとの打順の割合（%）"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "color": "#2a78d6",
+        "strokeWidth": 2,
+        "interpolate": "monotone"
+      },
+      "encoding": {
+        "x": {
+          "field": "re9",
+          "type": "quantitative",
+          "title": "9イニング期待得点",
+          "scale": {
+            "zero": false,
+            "nice": false
+          },
+          "axis": {
+            "format": ".2f",
+            "tickCount": 10
+          }
+        },
+        "y": {
+          "field": "normal",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "opacity": 0.001,
+        "strokeWidth": 6,
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "re9",
+          "type": "quantitative",
+          "title": "9イニング期待得点",
+          "scale": {
+            "zero": false,
+            "nice": false
+          },
+          "axis": {
+            "format": ".2f",
+            "tickCount": 10
+          }
+        },
+        "tooltip": [
+          {
+            "field": "re9",
+            "title": "9イニング期待得点",
+            "format": ".3f"
+          },
+          {
+            "field": "z",
+            "title": "平均から標準偏差の何倍",
+            "format": "+.2f"
+          },
+          {
+            "field": "share",
+            "title": "実際の割合（%）",
+            "format": ".2f"
+          },
+          {
+            "field": "normal",
+            "title": "正規分布（%）",
+            "format": ".2f"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "../../data/lineup-benchmarks.csv"
+      },
+      "transform": [
+        {
+          "calculate": "{'두산':'斗山','롯데':'ロッテ','삼성':'サムスン','키움':'キウム','한화':'ハンファ'}[datum.team] || datum.team",
+          "as": "team"
+        },
+        {
+          "filter": "datum.team == 'NC' && (datum.rule == 'pa' || datum.rule == 'games' || datum.rule == 'ops' || datum.rule == 'best' || datum.rule == 'worst')"
+        },
+        {
+          "calculate": "datum.rule == 'pa' ? '打席数順' : datum.rule == 'games' ? '試合数順' : datum.rule == 'ops' ? 'OPS順' : datum.rule == 'best' ? '最善' : '最悪'",
+          "as": "打順"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 2,
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "re9",
+          "type": "quantitative",
+          "title": "9イニング期待得点",
+          "scale": {
+            "zero": false,
+            "nice": false
+          },
+          "axis": {
+            "format": ".2f",
+            "tickCount": 10
+          }
+        },
+        "color": {
+          "field": "打順",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "打席数順",
+              "試合数順",
+              "OPS順",
+              "最善",
+              "最悪"
+            ],
+            "range": [
+              "#1baf7a",
+              "#8a5cd6",
+              "#d9622b",
+              "#7a7a7a",
+              "#7a7a7a"
+            ]
+          },
+          "legend": {
+            "orient": "top"
+          }
+        },
+        "strokeDash": {
+          "field": "打順",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "打席数順",
+              "試合数順",
+              "OPS順",
+              "最善",
+              "最悪"
+            ],
+            "range": [
+              [
+                1,
+                0
+              ],
+              [
+                10,
+                3
+              ],
+              [
+                5,
+                3
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                8,
+                3,
+                2,
+                3
+              ]
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "打順"
+          },
+          {
+            "field": "re9",
+            "title": "9イニング期待得点",
+            "format": ".4f"
+          },
+          {
+            "field": "percentile",
+            "title": "百分位",
+            "format": ".1f"
+          }
+        ]
+      }
+    }
+  ]
+}

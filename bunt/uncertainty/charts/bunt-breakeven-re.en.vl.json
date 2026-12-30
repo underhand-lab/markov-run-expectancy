@@ -1,0 +1,85 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "../data/uncertainty-bunt-breakeven.csv"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 3,
+        "opacity": 0.45
+      },
+      "encoding": {
+        "x": {
+          "field": "lo",
+          "type": "quantitative",
+          "title": "OPS where bunting starts to lose (expected runs)",
+          "scale": {
+            "zero": false
+          }
+        },
+        "x2": {
+          "field": "hi"
+        },
+        "y": {
+          "field": "env",
+          "type": "nominal",
+          "sort": null,
+          "title": null
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 70,
+        "opacity": 1,
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "breakeven_ops",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "env",
+          "type": "nominal",
+          "sort": null,
+          "title": null
+        },
+        "tooltip": [
+          {
+            "field": "env",
+            "title": "Item"
+          },
+          {
+            "field": "breakeven_ops",
+            "title": "Estimate",
+            "format": ".3f"
+          },
+          {
+            "field": "lo",
+            "title": "95% interval low",
+            "format": ".3f"
+          },
+          {
+            "field": "hi",
+            "title": "95% interval high",
+            "format": ".3f"
+          }
+        ]
+      }
+    }
+  ],
+  "transform": [
+    {
+      "calculate": "{'9이닝 1점':'1 R/9','9이닝 2점':'2 R/9','9이닝 3점':'3 R/9','9이닝 4점':'4 R/9','9이닝 5점':'5 R/9','9이닝 6점':'6 R/9','9이닝 7점':'7 R/9','9이닝 8점':'8 R/9','9이닝 9점':'9 R/9','9이닝 10점':'10 R/9'}[datum.env] || datum.env",
+      "as": "env"
+    },
+    {
+      "filter": "datum.measure == 're'"
+    }
+  ]
+}

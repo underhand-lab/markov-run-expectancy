@@ -1,0 +1,179 @@
+# Absorbing Markov chain expected-runs model
+
+It is often said that the best hitter is most useful batting fourth. Sabermetrics, on the other hand, argues for a strong number-two hitter. But how were such claims verified?
+
+Starting from that question, I looked into how to compute expected runs in baseball and built [sit-val](https://github.com/underhand-lab/sit-val) so that others can run experiments themselves. This site collects the experiments that then tested well-known baseball strategies directly and checked how the results change with the conditions.
+
+Baseball state transitions are modeled as an absorbing Markov chain to compute expected runs by situation (RE24), and the gain or loss from bunting is tested. The calculation engine is the sit-val-core package of [sit-val](https://github.com/underhand-lab/sit-val).
+
+## Read on the web
+
+- Documentation site: https://underhand-lab.github.io/markov-run-expectancy/
+- Pushing to `main` makes [outpost](https://github.com/chess-freak/outpost) rebuild the site.
+  - Site settings are in `configure.yaml`.
+
+## Records
+
+- [Absorbing Markov chain expected-runs model: experiment results](흡수-마르코프-연쇄-기대-득점-모델.md): front page, summary of results
+- [Bunt experiment](bunt/번트-실험.md) (overview)
+  - [Real leagues (KBO and MLB)](bunt/league/README.md): change in expected runs and scoring probability from bunting by the current batter's productivity (OPS .000\~1.552, 0\~2 times the walks and hits of the KBO 2025 average batter) in KBO 2025 and MLB 2025
+  - [Scoring environments (1\~10 runs per 9 innings)](bunt/runs/README.md): the same calculation in ten environments with expected runs per 9 innings from 1 to 10
+  - [Uncertainty and sensitivity](bunt/uncertainty/README.md): 95% intervals from resampling the bunt outcome distribution, sensitivity to baserunning and ground-ball share
+- Lineup experiment
+  - [General environment](lineup/일반-환경.md) (summary): best and worst lineups of the 10 KBO 2025 teams, run distribution over all lineups, position of the PA order, player-specific baserunning, spread of skill, sampling error
+  - [Productivity multipliers](lineup/생산성-배율.md) (summary): whether the best and worst lineups change when the level of the team lineup is changed to ×0.25\~×4 of the league average
+  - [Method](lineup/방법.md): settings, terms, extracting baserunning values, verification, limitations
+  - KBO 2025 by team: [KIA](lineup/2025/KIA/README.md), [KT](lineup/2025/KT/README.md), [LG](lineup/2025/LG/README.md), [NC](lineup/2025/NC/README.md), [SSG](lineup/2025/SSG/README.md), [Doosan](lineup/2025/두산/README.md), [Lotte](lineup/2025/롯데/README.md), [Samsung](lineup/2025/삼성/README.md), [Kiwoom](lineup/2025/키움/README.md), [Hanwha](lineup/2025/한화/README.md)
+    - Additional Samsung experiments: productivity multipliers on the [actual-record baseline](lineup/2025/삼성/생산성-배율-실제-기준.md) and the [league-environment baseline](lineup/2025/삼성/생산성-배율-리그-기준.md)
+- Appendix (records up to 2026-12-26, moved unchanged)
+  - [Model and hypothesis](appendix/모델과-가설.md), [Validating the model](appendix/모델-검증.md)
+  - [Bunt experiment: first experiment](appendix/번트-실험-초기.md), [data check](appendix/번트-실험-초기-데이터-검증.md)
+  - [Bunt experiment: by batting average](appendix/번트-실험-타율.md): the first results with batter steps by batting average (.000\~.400)
+  - [Lineup experiment: with the sit-val app](appendix/타순-실험-앱.md)
+- [Research materials](흡수-마르코프-연쇄-기대-득점-모델-연구-자료.md)
+
+## Data
+
+- Inputs shared by several experiments are in [data](data/).
+- Result tables and charts of an experiment are in `data/` and `charts/` of its folder.
+  - The lineup experiment is grouped by year: tables covering all 10 teams are in `lineup/2025/data/`, and team pages and charts in `lineup/2025/<team>/`.
+- Column descriptions of all tables are in [datapackage.json](datapackage.json) ([Frictionless Data Package](https://specs.frictionlessdata.io/data-package/) format).
+
+### Inputs shared by several experiments
+
+| File | Contents | Source |
+| --- | --- | --- |
+| [data/kbo-2025-league-average.csv](data/kbo-2025-league-average.csv) | League-average batter plate appearance result probabilities for KBO 2025. Input of the bunt experiment, the productivity multiplier experiment and the KBO model RE24 | Computed from [KBO team batting records](https://www.koreabaseball.com/Record/Team/Hitter/Basic1.aspx) |
+| `data/sitval-input-mlb-2024.json`, `data/sitval-input-mlb-2025.json` | League batting totals and baserunning values fed into the model above | Aggregated from Retrosheet plate appearance records |
+| [data/mlb-bunt-outcomes-2015-2026.csv](data/mlb-bunt-outcomes-2015-2026.csv) | Distribution of result states (outs, runners, runs) of 3,671 MLB bunted balls with no outs and a runner on 1st, innings 1\~8, 2015\~2026 | Aggregated from Retrosheet plate appearance records |
+| [data/kbo-2025-lineup-players.csv](data/kbo-2025-lineup-players.csv) | Plate appearance result probabilities and team ranks of the nine players with the most plate appearances on each KBO 2025 team, used in the lineup experiment | Computed from [KBO player batting records](https://www.koreabaseball.com/Record/Player/HitterBasic/Basic1.aspx) |
+
+### Bunt experiment
+
+| File | Contents | Source |
+| --- | --- | --- |
+| [bunt/league/data/bunt-league.csv](bunt/league/data/bunt-league.csv) | Real leagues (KBO 2025, MLB 2025): expected runs and scoring probability of swinging and bunting (always successful, actual outcomes) by batter productivity (OPS) | Model calculation |
+| [bunt/league/data/bunt-league-fine.csv](bunt/league/data/bunt-league-fine.csv) | Real leagues: the same calculation at walk/hit multipliers 0\~2 in steps of 0.05 (charts and OPS slider) | Model calculation |
+| [bunt/league/data/bunt-league-env-average.csv](bunt/league/data/bunt-league-env-average.csv) | Real leagues: bunt gain or loss at the average batter OPS of each environment (◆ in the charts) | Model calculation |
+| [bunt/league/data/bunt-league-breakeven.csv](bunt/league/data/bunt-league-breakeven.csv) | Real leagues: OPS at which bunting turns into a loss, by environment | Model calculation |
+| [bunt/runs/data/bunt-runs.csv](bunt/runs/data/bunt-runs.csv) | Scoring environments (1\~10 runs per 9 innings): expected runs and scoring probability of swinging and bunting by batter productivity (OPS) | Model calculation |
+| [bunt/runs/data/bunt-runs-fine.csv](bunt/runs/data/bunt-runs-fine.csv) | Scoring environments: the same calculation at walk/hit multipliers 0\~2 in steps of 0.05 (charts and OPS slider) | Model calculation |
+| [bunt/runs/data/bunt-runs-env-average.csv](bunt/runs/data/bunt-runs-env-average.csv) | Scoring environments: bunt gain or loss at the average batter OPS of each environment (◆ in the charts) | Model calculation |
+| [bunt/runs/data/bunt-runs-breakeven.csv](bunt/runs/data/bunt-runs-breakeven.csv) | Scoring environments: OPS at which bunting turns into a loss, by environment | Model calculation |
+| [bunt/uncertainty/data/uncertainty-bunt.csv](bunt/uncertainty/data/uncertainty-bunt.csv), [bunt/uncertainty/data/uncertainty-bunt-breakeven.csv](bunt/uncertainty/data/uncertainty-bunt-breakeven.csv), [bunt/uncertainty/data/sensitivity-bunt.csv](bunt/uncertainty/data/sensitivity-bunt.csv) | 95% intervals of the bunt experiment (resampled bunt outcome distribution) and sensitivity of the break-even OPS (baserunning, ground-ball share) | Model calculation |
+
+### Lineup experiment
+
+| File | Contents | Source |
+| --- | --- | --- |
+| [lineup/2025/data/kbo-2025-lineup-extremes.csv](lineup/2025/data/kbo-2025-lineup-extremes.csv) | Lineup experiment results: best and worst lineups and expected runs per 9 by team, and results of the sit-val app order search (v0.1.1) | Model calculation |
+| [lineup/2025/data/kbo-2025-lineup-rank.csv](lineup/2025/data/kbo-2025-lineup-rank.csv), [lineup/2025/data/kbo-2025-player-solo-default.csv](lineup/2025/data/kbo-2025-player-solo-default.csv) | Player by slot and team productivity rank in best and worst lineups, and player skill (sit-val default baserunning) | Model calculation |
+| [lineup/2025/data/lineup-benchmarks.csv](lineup/2025/data/lineup-benchmarks.csv), [lineup/2025/data/lineup-distribution.csv](lineup/2025/data/lineup-distribution.csv), [lineup/2025/data/lineup-histogram.csv](lineup/2025/data/lineup-histogram.csv), [lineup/2025/data/lineup-density.csv](lineup/2025/data/lineup-density.csv) | Run distribution: where comparison lineups (PA, games, OPS order and so on) stand, and team distributions with normal distributions | Model calculation |
+| [lineup/2025/data/lineup-slots.csv](lineup/2025/data/lineup-slots.csv) | Run distribution: share of slots by player in top and bottom lineups, and fixed-slot loss | Model calculation |
+| [lineup/2025/data/lineup-stability.csv](lineup/2025/data/lineup-stability.csv) | Run distribution: differences between the best, PA, games and OPS orders with resampled plate appearances | Model calculation |
+| [lineup/2025/data/run-manifest.json](lineup/2025/data/run-manifest.json) | Run distribution: input and result hashes, engine version, settings and verification values | Model calculation |
+| [lineup/2025/data/kbo-2025-runner-league.json](lineup/2025/data/kbo-2025-runner-league.json) | KBO 2025 league-wide baserunning values (sit-val RunnerStats items) | Aggregated from NAVER Sports play-by-play text |
+| [lineup/2025/data/kbo-2025-runner-players.csv](lineup/2025/data/kbo-2025-runner-players.csv) | KBO 2025 baserunning opportunities and counts by player, and shrunk baserunning values | Aggregated from NAVER Sports play-by-play text |
+| [lineup/2025/data/kbo-2025-lineup-runner.csv](lineup/2025/data/kbo-2025-lineup-runner.csv) | Player-specific baserunning results: best and worst lineups with league and player baserunning, earlier search (v0.1.1) results, swap check | Model calculation |
+| [lineup/2025/data/kbo-2025-lineup-dispersion.csv](lineup/2025/data/kbo-2025-lineup-dispersion.csv) | Spread of player skill by team (SD of skill, OBP and SLG; skill entropy and effective number of players) and best − worst gap | Model calculation |
+| [lineup/2025/data/kbo-2025-player-solo-re.csv](lineup/2025/data/kbo-2025-player-solo-re.csv) | Player skill in the lineup experiment: expected runs per 9 of a lineup of nine copies of the player | Model calculation |
+| [lineup/2025/data/uncertainty-lineup-gap.csv](lineup/2025/data/uncertainty-lineup-gap.csv), [lineup/2025/data/uncertainty-dispersion-corr.csv](lineup/2025/data/uncertainty-dispersion-corr.csv) | 95% intervals of best − worst (resampled plate appearances), and intervals, p-values and Holm correction of correlations with spread | Model calculation |
+| [lineup/2025/data/samsung-2025-lineup-scale.csv](lineup/2025/data/samsung-2025-lineup-scale.csv), [lineup/2025/data/samsung-2025-lineup-scale-players.csv](lineup/2025/data/samsung-2025-lineup-scale-players.csv) | Productivity multipliers: best and worst lineups and player ranks by multiplier | Model calculation |
+| [lineup/2025/data/samsung-2025-lineup-scale-league.csv](lineup/2025/data/samsung-2025-lineup-scale-league.csv), [lineup/2025/data/samsung-2025-lineup-scale-players-league.csv](lineup/2025/data/samsung-2025-lineup-scale-players-league.csv) | Productivity multipliers on the league-environment baseline: the same tables with the league average as ×1 | Model calculation |
+| [lineup/2025/data/kbo-2025-lineup-scale-league.csv](lineup/2025/data/kbo-2025-lineup-scale-league.csv), [lineup/2025/data/kbo-2025-lineup-scale-league-rank.csv](lineup/2025/data/kbo-2025-lineup-scale-league-rank.csv) | Productivity multipliers on the league-environment baseline, 10 teams: best and worst lineups and productivity rank by slot for each team and multiplier | Model calculation |
+
+### Appendix
+
+| File | Contents | Source |
+| --- | --- | --- |
+| [appendix/data/mlb-re24-actual-vs-sitval-2024-2025.csv](appendix/data/mlb-re24-actual-vs-sitval-2024-2025.csv) | Actual expected runs by state in the MLB 2024 and 2025 regular seasons (`actual_re`), the sit-val default-baserunning model fed the league batting of the same season (`sitval_default`) and plate appearances by state (`pa`) | Computed from Retrosheet plate appearance records |
+| [appendix/data/bunt-by-batting-average.csv](appendix/data/bunt-by-batting-average.csv) | Results of the appendix bunt experiment (by batting average): results by environment and average, and the OPS of each step | Model calculation |
+
+### How the data was made
+
+- Actual expected runs use only plate appearances of innings 1\~8 and the top of the 9th (walk-offs and extra-inning tiebreakers excluded).
+- Innings that did not end with 3 outs were also removed.
+- In model inputs, hit-by-pitches are counted as walks and reaching on error as outs, and sacrifice bunts are removed.
+- Collected on 2026-12-23\~24.
+- Model values were recomputed with sit-val-core v0.1.1 on 2026-12-26.
+- The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".
+
+## Analysis
+
+```bash
+python3 -m venv analysis/.venv && analysis/.venv/bin/pip install -r analysis/requirements.txt
+```
+
+- Scripts that use the sit-val engine need node and npm.
+  - The engine version is pinned in `analysis/sitval/package.json` (currently v0.1.1).
+  - On first run, `npm install` is done automatically in `analysis/sitval/`.
+  - To upgrade, change the release address in `analysis/sitval/package.json`.
+- Downloaded originals (Retrosheet) accumulate in `analysis/work/` (excluded from git).
+  - To use another location, give the path in the `ANALYSIS_WORK` environment variable.
+- Neither the originals nor the download scripts of the KBO record room records and NAVER Sports play-by-play text are published.
+  - Player tables have only plate appearance result probabilities (seven decimals) and ranks, and league tables only league-average probabilities.
+    - Publishing probabilities with this many digits lets the plate appearances of many players be estimated backwards.
+    - With fewer digits, lineup values in the productivity multiplier experiment change by more than 0.0001 runs and the results cannot be reproduced.
+  - `lineup/scripts/dispersion.py`, `lineup/scripts/uncertainty.py` and `lineup/scripts/distribution-stability.py`, which need plate appearances or the record room's OBP and SLG, and `analysis/build-kbo-inputs.py`, which makes the tables, run only with the originals in `analysis/work/kbo/`.
+  - `lineup/scripts/runner-profiles.py`, which extracts new baserunning values, needs the play-by-play originals.
+  - The other lineup and bunt scripts can be rerun from the tables in the repository alone.
+- Scripts are in `scripts/` of the experiment folders (`bunt/scripts/`, `lineup/scripts/`, `appendix/scripts/`), and code shared by several experiments in `analysis/`.
+  - Paths and commands below are relative to the repository root (e.g. `analysis/.venv/bin/python bunt/scripts/by-ops.py`).
+  - Shared code: `paths.py` (paths), `kbo.py` (reading KBO inputs), `sitval_engine.py` (engine calls), `stats.py` (confidence intervals, rank correlation, permutation tests, Holm correction, multinomial resampling; fixed random seed).
+  - The environments, batter steps and bunt outcome distribution of the bunt experiment are in `bunt/scripts/envs.py`.
+  - Calculations run with node (`.mjs`) share the engine package, so they are all in `analysis/sitval/`.
+
+### Shared (`analysis/`)
+
+| Script | What it does | Originals needed |
+| --- | --- | --- |
+| `analysis/fetch/fetch-retrosheet.py 1990 2026` | Retrosheet plate appearance records by year (about 270 MB) | None |
+| `analysis/build-retrosheet-pa.py 1990 2026` | Builds the input (`work/retrosheet/pa.pkl`) of scripts whose source is Retrosheet | Retrosheet |
+| `analysis/build-kbo-inputs.py` | Builds the published input tables (player probabilities and ranks, league-average probabilities) from KBO record room originals | KBO record room originals in `work/kbo/` (not published) |
+| `analysis/check-reproduce.py [base commit]` | Reproducibility check: compares the CSVs in the repository with those of a base commit (default `HEAD`) and checks the column descriptions in `datapackage.json` | git |
+
+### Bunt experiment (`bunt/scripts/`)
+
+| Script | What it does | Originals needed |
+| --- | --- | --- |
+| `bunt/scripts/by-ops.py` | Bunt experiment: bunt gain or loss by batter productivity (OPS) in the real leagues and scoring environments (1\~10 runs per 9). Saves to `bunt/league/data/` and `bunt/runs/data/` | League-average probabilities and totals and the bunt outcome distribution in `data/`, sit-val |
+| `bunt/scripts/uncertainty.py` | 95% intervals and sensitivity of the bunt experiment (a little over a minute, fixed random seed). Saves to `bunt/uncertainty/data/` | League-average probabilities and totals and bunt outcome distribution in `data/`, league baserunning values, sit-val |
+| `bunt/scripts/mlb-outcomes.py` | Outcome distribution of MLB bunted balls for the bunt experiment → `data/` | Retrosheet |
+
+### Lineup experiment (`lineup/scripts/`)
+
+| Script | What it does | Originals needed |
+| --- | --- | --- |
+| `lineup/scripts/extremes.py` | Lineup experiment: exhaustive 9! orders per team (about 2 minutes per team). Saves to `lineup/2025/data/` | Player table in `data/`, sit-val |
+| `lineup/scripts/distribution.py [--reuse]` | Run distribution: keeps all 9! values per team and produces the distribution and slots by player (5\~20 minutes on 6 cores). Per-permutation values go to `work/lineup-distribution/`, the rest to `lineup/2025/data/`. `--reuse` reuses the saved per-permutation values | Player table in `data/`, results of `lineup/scripts/extremes.py` (for checking), sit-val |
+| `lineup/scripts/distribution-stability.py` | Run distribution: resamples players' plate appearances and compares the best, PA, games and OPS orders (a little over a minute, fixed seed) | Results of `lineup/scripts/distribution.py`, sit-val, KBO record room originals in `work/kbo/` (not published) |
+| `lineup/scripts/team-pages.py` | Builds the team pages and charts (`lineup/2025/<team>/`) from the result tables. Does no calculation | Tables in `lineup/2025/data/` |
+| `lineup/scripts/rank.py` | Attaches team productivity ranks to best and worst lineups and averages by slot | Player table in `data/`, best and worst lineups and player skill (results of `lineup/scripts/dispersion.py`), sit-val |
+| `lineup/scripts/runner-profiles.py` | Player-specific baserunning: extracts league and player values from play-by-play text into `lineup/2025/data/` | 2025 play-by-play text in `work/kbo-relay/` (not published) |
+| `lineup/scripts/runner.py` | Player-specific baserunning: best and worst lineups by team. Pass a sit-val bundle from `ccc1384` or later in `SITVAL_CORE` | The baserunning values above, sit-val |
+| `lineup/scripts/dispersion.py` | Compares the spread of player skill by team with the best − worst gap | The two lineup results above, sit-val, KBO record room originals in `work/kbo/` (not published) |
+| `lineup/scripts/uncertainty.py` | Confidence intervals, correlation tests and multiple-comparison correction (a little over a minute, fixed seed). Saves to `lineup/2025/data/` | Results of `lineup/scripts/extremes.py` and `lineup/scripts/dispersion.py`, sit-val, KBO record room originals in `work/kbo/` (not published) |
+| `lineup/scripts/scale.py [league]` | Productivity multipliers: best and worst lineups of the nine Samsung players by multiplier. With `league`, the league average is ×1 | Player abilities in `data/`, sit-val |
+| `lineup/scripts/scale-league.py` | Productivity multipliers on the league-environment baseline, 10 teams: exhaustive 9! for 10 teams × 5 multipliers (a little over an hour on 6 cores) | Player abilities in `data/`, sit-val |
+
+### Appendix (`appendix/scripts/`)
+
+| Script | What it does | Originals needed |
+| --- | --- | --- |
+| `appendix/scripts/re24-vs-sitval.py 2024 2025` | Appendix model validation: compares actual MLB RE24 with sit-val model RE24. Saves the result table to `appendix/data/` | Retrosheet, sit-val |
+| `appendix/scripts/bunt-outcome-re.py` | Appendix first bunt experiment: recomputation with the bunt outcome distribution | Retrosheet, RE24 table in `appendix/data/` |
+| `appendix/scripts/markov-kbo-re24.py [ground-ball share]` | Appendix model validation: model RE24 and runs per plate appearance with KBO 2025 input | League-average probabilities in `data/`, sit-val |
+| `appendix/scripts/bunt-by-batting-average.py` | Appendix bunt experiment (by batting average): bunt gain or loss by environment and average. Saves to `appendix/data/` | League-average probabilities and totals and bunt outcome distribution in `data/`, sit-val |
+
+### Charts and reproducibility check
+
+- Charts: the charts in the documents are Vega-Lite files (`.vl.json`) in `charts/` of each experiment folder, and read the tables in `data/` of the same folder as they are.
+  - The Japanese (`.ja.vl.json`) and English (`.en.vl.json`) charts are made from the Korean ones by `analysis/translate-charts.py`.
+  - The site builder runs no code, so scripts put the values a chart needs (the ◆ positions, for example) into tables in advance.
+- Reproducibility check: on every push that changes `analysis/`, the `scripts/` of an experiment folder or the tables (`data/`, `data/` of an experiment folder), `.github/workflows/reproduce.yml` reruns the quick calculations (bunt, bunt uncertainty, player ranks) and compares them with the committed tables using `analysis/check-reproduce.py`.
+  - Tolerance is 1e-4 for deterministic calculations and 0.01 for resampling intervals.
+  - To rerun the exhaustive lineup search too, run it manually in Actions with `full` turned on (about 2 hours).
+  - Scripts needing record room, play-by-play or Retrosheet originals, and `lineup/scripts/runner.py`, are not run.
+- The script of the 2026-12-23 bunt experiment (KBO 2025 input, a comparison changing only the #5 and #6 hitters of a nine-man lineup) no longer exists.
+  - Its design is in [Bunt experiment: first experiment](appendix/번트-실험-초기.md).
+  - Rerunning it would require changing `analysis/sitval/run.mjs` to accept abilities per batter.

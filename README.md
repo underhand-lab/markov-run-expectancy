@@ -168,6 +168,7 @@ python3 -m venv analysis/.venv && analysis/.venv/bin/pip install -r analysis/req
 ### 그래프와 재현 검사
 
 - 그래프: 문서의 그래프는 실험 폴더마다 있는 `charts/`의 Vega-Lite 파일(`.vl.json`)이고, 같은 실험 폴더 `data/`의 표를 그대로 읽는다.
+  - 일본어판(`.ja.vl.json`)과 영어판(`.en.vl.json`) 그래프는 `analysis/translate-charts.py`가 한국어판에서 만든다.
   - 사이트 빌더는 코드를 실행하지 않으므로 그래프에 필요한 값(예: ◆ 위치)은 스크립트가 미리 표로 만든다.
 - 재현 검사: `.github/workflows/reproduce.yml`이 `analysis/`, 실험 폴더의 `scripts/`, 표(`data/`, 실험 폴더의 `data/`)가 바뀐 push마다 빠른 계산(번트, 번트 불확실성, 선수 순위)을 다시 돌려 `analysis/check-reproduce.py`로 커밋된 표와 비교한다.
   - 허용 오차는 결정적 계산 1e-4, 재표집 구간 0.01이다.

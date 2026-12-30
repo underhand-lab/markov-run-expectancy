@@ -1,0 +1,243 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "height": 300,
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "y": 0
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          5,
+          4
+        ],
+        "strokeWidth": 1.2
+      },
+      "encoding": {
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "../data/bunt-league-fine.csv"
+      },
+      "transform": [
+        {
+          "filter": {
+            "param": "envs",
+            "empty": false
+          }
+        },
+        {
+          "calculate": "datum.actual_d_re * 1",
+          "as": "v"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2
+      },
+      "params": [
+        {
+          "name": "envs",
+          "select": {
+            "type": "point",
+            "fields": [
+              "env"
+            ],
+            "toggle": "true",
+            "clear": false
+          },
+          "bind": {
+            "legend": "click[event.item && event.item.datum && (event.item.datum.value == 'KBO 2025' || event.item.datum.value == 'MLB 2025')]"
+          },
+          "value": [
+            {
+              "env": "KBO 2025"
+            },
+            {
+              "env": "MLB 2025"
+            }
+          ]
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "ops",
+          "type": "quantitative",
+          "title": "Current batter OPS"
+        },
+        "y": {
+          "field": "v",
+          "type": "quantitative",
+          "title": "Bunt − swing (runs)"
+        },
+        "color": {
+          "field": "env",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "KBO 2025",
+              "MLB 2025"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "direction": "horizontal"
+          }
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "../data/bunt-league.csv"
+      },
+      "transform": [
+        {
+          "filter": {
+            "param": "envs",
+            "empty": false
+          }
+        },
+        {
+          "calculate": "datum.actual_d_re * 1",
+          "as": "v"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 30,
+        "opacity": 1,
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "ops",
+          "type": "quantitative",
+          "title": "Current batter OPS"
+        },
+        "y": {
+          "field": "v",
+          "type": "quantitative",
+          "title": "Bunt − swing (runs)"
+        },
+        "color": {
+          "field": "env",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "KBO 2025",
+              "MLB 2025"
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "env",
+            "title": "Environment"
+          },
+          {
+            "field": "ops",
+            "title": "OPS",
+            "format": ".3f"
+          },
+          {
+            "field": "v",
+            "title": "Bunt − swing (runs)",
+            "format": "+.3f"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "../data/bunt-league-env-average.csv"
+      },
+      "transform": [
+        {
+          "filter": {
+            "param": "envs",
+            "empty": false
+          }
+        },
+        {
+          "calculate": "datum.actual_d_re * 1",
+          "as": "v"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 150,
+        "opacity": 1,
+        "stroke": "currentColor",
+        "strokeWidth": 1,
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "ops",
+          "type": "quantitative",
+          "title": "Current batter OPS"
+        },
+        "y": {
+          "field": "v",
+          "type": "quantitative",
+          "title": "Bunt − swing (runs)"
+        },
+        "color": {
+          "field": "env",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "KBO 2025",
+              "MLB 2025"
+            ]
+          },
+          "legend": null
+        },
+        "shape": {
+          "datum": "Average batter OPS",
+          "scale": {
+            "range": [
+              "diamond"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "title": null
+          }
+        },
+        "tooltip": [
+          {
+            "field": "env",
+            "title": "Environment"
+          },
+          {
+            "field": "ops",
+            "title": "Average batter OPS",
+            "format": ".3f"
+          },
+          {
+            "field": "v",
+            "title": "Bunt − swing (runs)",
+            "format": "+.3f"
+          }
+        ]
+      }
+    }
+  ]
+}

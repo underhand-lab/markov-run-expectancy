@@ -34,8 +34,9 @@ jobs:
       - run: pip install -r analysis/requirements.txt
       - name: 구단별 문서가 표와 맞는지 확인
         run: |
+          python analysis/translate-charts.py
           python lineup/scripts/team-pages.py
-          git add -A -N lineup/2025 && git diff --exit-code -- lineup/2025
+          git add -A -N lineup bunt && git diff --exit-code -- lineup bunt
       - name: 타순 전수 탐색
         if: ${{ inputs.full }}
         run: |

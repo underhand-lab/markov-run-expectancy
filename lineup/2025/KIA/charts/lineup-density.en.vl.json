@@ -1,0 +1,233 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "height": 280,
+  "data": {
+    "url": "../../data/lineup-density.csv"
+  },
+  "transform": [
+    {
+      "calculate": "{'두산':'Doosan','롯데':'Lotte','삼성':'Samsung','키움':'Kiwoom','한화':'Hanwha'}[datum.team] || datum.team",
+      "as": "team"
+    },
+    {
+      "filter": "datum.team == 'KIA'"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "area",
+        "color": "#8a94a6",
+        "opacity": 0.45,
+        "interpolate": "monotone"
+      },
+      "encoding": {
+        "x": {
+          "field": "re9",
+          "type": "quantitative",
+          "title": "Expected runs per 9 innings",
+          "scale": {
+            "zero": false,
+            "nice": false
+          },
+          "axis": {
+            "format": ".2f",
+            "tickCount": 10
+          }
+        },
+        "y": {
+          "field": "share",
+          "type": "quantitative",
+          "title": "Lineups per 0.002-run bin (%)"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "color": "#2a78d6",
+        "strokeWidth": 2,
+        "interpolate": "monotone"
+      },
+      "encoding": {
+        "x": {
+          "field": "re9",
+          "type": "quantitative",
+          "title": "Expected runs per 9 innings",
+          "scale": {
+            "zero": false,
+            "nice": false
+          },
+          "axis": {
+            "format": ".2f",
+            "tickCount": 10
+          }
+        },
+        "y": {
+          "field": "normal",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "opacity": 0.001,
+        "strokeWidth": 6,
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "re9",
+          "type": "quantitative",
+          "title": "Expected runs per 9 innings",
+          "scale": {
+            "zero": false,
+            "nice": false
+          },
+          "axis": {
+            "format": ".2f",
+            "tickCount": 10
+          }
+        },
+        "tooltip": [
+          {
+            "field": "re9",
+            "title": "Expected runs per 9 innings",
+            "format": ".3f"
+          },
+          {
+            "field": "z",
+            "title": "Standard deviations from mean",
+            "format": "+.2f"
+          },
+          {
+            "field": "share",
+            "title": "Actual share (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "normal",
+            "title": "Normal (%)",
+            "format": ".2f"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "../../data/lineup-benchmarks.csv"
+      },
+      "transform": [
+        {
+          "calculate": "{'두산':'Doosan','롯데':'Lotte','삼성':'Samsung','키움':'Kiwoom','한화':'Hanwha'}[datum.team] || datum.team",
+          "as": "team"
+        },
+        {
+          "filter": "datum.team == 'KIA' && (datum.rule == 'pa' || datum.rule == 'games' || datum.rule == 'ops' || datum.rule == 'best' || datum.rule == 'worst')"
+        },
+        {
+          "calculate": "datum.rule == 'pa' ? 'By PA' : datum.rule == 'games' ? 'By games' : datum.rule == 'ops' ? 'By OPS' : datum.rule == 'best' ? 'Best' : 'Worst'",
+          "as": "Batting order"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 2,
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "re9",
+          "type": "quantitative",
+          "title": "Expected runs per 9 innings",
+          "scale": {
+            "zero": false,
+            "nice": false
+          },
+          "axis": {
+            "format": ".2f",
+            "tickCount": 10
+          }
+        },
+        "color": {
+          "field": "Batting order",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "By PA",
+              "By games",
+              "By OPS",
+              "Best",
+              "Worst"
+            ],
+            "range": [
+              "#1baf7a",
+              "#8a5cd6",
+              "#d9622b",
+              "#7a7a7a",
+              "#7a7a7a"
+            ]
+          },
+          "legend": {
+            "orient": "top"
+          }
+        },
+        "strokeDash": {
+          "field": "Batting order",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "By PA",
+              "By games",
+              "By OPS",
+              "Best",
+              "Worst"
+            ],
+            "range": [
+              [
+                1,
+                0
+              ],
+              [
+                10,
+                3
+              ],
+              [
+                5,
+                3
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                8,
+                3,
+                2,
+                3
+              ]
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "Batting order"
+          },
+          {
+            "field": "re9",
+            "title": "Expected runs per 9 innings",
+            "format": ".4f"
+          },
+          {
+            "field": "percentile",
+            "title": "Percentile",
+            "format": ".1f"
+          }
+        ]
+      }
+    }
+  ]
+}

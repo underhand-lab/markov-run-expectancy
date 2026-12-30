@@ -1,0 +1,547 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "vconcat": [
+    {
+      "hconcat": [
+        {
+          "title": "Top 1%: slot share (%)",
+          "width": 290,
+          "height": 250,
+          "data": {
+            "url": "../../data/lineup-slots.csv"
+          },
+          "transform": [
+            {
+              "calculate": "{'두산':'Doosan','롯데':'Lotte','삼성':'Samsung','키움':'Kiwoom','한화':'Hanwha'}[datum.team] || datum.team",
+              "as": "team"
+            },
+            {
+              "calculate": "{'박찬호':'Park Chan-ho','최형우':'Choi Hyoung-woo','위즈덤':'Wisdom','오선우':'Oh Sun-woo','김호령':'Kim Ho-ryeong','나성범':'Na Sung-bum','김선빈':'Kim Sun-bin','한준수':'Han Jun-su','김태군':'Kim Tae-gun','최지훈':'Choi Ji-hoon','박성한':'Park Seong-han','한유섬':'Han Yoo-seom','고명준':'Ko Myeong-jun','정준재':'Jung Jun-jae','에레디아':'Heredia','최정':'Choi Jeong','조형우':'Cho Hyeong-woo','안상현':'An Sang-hyun','안현민':'Ahn Hyun-min','허경민':'Hur Kyoung-min','장성우':'Jang Sung-woo','황재균':'Hwang Jae-gyun','김상수':'Kim Sang-su','김민혁':'Kim Min-hyuck','로하스':'Rojas','강백호':'Kang Baek-ho','권동진':'Kwon Dong-jin','노시환':'Roh Si-hwan','문현빈':'Moon Hyun-bin','채은성':'Chae Eun-seong','손아섭':'Son Ah-seop','이진영':'Lee Jin-young','최재훈':'Choi Jae-hoon','김태연':'Kim Tae-yean','하주석':'Ha Ju-suk','황영묵':'Hwang Yeong-mook','문보경':'Moon Bo-gyeong','김현수':'Kim Hyun-soo','박해민':'Park Hae-min','문성주':'Moon Sung-ju','신민재':'Shin Min-jae','박동원':'Park Dong-won','오스틴':'Austin','오지환':'Oh Ji-hwan','구본혁':'Koo Bon-hyeok','송성문':'Song Sung-mun','이주형':'Lee Ju-hyoung','최주환':'Choi Joo-hwan','임지열':'Im Ji-yeol','카디네스':'Cardenas','어준서':'Eo Jun-seo','김건희':'Kim Gun-hee','김태진':'Kim Tae-jin','박주홍':'Park Ju-hong','레이예스':'Reyes','고승민':'Ko Seung-min','전준우':'Jeon Jun-woo','윤동희':'Yoon Dong-hee','나승엽':'Na Seung-yeup','손호영':'Son Ho-young','전민재':'Jeon Min-jae','유강남':'Yoo Kang-nam','장두성':'Jang Du-seong','김주원':'Kim Ju-won','김휘집':'Kim Hwi-jip','박민우':'Park Min-woo','권희동':'Kwon Hui-dong','최원준':'Choi Won-jun','박건우':'Park Kun-woo','데이비슨':'Davidson','김형준':'Kim Hyung-jun','이우성':'Lee Woo-sung','케이브':'Cave','정수빈':'Jung Soo-bin','양의지':'Yang Eui-ji','김재환':'Kim Jae-hwan','강승호':'Kang Seung-ho','오명진':'Oh Myeong-jin','이유찬':'Lee Yu-chan','박준순':'Park Jun-soon','양석환':'Yang Suk-hwan','디아즈':'Diaz','구자욱':'Koo Ja-wook','이재현':'Lee Jae-hyeon','김성윤':'Kim Sung-yoon','김영웅':'Kim Young-woong','강민호':'Kang Min-ho','류지혁':'Ryu Ji-hyuk','김지찬':'Kim Ji-chan','박병호':'Park Byung-ho'}[datum.name] || datum.name",
+              "as": "name"
+            },
+            {
+              "filter": "datum.team == 'Lotte'"
+            },
+            {
+              "filter": "datum.group == 'top1'"
+            },
+            {
+              "calculate": "datum.share * 100",
+              "as": "pct"
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "slot",
+              "type": "ordinal",
+              "title": "Batting order",
+              "axis": {
+                "labelAngle": 0
+              }
+            },
+            "y": {
+              "field": "name",
+              "type": "nominal",
+              "title": null,
+              "sort": {
+                "field": "pa_rank",
+                "op": "min"
+              }
+            }
+          },
+          "layer": [
+            {
+              "mark": {
+                "type": "rect",
+                "tooltip": true
+              },
+              "encoding": {
+                "color": {
+                  "field": "pct",
+                  "type": "quantitative",
+                  "title": null,
+                  "scale": {
+                    "range": [
+                      "#eef3fb",
+                      "#12489a"
+                    ],
+                    "domain": [
+                      0,
+                      100
+                    ],
+                    "clamp": true
+                  },
+                  "legend": null
+                },
+                "tooltip": [
+                  {
+                    "field": "name",
+                    "title": "Player"
+                  },
+                  {
+                    "field": "pa_rank",
+                    "title": "PA rank"
+                  },
+                  {
+                    "field": "slot",
+                    "title": "Batting order"
+                  },
+                  {
+                    "field": "pct",
+                    "title": "Share (%)",
+                    "format": ".0f"
+                  }
+                ]
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "fontSize": 11
+              },
+              "encoding": {
+                "text": {
+                  "field": "pct",
+                  "type": "quantitative",
+                  "format": ".0f"
+                },
+                "color": {
+                  "condition": {
+                    "test": "datum.pct > 45",
+                    "value": "#ffffff"
+                  },
+                  "value": "#1f2430"
+                }
+              }
+            },
+            {
+              "transform": [
+                {
+                  "filter": "datum.pa_rank == datum.slot"
+                }
+              ],
+              "mark": {
+                "type": "rect",
+                "filled": false,
+                "stroke": "#111111",
+                "strokeWidth": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "Bottom 1%: slot share (%)",
+          "width": 290,
+          "height": 250,
+          "data": {
+            "url": "../../data/lineup-slots.csv"
+          },
+          "transform": [
+            {
+              "calculate": "{'두산':'Doosan','롯데':'Lotte','삼성':'Samsung','키움':'Kiwoom','한화':'Hanwha'}[datum.team] || datum.team",
+              "as": "team"
+            },
+            {
+              "calculate": "{'박찬호':'Park Chan-ho','최형우':'Choi Hyoung-woo','위즈덤':'Wisdom','오선우':'Oh Sun-woo','김호령':'Kim Ho-ryeong','나성범':'Na Sung-bum','김선빈':'Kim Sun-bin','한준수':'Han Jun-su','김태군':'Kim Tae-gun','최지훈':'Choi Ji-hoon','박성한':'Park Seong-han','한유섬':'Han Yoo-seom','고명준':'Ko Myeong-jun','정준재':'Jung Jun-jae','에레디아':'Heredia','최정':'Choi Jeong','조형우':'Cho Hyeong-woo','안상현':'An Sang-hyun','안현민':'Ahn Hyun-min','허경민':'Hur Kyoung-min','장성우':'Jang Sung-woo','황재균':'Hwang Jae-gyun','김상수':'Kim Sang-su','김민혁':'Kim Min-hyuck','로하스':'Rojas','강백호':'Kang Baek-ho','권동진':'Kwon Dong-jin','노시환':'Roh Si-hwan','문현빈':'Moon Hyun-bin','채은성':'Chae Eun-seong','손아섭':'Son Ah-seop','이진영':'Lee Jin-young','최재훈':'Choi Jae-hoon','김태연':'Kim Tae-yean','하주석':'Ha Ju-suk','황영묵':'Hwang Yeong-mook','문보경':'Moon Bo-gyeong','김현수':'Kim Hyun-soo','박해민':'Park Hae-min','문성주':'Moon Sung-ju','신민재':'Shin Min-jae','박동원':'Park Dong-won','오스틴':'Austin','오지환':'Oh Ji-hwan','구본혁':'Koo Bon-hyeok','송성문':'Song Sung-mun','이주형':'Lee Ju-hyoung','최주환':'Choi Joo-hwan','임지열':'Im Ji-yeol','카디네스':'Cardenas','어준서':'Eo Jun-seo','김건희':'Kim Gun-hee','김태진':'Kim Tae-jin','박주홍':'Park Ju-hong','레이예스':'Reyes','고승민':'Ko Seung-min','전준우':'Jeon Jun-woo','윤동희':'Yoon Dong-hee','나승엽':'Na Seung-yeup','손호영':'Son Ho-young','전민재':'Jeon Min-jae','유강남':'Yoo Kang-nam','장두성':'Jang Du-seong','김주원':'Kim Ju-won','김휘집':'Kim Hwi-jip','박민우':'Park Min-woo','권희동':'Kwon Hui-dong','최원준':'Choi Won-jun','박건우':'Park Kun-woo','데이비슨':'Davidson','김형준':'Kim Hyung-jun','이우성':'Lee Woo-sung','케이브':'Cave','정수빈':'Jung Soo-bin','양의지':'Yang Eui-ji','김재환':'Kim Jae-hwan','강승호':'Kang Seung-ho','오명진':'Oh Myeong-jin','이유찬':'Lee Yu-chan','박준순':'Park Jun-soon','양석환':'Yang Suk-hwan','디아즈':'Diaz','구자욱':'Koo Ja-wook','이재현':'Lee Jae-hyeon','김성윤':'Kim Sung-yoon','김영웅':'Kim Young-woong','강민호':'Kang Min-ho','류지혁':'Ryu Ji-hyuk','김지찬':'Kim Ji-chan','박병호':'Park Byung-ho'}[datum.name] || datum.name",
+              "as": "name"
+            },
+            {
+              "filter": "datum.team == 'Lotte'"
+            },
+            {
+              "filter": "datum.group == 'bottom1'"
+            },
+            {
+              "calculate": "datum.share * 100",
+              "as": "pct"
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "slot",
+              "type": "ordinal",
+              "title": "Batting order",
+              "axis": {
+                "labelAngle": 0
+              }
+            },
+            "y": {
+              "field": "name",
+              "type": "nominal",
+              "title": null,
+              "sort": {
+                "field": "pa_rank",
+                "op": "min"
+              }
+            }
+          },
+          "layer": [
+            {
+              "mark": {
+                "type": "rect",
+                "tooltip": true
+              },
+              "encoding": {
+                "color": {
+                  "field": "pct",
+                  "type": "quantitative",
+                  "title": null,
+                  "scale": {
+                    "range": [
+                      "#eef3fb",
+                      "#12489a"
+                    ],
+                    "domain": [
+                      0,
+                      100
+                    ],
+                    "clamp": true
+                  },
+                  "legend": null
+                },
+                "tooltip": [
+                  {
+                    "field": "name",
+                    "title": "Player"
+                  },
+                  {
+                    "field": "pa_rank",
+                    "title": "PA rank"
+                  },
+                  {
+                    "field": "slot",
+                    "title": "Batting order"
+                  },
+                  {
+                    "field": "pct",
+                    "title": "Share (%)",
+                    "format": ".0f"
+                  }
+                ]
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "fontSize": 11
+              },
+              "encoding": {
+                "text": {
+                  "field": "pct",
+                  "type": "quantitative",
+                  "format": ".0f"
+                },
+                "color": {
+                  "condition": {
+                    "test": "datum.pct > 45",
+                    "value": "#ffffff"
+                  },
+                  "value": "#1f2430"
+                }
+              }
+            },
+            {
+              "transform": [
+                {
+                  "filter": "datum.pa_rank == datum.slot"
+                }
+              ],
+              "mark": {
+                "type": "rect",
+                "filled": false,
+                "stroke": "#111111",
+                "strokeWidth": 2
+              }
+            }
+          ]
+        }
+      ],
+      "resolve": {
+        "scale": {
+          "color": "independent"
+        }
+      }
+    },
+    {
+      "hconcat": [
+        {
+          "title": "Top − bottom (pp)",
+          "width": 290,
+          "height": 250,
+          "data": {
+            "url": "../../data/lineup-slots.csv"
+          },
+          "transform": [
+            {
+              "calculate": "{'두산':'Doosan','롯데':'Lotte','삼성':'Samsung','키움':'Kiwoom','한화':'Hanwha'}[datum.team] || datum.team",
+              "as": "team"
+            },
+            {
+              "calculate": "{'박찬호':'Park Chan-ho','최형우':'Choi Hyoung-woo','위즈덤':'Wisdom','오선우':'Oh Sun-woo','김호령':'Kim Ho-ryeong','나성범':'Na Sung-bum','김선빈':'Kim Sun-bin','한준수':'Han Jun-su','김태군':'Kim Tae-gun','최지훈':'Choi Ji-hoon','박성한':'Park Seong-han','한유섬':'Han Yoo-seom','고명준':'Ko Myeong-jun','정준재':'Jung Jun-jae','에레디아':'Heredia','최정':'Choi Jeong','조형우':'Cho Hyeong-woo','안상현':'An Sang-hyun','안현민':'Ahn Hyun-min','허경민':'Hur Kyoung-min','장성우':'Jang Sung-woo','황재균':'Hwang Jae-gyun','김상수':'Kim Sang-su','김민혁':'Kim Min-hyuck','로하스':'Rojas','강백호':'Kang Baek-ho','권동진':'Kwon Dong-jin','노시환':'Roh Si-hwan','문현빈':'Moon Hyun-bin','채은성':'Chae Eun-seong','손아섭':'Son Ah-seop','이진영':'Lee Jin-young','최재훈':'Choi Jae-hoon','김태연':'Kim Tae-yean','하주석':'Ha Ju-suk','황영묵':'Hwang Yeong-mook','문보경':'Moon Bo-gyeong','김현수':'Kim Hyun-soo','박해민':'Park Hae-min','문성주':'Moon Sung-ju','신민재':'Shin Min-jae','박동원':'Park Dong-won','오스틴':'Austin','오지환':'Oh Ji-hwan','구본혁':'Koo Bon-hyeok','송성문':'Song Sung-mun','이주형':'Lee Ju-hyoung','최주환':'Choi Joo-hwan','임지열':'Im Ji-yeol','카디네스':'Cardenas','어준서':'Eo Jun-seo','김건희':'Kim Gun-hee','김태진':'Kim Tae-jin','박주홍':'Park Ju-hong','레이예스':'Reyes','고승민':'Ko Seung-min','전준우':'Jeon Jun-woo','윤동희':'Yoon Dong-hee','나승엽':'Na Seung-yeup','손호영':'Son Ho-young','전민재':'Jeon Min-jae','유강남':'Yoo Kang-nam','장두성':'Jang Du-seong','김주원':'Kim Ju-won','김휘집':'Kim Hwi-jip','박민우':'Park Min-woo','권희동':'Kwon Hui-dong','최원준':'Choi Won-jun','박건우':'Park Kun-woo','데이비슨':'Davidson','김형준':'Kim Hyung-jun','이우성':'Lee Woo-sung','케이브':'Cave','정수빈':'Jung Soo-bin','양의지':'Yang Eui-ji','김재환':'Kim Jae-hwan','강승호':'Kang Seung-ho','오명진':'Oh Myeong-jin','이유찬':'Lee Yu-chan','박준순':'Park Jun-soon','양석환':'Yang Suk-hwan','디아즈':'Diaz','구자욱':'Koo Ja-wook','이재현':'Lee Jae-hyeon','김성윤':'Kim Sung-yoon','김영웅':'Kim Young-woong','강민호':'Kang Min-ho','류지혁':'Ryu Ji-hyuk','김지찬':'Kim Ji-chan','박병호':'Park Byung-ho'}[datum.name] || datum.name",
+              "as": "name"
+            },
+            {
+              "filter": "datum.team == 'Lotte'"
+            },
+            {
+              "filter": "datum.group == 'top1' || datum.group == 'bottom1'"
+            },
+            {
+              "calculate": "datum.group == 'top1' ? datum.share * 100 : -datum.share * 100",
+              "as": "signed"
+            },
+            {
+              "aggregate": [
+                {
+                  "op": "sum",
+                  "field": "signed",
+                  "as": "d"
+                }
+              ],
+              "groupby": [
+                "name",
+                "pa_rank",
+                "slot"
+              ]
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "slot",
+              "type": "ordinal",
+              "title": "Batting order",
+              "axis": {
+                "labelAngle": 0
+              }
+            },
+            "y": {
+              "field": "name",
+              "type": "nominal",
+              "title": null,
+              "sort": {
+                "field": "pa_rank",
+                "op": "min"
+              }
+            }
+          },
+          "layer": [
+            {
+              "mark": {
+                "type": "rect",
+                "tooltip": true
+              },
+              "encoding": {
+                "color": {
+                  "field": "d",
+                  "type": "quantitative",
+                  "title": null,
+                  "scale": {
+                    "domain": [
+                      -100,
+                      0,
+                      100
+                    ],
+                    "range": [
+                      "#b4471a",
+                      "#f1f1f1",
+                      "#12489a"
+                    ]
+                  },
+                  "legend": null
+                },
+                "tooltip": [
+                  {
+                    "field": "name",
+                    "title": "Player"
+                  },
+                  {
+                    "field": "pa_rank",
+                    "title": "PA rank"
+                  },
+                  {
+                    "field": "slot",
+                    "title": "Batting order"
+                  },
+                  {
+                    "field": "d",
+                    "title": "Difference (pp)",
+                    "format": "+.0f"
+                  }
+                ]
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "fontSize": 11
+              },
+              "encoding": {
+                "text": {
+                  "field": "d",
+                  "type": "quantitative",
+                  "format": "+.0f"
+                },
+                "color": {
+                  "condition": {
+                    "test": "abs(datum.d) > 45",
+                    "value": "#ffffff"
+                  },
+                  "value": "#1f2430"
+                }
+              }
+            },
+            {
+              "transform": [
+                {
+                  "filter": "datum.pa_rank == datum.slot"
+                }
+              ],
+              "mark": {
+                "type": "rect",
+                "filled": false,
+                "stroke": "#111111",
+                "strokeWidth": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "Within 0.010 of best: slot share (%)",
+          "width": 290,
+          "height": 250,
+          "data": {
+            "url": "../../data/lineup-slots.csv"
+          },
+          "transform": [
+            {
+              "calculate": "{'두산':'Doosan','롯데':'Lotte','삼성':'Samsung','키움':'Kiwoom','한화':'Hanwha'}[datum.team] || datum.team",
+              "as": "team"
+            },
+            {
+              "calculate": "{'박찬호':'Park Chan-ho','최형우':'Choi Hyoung-woo','위즈덤':'Wisdom','오선우':'Oh Sun-woo','김호령':'Kim Ho-ryeong','나성범':'Na Sung-bum','김선빈':'Kim Sun-bin','한준수':'Han Jun-su','김태군':'Kim Tae-gun','최지훈':'Choi Ji-hoon','박성한':'Park Seong-han','한유섬':'Han Yoo-seom','고명준':'Ko Myeong-jun','정준재':'Jung Jun-jae','에레디아':'Heredia','최정':'Choi Jeong','조형우':'Cho Hyeong-woo','안상현':'An Sang-hyun','안현민':'Ahn Hyun-min','허경민':'Hur Kyoung-min','장성우':'Jang Sung-woo','황재균':'Hwang Jae-gyun','김상수':'Kim Sang-su','김민혁':'Kim Min-hyuck','로하스':'Rojas','강백호':'Kang Baek-ho','권동진':'Kwon Dong-jin','노시환':'Roh Si-hwan','문현빈':'Moon Hyun-bin','채은성':'Chae Eun-seong','손아섭':'Son Ah-seop','이진영':'Lee Jin-young','최재훈':'Choi Jae-hoon','김태연':'Kim Tae-yean','하주석':'Ha Ju-suk','황영묵':'Hwang Yeong-mook','문보경':'Moon Bo-gyeong','김현수':'Kim Hyun-soo','박해민':'Park Hae-min','문성주':'Moon Sung-ju','신민재':'Shin Min-jae','박동원':'Park Dong-won','오스틴':'Austin','오지환':'Oh Ji-hwan','구본혁':'Koo Bon-hyeok','송성문':'Song Sung-mun','이주형':'Lee Ju-hyoung','최주환':'Choi Joo-hwan','임지열':'Im Ji-yeol','카디네스':'Cardenas','어준서':'Eo Jun-seo','김건희':'Kim Gun-hee','김태진':'Kim Tae-jin','박주홍':'Park Ju-hong','레이예스':'Reyes','고승민':'Ko Seung-min','전준우':'Jeon Jun-woo','윤동희':'Yoon Dong-hee','나승엽':'Na Seung-yeup','손호영':'Son Ho-young','전민재':'Jeon Min-jae','유강남':'Yoo Kang-nam','장두성':'Jang Du-seong','김주원':'Kim Ju-won','김휘집':'Kim Hwi-jip','박민우':'Park Min-woo','권희동':'Kwon Hui-dong','최원준':'Choi Won-jun','박건우':'Park Kun-woo','데이비슨':'Davidson','김형준':'Kim Hyung-jun','이우성':'Lee Woo-sung','케이브':'Cave','정수빈':'Jung Soo-bin','양의지':'Yang Eui-ji','김재환':'Kim Jae-hwan','강승호':'Kang Seung-ho','오명진':'Oh Myeong-jin','이유찬':'Lee Yu-chan','박준순':'Park Jun-soon','양석환':'Yang Suk-hwan','디아즈':'Diaz','구자욱':'Koo Ja-wook','이재현':'Lee Jae-hyeon','김성윤':'Kim Sung-yoon','김영웅':'Kim Young-woong','강민호':'Kang Min-ho','류지혁':'Ryu Ji-hyuk','김지찬':'Kim Ji-chan','박병호':'Park Byung-ho'}[datum.name] || datum.name",
+              "as": "name"
+            },
+            {
+              "filter": "datum.team == 'Lotte'"
+            },
+            {
+              "filter": "datum.group == 'within010'"
+            },
+            {
+              "calculate": "datum.share * 100",
+              "as": "pct"
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "slot",
+              "type": "ordinal",
+              "title": "Batting order",
+              "axis": {
+                "labelAngle": 0
+              }
+            },
+            "y": {
+              "field": "name",
+              "type": "nominal",
+              "title": null,
+              "sort": {
+                "field": "pa_rank",
+                "op": "min"
+              }
+            }
+          },
+          "layer": [
+            {
+              "mark": {
+                "type": "rect",
+                "tooltip": true
+              },
+              "encoding": {
+                "color": {
+                  "field": "pct",
+                  "type": "quantitative",
+                  "title": null,
+                  "scale": {
+                    "range": [
+                      "#eef3fb",
+                      "#12489a"
+                    ],
+                    "domain": [
+                      0,
+                      100
+                    ],
+                    "clamp": true
+                  },
+                  "legend": null
+                },
+                "tooltip": [
+                  {
+                    "field": "name",
+                    "title": "Player"
+                  },
+                  {
+                    "field": "pa_rank",
+                    "title": "PA rank"
+                  },
+                  {
+                    "field": "slot",
+                    "title": "Batting order"
+                  },
+                  {
+                    "field": "pct",
+                    "title": "Share (%)",
+                    "format": ".0f"
+                  }
+                ]
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "fontSize": 11
+              },
+              "encoding": {
+                "text": {
+                  "field": "pct",
+                  "type": "quantitative",
+                  "format": ".0f"
+                },
+                "color": {
+                  "condition": {
+                    "test": "datum.pct > 45",
+                    "value": "#ffffff"
+                  },
+                  "value": "#1f2430"
+                }
+              }
+            },
+            {
+              "transform": [
+                {
+                  "filter": "datum.pa_rank == datum.slot"
+                }
+              ],
+              "mark": {
+                "type": "rect",
+                "filled": false,
+                "stroke": "#111111",
+                "strokeWidth": 2
+              }
+            }
+          ]
+        }
+      ],
+      "resolve": {
+        "scale": {
+          "color": "independent"
+        }
+      }
+    }
+  ],
+  "resolve": {
+    "scale": {
+      "color": "independent"
+    }
+  }
+}
