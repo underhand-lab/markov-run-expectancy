@@ -2876,6 +2876,198 @@
       }
     },
     {
+      "name": "bunt-steal",
+      "path": "bunt/league/data/bunt-steal.csv",
+      "title": "번트 실험: 도루 성공률별 강공, 번트, 도루 후 강공",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "case",
+            "type": "string",
+            "description": "once: 이번 한 번만 뜀, often: 리그 전체에서 자주 뜀, often_matched: often의 9이닝 기대 득점을 4.44점에 맞춤"
+          },
+          {
+            "name": "attempt_2nd",
+            "type": "number",
+            "description": "타석마다 1루 주자가 2루를 노리는 비율(2루 주자는 1/3). once는 빈칸"
+          },
+          {
+            "name": "env",
+            "type": "string",
+            "description": "환경"
+          },
+          {
+            "name": "k",
+            "type": "number",
+            "description": "현재 타자: 환경 기준 평균 타자의 볼넷·안타 비율에 곱한 배수"
+          },
+          {
+            "name": "success_rate",
+            "type": "number",
+            "description": "도루 성공률"
+          },
+          {
+            "name": "env_runs9",
+            "type": "number",
+            "description": "9명이 모두 환경 평균 타자일 때의 9이닝 기대 득점"
+          },
+          {
+            "name": "ops",
+            "type": "number",
+            "description": "현재 타자의 OPS"
+          },
+          {
+            "name": "swing_re",
+            "type": "number",
+            "description": "강공의 기대 득점"
+          },
+          {
+            "name": "swing_score",
+            "type": "number",
+            "description": "강공의 득점 확률"
+          },
+          {
+            "name": "steal_re",
+            "type": "number",
+            "description": "도루 후 강공의 기대 득점"
+          },
+          {
+            "name": "steal_score",
+            "type": "number",
+            "description": "도루 후 강공의 득점 확률"
+          },
+          {
+            "name": "success_re",
+            "type": "number",
+            "description": "번트(항상 성공)의 기대 득점"
+          },
+          {
+            "name": "success_score",
+            "type": "number",
+            "description": "번트(항상 성공)의 득점 확률"
+          },
+          {
+            "name": "nofail_re",
+            "type": "number",
+            "description": "번트(실패 제외)의 기대 득점"
+          },
+          {
+            "name": "nofail_score",
+            "type": "number",
+            "description": "번트(실패 제외)의 득점 확률"
+          },
+          {
+            "name": "actual_re",
+            "type": "number",
+            "description": "번트(실제 분포)의 기대 득점"
+          },
+          {
+            "name": "actual_score",
+            "type": "number",
+            "description": "번트(실제 분포)의 득점 확률"
+          },
+          {
+            "name": "safe_re",
+            "type": "number",
+            "description": "번트(전원 생존)의 기대 득점"
+          },
+          {
+            "name": "safe_score",
+            "type": "number",
+            "description": "번트(전원 생존)의 득점 확률"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bunt-steal-breakeven",
+      "path": "bunt/league/data/bunt-steal-breakeven.csv",
+      "title": "번트 실험: 도루에 필요한 성공률",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "case",
+            "type": "string",
+            "description": "once: 이번 한 번만 뜀, often: 리그 전체에서 자주 뜀, often_matched: often의 9이닝 기대 득점을 4.44점에 맞춤"
+          },
+          {
+            "name": "attempt_2nd",
+            "type": "number",
+            "description": "타석마다 1루 주자가 2루를 노리는 비율(2루 주자는 1/3). once는 빈칸"
+          },
+          {
+            "name": "env",
+            "type": "string",
+            "description": "환경"
+          },
+          {
+            "name": "k",
+            "type": "number",
+            "description": "현재 타자: 환경 기준 평균 타자의 볼넷·안타 비율에 곱한 배수"
+          },
+          {
+            "name": "ops",
+            "type": "number",
+            "description": "현재 타자의 OPS"
+          },
+          {
+            "name": "vs_swing_re",
+            "type": "number",
+            "description": "기대 득점 기준 도루 후 강공이 강공과 같아지는 도루 성공률. 0은 항상 이득, 빈칸은 100%여도 손해"
+          },
+          {
+            "name": "vs_swing_score",
+            "type": "number",
+            "description": "득점 확률 기준 도루 후 강공이 강공과 같아지는 도루 성공률. 0은 항상 이득, 빈칸은 100%여도 손해"
+          },
+          {
+            "name": "vs_success_re",
+            "type": "number",
+            "description": "기대 득점 기준 도루 후 강공이 번트(항상 성공)과 같아지는 도루 성공률. 0은 항상 이득, 빈칸은 100%여도 손해"
+          },
+          {
+            "name": "vs_success_score",
+            "type": "number",
+            "description": "득점 확률 기준 도루 후 강공이 번트(항상 성공)과 같아지는 도루 성공률. 0은 항상 이득, 빈칸은 100%여도 손해"
+          },
+          {
+            "name": "vs_nofail_re",
+            "type": "number",
+            "description": "기대 득점 기준 도루 후 강공이 번트(실패 제외)과 같아지는 도루 성공률. 0은 항상 이득, 빈칸은 100%여도 손해"
+          },
+          {
+            "name": "vs_nofail_score",
+            "type": "number",
+            "description": "득점 확률 기준 도루 후 강공이 번트(실패 제외)과 같아지는 도루 성공률. 0은 항상 이득, 빈칸은 100%여도 손해"
+          },
+          {
+            "name": "vs_actual_re",
+            "type": "number",
+            "description": "기대 득점 기준 도루 후 강공이 번트(실제 분포)과 같아지는 도루 성공률. 0은 항상 이득, 빈칸은 100%여도 손해"
+          },
+          {
+            "name": "vs_actual_score",
+            "type": "number",
+            "description": "득점 확률 기준 도루 후 강공이 번트(실제 분포)과 같아지는 도루 성공률. 0은 항상 이득, 빈칸은 100%여도 손해"
+          },
+          {
+            "name": "vs_safe_re",
+            "type": "number",
+            "description": "기대 득점 기준 도루 후 강공이 번트(전원 생존)과 같아지는 도루 성공률. 0은 항상 이득, 빈칸은 100%여도 손해"
+          },
+          {
+            "name": "vs_safe_score",
+            "type": "number",
+            "description": "득점 확률 기준 도루 후 강공이 번트(전원 생존)과 같아지는 도루 성공률. 0은 항상 이득, 빈칸은 100%여도 손해"
+          }
+        ]
+      }
+    },
+    {
       "name": "bunt-runs-extended",
       "path": "bunt/runs/data/bunt-runs-extended.csv",
       "title": "번트 실험: 9이닝 1~30점 환경",

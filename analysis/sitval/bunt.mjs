@@ -1,6 +1,7 @@
 // 번트 실험: 환경(리그)과 현재 타자의 타율에 따라 무사 1루 강공과 번트의 기대 득점·득점 확률을 비교한다.
 // 입력 JSON: {runner, envs: [{name, counts}|{name, from, target}], tiers: [타율...] 또는 scales: [배수...] + scale_base: 환경 이름,
 //             outcomes: [{outs, runner_1b, runner_2b, runner_3b, runs, share}]}
+// steal: true면 현재 타자 타석에서 무사 2루(steal_ok)와 1사 주자 없음(steal_out)의 값도 낸다(도루 후 강공).
 // scales를 쓸 때 scale_base를 빼면 환경마다 그 환경의 평균 타자가 기준이다.
 // error(from·target 환경에서도 쓴다): 인플레이 아웃(go, fo) 가운데 이 비율을 실책 출루로 보고 단타(1B)에 더한다.
 // 번트 결과는 넷이다: success(항상 성공, 1사 2루), safe(전원 생존, 항상 무사 1·2루. 수비가 타자를 잡지 못하는 경우), nofail(outcomes에서 번트 실패를 빼고 남은 비율을 다시 100%로), actual(outcomes 그대로)
@@ -95,6 +96,10 @@ for (const e of inp.envs) {
       safe_re: re[safe], safe_score: score[safe],
       nofail_re: okShare ? okRE / okShare : null, nofail_score: okShare ? okScore / okShare : null,
       actual_re: mixRE, actual_score: mixScore,
+      ...(inp.steal ? {
+        steal_ok_re: re[index(0, 0, 0, 1, 0)], steal_ok_score: score[index(0, 0, 0, 1, 0)],
+        steal_out_re: re[index(0, 1, 0, 0, 0)], steal_out_score: score[index(0, 1, 0, 0, 0)],
+      } : {}),
     });
   }
 }
