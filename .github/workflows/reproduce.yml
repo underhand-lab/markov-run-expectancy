@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       full:
-        description: 타순 전수 탐색(extremes, distribution, scale, scale-league)까지 다시 계산
+        description: 타순 전수 탐색(extremes, distribution, scale, scale-league, innings)까지 다시 계산
         type: boolean
         default: false
 
@@ -45,6 +45,8 @@ jobs:
           python lineup/scripts/scale.py
           python lineup/scripts/scale.py league
           python lineup/scripts/scale-league.py
+          python lineup/scripts/rank.py
+          python lineup/scripts/innings.py
       - name: 빠른 계산
         run: |
           python bunt/scripts/by-ops.py

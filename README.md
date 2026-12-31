@@ -34,6 +34,7 @@
   - [공통 방법](lineup/방법.md): 모델, 탐색, 계산 조건, 용어
   - 실제 선수
     - [실제 기록 기준](lineup/players/실제-기록-기준.md)(요약): KBO 2025 10개 구단의 최선·최악 타순, 전체 타순의 득점 분포, 타석수순의 위치, 선수별 주루, 실력 분산, 표본오차
+    - [짧은 경기](lineup/players/짧은-경기.md): 같은 타선을 1·3·5·7·9이닝으로 계산하면 최선 타순이 달라지는가
     - [생산성 배율](lineup/players/생산성-배율/README.md)(요약): 팀 타선의 수준을 리그 평균의 ×0.25\~×4로 바꿨을 때 최선·최악 타순이 바뀌는가
       - 삼성 추가 실험: 생산성 배율 [실제 기록 기준](lineup/players/생산성-배율/삼성-실제-기록-기준.md), [리그 환경 기준](lineup/players/생산성-배율/삼성-리그-환경-기준.md)
     - [데이터·주루 추정·검증](lineup/players/방법.md): 설정, 용어, 주루값 뽑기, 검증, 한계
@@ -108,6 +109,7 @@
 | [lineup/players/2025/data/samsung-2025-lineup-scale.csv](lineup/players/2025/data/samsung-2025-lineup-scale.csv), [lineup/players/2025/data/samsung-2025-lineup-scale-players.csv](lineup/players/2025/data/samsung-2025-lineup-scale-players.csv) | 타순 실험(생산성 배율): 배율별 최선·최악 타순과 선수 순위 | 모델 계산 |
 | [lineup/players/2025/data/samsung-2025-lineup-scale-league.csv](lineup/players/2025/data/samsung-2025-lineup-scale-league.csv), [lineup/players/2025/data/samsung-2025-lineup-scale-players-league.csv](lineup/players/2025/data/samsung-2025-lineup-scale-players-league.csv) | 타순 실험(리그 환경 기준 생산성 배율): 같은 표, 리그 평균 수준을 ×1로 | 모델 계산 |
 | [lineup/players/2025/data/kbo-2025-lineup-scale-league.csv](lineup/players/2025/data/kbo-2025-lineup-scale-league.csv), [lineup/players/2025/data/kbo-2025-lineup-scale-league-rank.csv](lineup/players/2025/data/kbo-2025-lineup-scale-league-rank.csv) | 타순 실험(리그 환경 기준 생산성 배율, 10개 구단): 구단·배율별 최선·최악 타순과 자리별 생산성 순위 | 모델 계산 |
+| [lineup/players/2025/data/kbo-2025-lineup-innings.csv](lineup/players/2025/data/kbo-2025-lineup-innings.csv), [lineup/players/2025/data/kbo-2025-lineup-innings-rank.csv](lineup/players/2025/data/kbo-2025-lineup-innings-rank.csv), [lineup/players/2025/data/kbo-2025-lineup-innings-ace.csv](lineup/players/2025/data/kbo-2025-lineup-innings-ace.csv), [lineup/synthetic/data/slot-innings.csv](lineup/synthetic/data/slot-innings.csv) | 타순 실험(짧은 경기): 이닝 수별 최선·최악 타순, 자리별 선수, 팀 1위 타자 고정 손실, 가상 타선의 자리별 변화 | 모델 계산 |
 
 ### 모델과 검증
 
@@ -194,6 +196,7 @@ python3 -m venv analysis/.venv && analysis/.venv/bin/pip install -r analysis/req
 | `lineup/scripts/uncertainty.py` | 타순 실험의 신뢰구간, 상관 검정과 비교 횟수 보정(1분 남짓, 난수 시드 고정). 결과를 `lineup/players/2025/data/`에 저장 | `lineup/scripts/extremes.py`와 `lineup/scripts/dispersion.py`의 결과, sit-val, `work/kbo/`의 KBO 기록실 원본(공개하지 않음) |
 | `lineup/scripts/scale.py [league]` | 타순 실험(생산성 배율): 삼성 9명의 생산성 배율별 최선·최악 타순. `league`를 주면 리그 평균 수준을 ×1로 둔다 | `data/`의 선수 능력, sit-val |
 | `lineup/scripts/scale-league.py` | 타순 실험(리그 환경 기준 생산성 배율, 10개 구단): 구단 10개 × 배율 5개의 9! 전수 계산(6코어에서 1시간 남짓) | `data/`의 선수 능력, sit-val |
+| `lineup/scripts/innings.py` | 타순 실험(짧은 경기): 구단별 9! 타순을 1·3·5·7·9이닝으로 계산(6코어에서 8분쯤) | `data/`의 선수 표, `lineup/scripts/extremes.py`와 `lineup/scripts/rank.py` 결과, sit-val |
 
 ### 모델과 검증(`model/scripts/`)
 

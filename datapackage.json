@@ -3068,6 +3068,175 @@
       }
     },
     {
+      "name": "kbo-2025-lineup-innings",
+      "path": "lineup/players/2025/data/kbo-2025-lineup-innings.csv",
+      "title": "타순 실험(짧은 경기): 이닝 수별 최선·최악 타순",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "team",
+            "type": "string",
+            "description": "구단"
+          },
+          {
+            "name": "innings",
+            "type": "integer",
+            "description": "경기 이닝 수"
+          },
+          {
+            "name": "best",
+            "type": "number",
+            "description": "최선 타순의 기대 득점"
+          },
+          {
+            "name": "worst",
+            "type": "number",
+            "description": "최악 타순의 기대 득점"
+          },
+          {
+            "name": "diff",
+            "type": "number",
+            "description": "최선 - 최악"
+          },
+          {
+            "name": "best_order",
+            "type": "string",
+            "description": "최선 타순(1번부터)"
+          },
+          {
+            "name": "worst_order",
+            "type": "string",
+            "description": "최악 타순(1번부터)"
+          },
+          {
+            "name": "full_best",
+            "type": "number",
+            "description": "9이닝 최선 타순을 이 이닝 수에 썼을 때의 기대 득점"
+          },
+          {
+            "name": "full_best_loss",
+            "type": "number",
+            "description": "이 이닝 수의 최선 - full_best"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kbo-2025-lineup-innings-rank",
+      "path": "lineup/players/2025/data/kbo-2025-lineup-innings-rank.csv",
+      "title": "타순 실험(짧은 경기): 최선·최악 타순의 자리별 선수",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "team",
+            "type": "string",
+            "description": "구단"
+          },
+          {
+            "name": "innings",
+            "type": "integer",
+            "description": "경기 이닝 수"
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "description": "best: 최선, worst: 최악"
+          },
+          {
+            "name": "slot",
+            "type": "integer",
+            "description": "타순 자리"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "선수"
+          },
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "팀 9명 안의 생산성 순위(9이닝 기준, 1이 가장 높다)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kbo-2025-lineup-innings-ace",
+      "path": "lineup/players/2025/data/kbo-2025-lineup-innings-ace.csv",
+      "title": "타순 실험(짧은 경기): 팀 1위 타자를 고정한 손실",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "team",
+            "type": "string",
+            "description": "구단"
+          },
+          {
+            "name": "innings",
+            "type": "integer",
+            "description": "경기 이닝 수"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "팀 생산성 1위 타자"
+          },
+          {
+            "name": "slot",
+            "type": "integer",
+            "description": "고정한 타순 자리"
+          },
+          {
+            "name": "loss",
+            "type": "number",
+            "description": "최선 타순보다 낮은 기대 득점"
+          }
+        ]
+      }
+    },
+    {
+      "name": "slot-innings",
+      "path": "lineup/synthetic/data/slot-innings.csv",
+      "title": "타순 실험(가상 타선): 이닝 수별 타순 자리의 중요도",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "ops",
+            "type": "number",
+            "description": "한 자리에 넣은 타자의 OPS"
+          },
+          {
+            "name": "innings",
+            "type": "integer",
+            "description": "경기 이닝 수"
+          },
+          {
+            "name": "slot",
+            "type": "integer",
+            "description": "타순 자리"
+          },
+          {
+            "name": "runs",
+            "type": "number",
+            "description": "기대 득점"
+          },
+          {
+            "name": "change",
+            "type": "number",
+            "description": "9명 모두 평균 타자인 타선과의 차이"
+          }
+        ]
+      }
+    },
+    {
       "name": "bunt-runs-extended",
       "path": "bunt/runs/data/bunt-runs-extended.csv",
       "title": "번트 실험: 9이닝 1~30점 환경",

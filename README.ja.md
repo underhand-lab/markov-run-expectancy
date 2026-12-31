@@ -34,6 +34,7 @@
   - [共通の方法](lineup/방법.md)：モデル、探索、計算条件、用語
   - 実際の選手
     - [実際の記録基準](lineup/players/실제-기록-기준.md)（要約）：KBO 2025 の10球団の最善・最悪打順、全打順の得点分布、打席数順の位置、選手別の走塁、実力の分散、標本誤差
+    - [短い試合](lineup/players/짧은-경기.ja.md)：同じ打線を1・3・5・7・9回で計算すると最善打順は変わるか
     - [生産性倍率](lineup/players/생산성-배율/README.md)（要約）：チーム打線の水準をリーグ平均の×0.25\~×4に変えたとき、最善・最悪打順が変わるか
       - サムスンの追加実験：生産性倍率の[実際の記録基準](lineup/players/생산성-배율/삼성-실제-기록-기준.md)、[リーグ環境基準](lineup/players/생산성-배율/삼성-리그-환경-기준.md)
     - [データ・走塁推定・検証](lineup/players/방법.md)：設定、用語、走塁値の抽出、検証、限界
@@ -108,6 +109,7 @@
 | [lineup/players/2025/data/samsung-2025-lineup-scale.csv](lineup/players/2025/data/samsung-2025-lineup-scale.csv)、[lineup/players/2025/data/samsung-2025-lineup-scale-players.csv](lineup/players/2025/data/samsung-2025-lineup-scale-players.csv) | 打順実験（生産性倍率）：倍率ごとの最善・最悪打順と選手の順位 | モデル計算 |
 | [lineup/players/2025/data/samsung-2025-lineup-scale-league.csv](lineup/players/2025/data/samsung-2025-lineup-scale-league.csv)、[lineup/players/2025/data/samsung-2025-lineup-scale-players-league.csv](lineup/players/2025/data/samsung-2025-lineup-scale-players-league.csv) | 打順実験（リーグ環境基準の生産性倍率）：同じ表で、リーグ平均の水準を×1としたもの | モデル計算 |
 | [lineup/players/2025/data/kbo-2025-lineup-scale-league.csv](lineup/players/2025/data/kbo-2025-lineup-scale-league.csv)、[lineup/players/2025/data/kbo-2025-lineup-scale-league-rank.csv](lineup/players/2025/data/kbo-2025-lineup-scale-league-rank.csv) | 打順実験（リーグ環境基準の生産性倍率、10球団）：球団・倍率ごとの最善・最悪打順と位置ごとの生産性順位 | モデル計算 |
+| [lineup/players/2025/data/kbo-2025-lineup-innings.csv](lineup/players/2025/data/kbo-2025-lineup-innings.csv)、[lineup/players/2025/data/kbo-2025-lineup-innings-rank.csv](lineup/players/2025/data/kbo-2025-lineup-innings-rank.csv)、[lineup/players/2025/data/kbo-2025-lineup-innings-ace.csv](lineup/players/2025/data/kbo-2025-lineup-innings-ace.csv)、[lineup/synthetic/data/slot-innings.csv](lineup/synthetic/data/slot-innings.csv) | 打順実験（短い試合）：イニング数別の最善・最悪打順、位置別の選手、1位打者の固定損失、仮想打線の位置別の変化 | モデル計算 |
 
 ### モデルと検証
 
@@ -194,6 +196,7 @@ python3 -m venv analysis/.venv && analysis/.venv/bin/pip install -r analysis/req
 | `lineup/scripts/uncertainty.py` | 打順実験の信頼区間、相関の検定と多重比較の補正（1分余り、乱数シード固定）。結果を `lineup/players/2025/data/` に保存 | `lineup/scripts/extremes.py` と `lineup/scripts/dispersion.py` の結果、sit-val、`work/kbo/` の KBO 記録室の原本（非公開） |
 | `lineup/scripts/scale.py [league]` | 打順実験（生産性倍率）：サムスンの9人の生産性倍率ごとの最善・最悪打順。`league` を指定するとリーグ平均の水準を×1とする | `data/` の選手の能力、sit-val |
 | `lineup/scripts/scale-league.py` | 打順実験（リーグ環境基準の生産性倍率、10球団）：10球団 × 5倍率の 9! 通りの全数計算（6コアで1時間余り） | `data/` の選手の能力、sit-val |
+| `lineup/scripts/innings.py` | 打順実験（短い試合）：球団ごとの 9! 通りの打順を1・3・5・7・9回で計算（6コアで約8分） | `data/` の選手の表、`lineup/scripts/extremes.py` と `lineup/scripts/rank.py` の結果、sit-val |
 
 ### モデルと検証（`model/scripts/`）
 

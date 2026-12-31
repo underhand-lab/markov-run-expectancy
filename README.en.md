@@ -34,6 +34,7 @@ Baseball state transitions are modeled as an absorbing Markov chain to compute e
   - [Common method](lineup/방법.md): model, search, calculation conditions, terms
   - Real players
     - [Actual-record baseline](lineup/players/실제-기록-기준.md) (summary): best and worst lineups of the 10 KBO 2025 teams, run distribution over all lineups, position of the PA order, player-specific baserunning, spread of skill, sampling error
+    - [Short games](lineup/players/짧은-경기.en.md): does the best order change when the same lineups are computed over 1, 3, 5, 7 and 9 innings?
     - [Productivity multipliers](lineup/players/생산성-배율/README.md) (summary): whether the best and worst lineups change when the level of the team lineup is changed to ×0.25\~×4 of the league average
       - Additional Samsung experiments: productivity multipliers on the [actual-record baseline](lineup/players/생산성-배율/삼성-실제-기록-기준.md) and the [league-environment baseline](lineup/players/생산성-배율/삼성-리그-환경-기준.md)
     - [Data, baserunning estimates and verification](lineup/players/방법.md): settings, terms, extracting baserunning values, verification, limitations
@@ -108,6 +109,7 @@ Baseball state transitions are modeled as an absorbing Markov chain to compute e
 | [lineup/players/2025/data/samsung-2025-lineup-scale.csv](lineup/players/2025/data/samsung-2025-lineup-scale.csv), [lineup/players/2025/data/samsung-2025-lineup-scale-players.csv](lineup/players/2025/data/samsung-2025-lineup-scale-players.csv) | Productivity multipliers: best and worst lineups and player ranks by multiplier | Model calculation |
 | [lineup/players/2025/data/samsung-2025-lineup-scale-league.csv](lineup/players/2025/data/samsung-2025-lineup-scale-league.csv), [lineup/players/2025/data/samsung-2025-lineup-scale-players-league.csv](lineup/players/2025/data/samsung-2025-lineup-scale-players-league.csv) | Productivity multipliers on the league-environment baseline: the same tables with the league average as ×1 | Model calculation |
 | [lineup/players/2025/data/kbo-2025-lineup-scale-league.csv](lineup/players/2025/data/kbo-2025-lineup-scale-league.csv), [lineup/players/2025/data/kbo-2025-lineup-scale-league-rank.csv](lineup/players/2025/data/kbo-2025-lineup-scale-league-rank.csv) | Productivity multipliers on the league-environment baseline, 10 teams: best and worst lineups and productivity rank by slot for each team and multiplier | Model calculation |
+| [lineup/players/2025/data/kbo-2025-lineup-innings.csv](lineup/players/2025/data/kbo-2025-lineup-innings.csv), [lineup/players/2025/data/kbo-2025-lineup-innings-rank.csv](lineup/players/2025/data/kbo-2025-lineup-innings-rank.csv), [lineup/players/2025/data/kbo-2025-lineup-innings-ace.csv](lineup/players/2025/data/kbo-2025-lineup-innings-ace.csv), [lineup/synthetic/data/slot-innings.csv](lineup/synthetic/data/slot-innings.csv) | Short games: best and worst orders, players by slot and the loss with the best batter fixed, by game length, and slot changes in synthetic lineups | Model calculation |
 
 ### Model and validation
 
@@ -194,6 +196,7 @@ python3 -m venv analysis/.venv && analysis/.venv/bin/pip install -r analysis/req
 | `lineup/scripts/uncertainty.py` | Confidence intervals, correlation tests and multiple-comparison correction (a little over a minute, fixed seed). Saves to `lineup/players/2025/data/` | Results of `lineup/scripts/extremes.py` and `lineup/scripts/dispersion.py`, sit-val, KBO record room originals in `work/kbo/` (not published) |
 | `lineup/scripts/scale.py [league]` | Productivity multipliers: best and worst lineups of the nine Samsung players by multiplier. With `league`, the league average is ×1 | Player abilities in `data/`, sit-val |
 | `lineup/scripts/scale-league.py` | Productivity multipliers on the league-environment baseline, 10 teams: exhaustive 9! for 10 teams × 5 multipliers (a little over an hour on 6 cores) | Player abilities in `data/`, sit-val |
+| `lineup/scripts/innings.py` | Short games: all 9! orders per team over 1, 3, 5, 7 and 9 innings (about 8 minutes on 6 cores) | Player table in `data/`, results of `lineup/scripts/extremes.py` and `lineup/scripts/rank.py`, sit-val |
 
 ### Model and validation (`model/scripts/`)
 
