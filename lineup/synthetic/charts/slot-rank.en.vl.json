@@ -8,7 +8,7 @@
       "filter": "datum.kind == 'best' && datum.rank_by == 'solo' && (datum.sample == 'ops' || datum.sample == 'mix1' || datum.sample == 'players')"
     },
     {
-      "calculate": "datum.sample == 'ops' ? 'Hitters differing only in OPS' : datum.sample == 'mix1' ? 'Hitters also differing in ratio' : 'Real players'",
+      "calculate": "datum.sample == 'ops' ? 'Hitters differing only in OPS' : datum.sample == 'mix1' ? 'Hitters also differing in OBP/SLG mix' : 'Real players'",
       "as": "Sample"
     }
   ],

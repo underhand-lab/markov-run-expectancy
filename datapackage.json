@@ -3089,7 +3089,7 @@
      {
       "name": "sample",
       "type": "string",
-      "description": "ops(OPS만 다른 타자), mix0.5·mix1·mix2(출루율·장타율 비율도 다른 타자, 흩어짐 0.5·1·2배), players(실제 선수)"
+      "description": "ops(OPS만 다른 타자), mix0.5·mix1·mix2(출루·장타 구성도 다른 타자, 흩어짐 0.5·1·2배), players(실제 선수)"
      },
      {
       "name": "rank_by",

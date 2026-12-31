@@ -8,7 +8,7 @@
       "filter": "datum.kind == 'best' && datum.rank_by == 'solo' && (datum.sample == 'ops' || datum.sample == 'mix1' || datum.sample == 'players')"
     },
     {
-      "calculate": "datum.sample == 'ops' ? 'OPS만 다른 타자' : datum.sample == 'mix1' ? '비율도 다른 타자' : '실제 선수'",
+      "calculate": "datum.sample == 'ops' ? 'OPS만 다른 타자' : datum.sample == 'mix1' ? '구성도 다른 타자' : '실제 선수'",
       "as": "표본"
     }
   ],

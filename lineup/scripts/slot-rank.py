@@ -2,7 +2,7 @@
 자리마다 선 타자의 타선 내 순위(1 = 가장 잘 치는 타자)를 평균한다. 사용: python lineup/scripts/slot-rank.py [--reuse]
 - 표본 ops(OPS만 다른 타자): OPS를 로그정규분포(평균 0.753, 표준편차 0.092, KBO 2025 구단별 타석 상위 9명의 값)에서 뽑는다.
   타석 결과 구성은 리그 평균 타자의 볼넷·안타를 같은 배수로 늘리거나 줄인 것이다(균형형).
-- 표본 mix0.5, mix1, mix2(출루율·장타율 비율이 다른 타자): 표본 ops와 같은 OPS를 쓰고, 타자마다 OPS는 그대로 둔 채
+- 표본 mix0.5, mix1, mix2(출루·장타 구성이 다른 타자): 표본 ops와 같은 OPS를 쓰고, 타자마다 OPS는 그대로 둔 채
   출루율을 균형형에서 정규분포 N(0, (k × 0.027)^2)만큼 옮긴다(장타율은 그만큼 반대로). k는 0.5, 1, 2이고
   0.027은 data/의 90명이 같은 OPS의 균형형에서 벗어난 출루율의 표준편차다. OPS와는 독립으로 뽑는다.
 - 표본 players(실제 선수): data/의 90명에서 겹치지 않게 9명을 뽑는다.
@@ -80,7 +80,7 @@ def shaped(ops_target, on_target):
 
 
 def mixed(target, k, z):
-    """z(표준정규)만큼 비율을 옮긴 타자. 그 OPS에서 만들 수 없는 비율이면 z를 다시 뽑는다"""
+    """z(표준정규)만큼 구성을 옮긴 타자. 그 OPS에서 만들 수 없는 구성이면 z를 다시 뽑는다"""
     base_on = obp(fit(target))
     while True:
         a = shaped(target, base_on + k * RATIO_SD * z)

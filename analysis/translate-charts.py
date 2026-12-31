@@ -19,7 +19,7 @@ for line in '''
 출루형 자리=出塁型の位置=On-base hitter slot
 장타형 자리=長打型の位置=Power hitter slot
 OPS만 다른 타자=OPS だけが異なる打者=Hitters differing only in OPS
-비율도 다른 타자=比率も異なる打者=Hitters also differing in ratio
+구성도 다른 타자=構成も異なる打者=Hitters also differing in OBP/SLG mix
 실제 선수=実在の選手=Real players
 표본=標本=Sample
 바꾼 타자 OPS=入れ替えた打者の OPS=Replacement batter OPS
