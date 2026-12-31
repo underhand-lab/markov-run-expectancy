@@ -19,7 +19,8 @@ BUNT_UNCERTAINTY = REPO / 'bunt' / 'uncertainty' / 'data'
 LINEUP = REPO / 'lineup' / 'players' / '2025' / 'data'                    # 타순 실험은 연도별로 한 폴더
 LINEUP_SYNTHETIC = REPO / 'lineup' / 'synthetic' / 'data'
 APPENDIX = REPO / 'appendix' / 'data'
-RESULTS = [BUNT_LEAGUE, BUNT_RUNS, BUNT_UNCERTAINTY, LINEUP, LINEUP_SYNTHETIC, APPENDIX]
+MODEL = REPO / 'model' / 'data'                               # 모델과 검증
+RESULTS = [BUNT_LEAGUE, BUNT_RUNS, BUNT_UNCERTAINTY, LINEUP, LINEUP_SYNTHETIC, APPENDIX, MODEL]
 
 MLB_RE24 = APPENDIX / 'mlb-re24-actual-vs-sitval-2024-2025.csv'
 

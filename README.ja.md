@@ -4,6 +4,11 @@
 
 この問いから出発して野球の期待得点を計算する方法を調べ、ほかの人も自分で実験できるように [sit-val](https://github.com/underhand-lab/sit-val) を開発した。その後、よく知られた野球の戦術を自ら検証し、条件によって結果がどう変わるかを確かめた実験をここにまとめた。
 
+**MLB で生まれた通説は KBO や草野球でも通用するのか？**
+
+- 特定の草野球リーグを再現したのではなく、得点水準や打者の構成などを変えながら、従来の通説がどこまで保たれるかを調べた。
+- 失策や盗塁の多い環境は扱っていない。
+
 野球の状態遷移を吸収マルコフ連鎖でモデル化して状況別の期待得点（RE24）を計算し、バントの損益を実験する。計算エンジンは [sit-val](https://github.com/underhand-lab/sit-val) の sit-val-core パッケージである。
 
 ## ウェブで読む
@@ -100,6 +105,13 @@
 | [lineup/players/2025/data/samsung-2025-lineup-scale-league.csv](lineup/players/2025/data/samsung-2025-lineup-scale-league.csv)、[lineup/players/2025/data/samsung-2025-lineup-scale-players-league.csv](lineup/players/2025/data/samsung-2025-lineup-scale-players-league.csv) | 打順実験（リーグ環境基準の生産性倍率）：同じ表で、リーグ平均の水準を×1としたもの | モデル計算 |
 | [lineup/players/2025/data/kbo-2025-lineup-scale-league.csv](lineup/players/2025/data/kbo-2025-lineup-scale-league.csv)、[lineup/players/2025/data/kbo-2025-lineup-scale-league-rank.csv](lineup/players/2025/data/kbo-2025-lineup-scale-league-rank.csv) | 打順実験（リーグ環境基準の生産性倍率、10球団）：球団・倍率ごとの最善・最悪打順と位置ごとの生産性順位 | モデル計算 |
 
+### モデルと検証
+
+| ファイル | 内容 | 出典 |
+| --- | --- | --- |
+| [model/data/runner-rates-mlb.csv](model/data/runner-rates-mlb.csv) | MLB 2024・2025 の走塁値の sit-val 標準値と実測値 | Retrosheet の打席記録から計算 |
+| [model/data/runner-actual-runs.csv](model/data/runner-actual-runs.csv) | 走塁値と失策出塁の扱いを変えたときの打席あたり得点（MLB 2024・2025、KBO 2025） | モデル計算 |
+
 ### 付録
 
 | ファイル | 内容 | 出典 |
@@ -135,7 +147,7 @@ python3 -m venv analysis/.venv && analysis/.venv/bin/pip install -r analysis/req
   - 打席数や記録室の出塁率・長打率が必要な `lineup/scripts/dispersion.py`、`lineup/scripts/uncertainty.py`、`lineup/scripts/distribution-stability.py` と、表を作る `analysis/build-kbo-inputs.py` は、`analysis/work/kbo/` の原本がないと動かない。
   - 走塁値を新たに抽出する `lineup/scripts/runner-profiles.py` は、文字速報の原本がないと動かない。
   - 残りの打順・バントのスクリプトは、リポジトリの表だけで再実行できる。
-- スクリプトは実験フォルダーの `scripts/`（`bunt/scripts/`、`lineup/scripts/`、`appendix/scripts/`）に置き、複数の実験で共通して使うコードは `analysis/` に置く。
+- スクリプトは実験フォルダーの `scripts/`（`bunt/scripts/`、`lineup/scripts/`、`model/scripts/`、`appendix/scripts/`）に置き、複数の実験で共通して使うコードは `analysis/` に置く。
   - 下のパスとコマンドは、リポジトリの最上位で実行する場合のものである（例：`analysis/.venv/bin/python bunt/scripts/by-ops.py`）。
   - 共通コード：`paths.py`（パス）、`kbo.py`（KBO の入力の読み込み）、`sitval_engine.py`（エンジンの呼び出し）、`stats.py`（信頼区間、順位相関、並べ替え検定、Holm 補正、多項再抽出。乱数シードは固定）。
   - バント実験の環境、打者の段階、バント結果の分布は `bunt/scripts/envs.py` にある。
@@ -176,6 +188,12 @@ python3 -m venv analysis/.venv && analysis/.venv/bin/pip install -r analysis/req
 | `lineup/scripts/uncertainty.py` | 打順実験の信頼区間、相関の検定と多重比較の補正（1分余り、乱数シード固定）。結果を `lineup/players/2025/data/` に保存 | `lineup/scripts/extremes.py` と `lineup/scripts/dispersion.py` の結果、sit-val、`work/kbo/` の KBO 記録室の原本（非公開） |
 | `lineup/scripts/scale.py [league]` | 打順実験（生産性倍率）：サムスンの9人の生産性倍率ごとの最善・最悪打順。`league` を指定するとリーグ平均の水準を×1とする | `data/` の選手の能力、sit-val |
 | `lineup/scripts/scale-league.py` | 打順実験（リーグ環境基準の生産性倍率、10球団）：10球団 × 5倍率の 9! 通りの全数計算（6コアで1時間余り） | `data/` の選手の能力、sit-val |
+
+### モデルと検証（`model/scripts/`）
+
+| スクリプト | すること | 必要な原本 |
+| --- | --- | --- |
+| `model/scripts/runner-actual.py` | 走塁値を実測に変えたときの打席あたり得点。結果を `model/data/` に保存 | Retrosheet 2024・2025、`data/` の入力、KBO リーグ共通の走塁値、sit-val |
 
 ### 付録（`appendix/scripts/`）
 

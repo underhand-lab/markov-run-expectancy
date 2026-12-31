@@ -1,3255 +1,3342 @@
 {
- "name": "markov-run-expectancy-data",
- "title": "흡수 마르코프 연쇄 기대 득점 모델: 실험 자료",
- "description": "실험 결과 표와 입력 자료. 열 설명은 각 자원의 schema.fields에 있다. 기록실·문자중계 원본은 포함하지 않는다.",
- "resources": [
-  {
-   "name": "bunt-by-batting-average",
-   "path": "appendix/data/bunt-by-batting-average.csv",
-   "title": "번트 실험(부록, 타율 기준): 환경·현재 타자 타율별 강공과 번트",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "env",
-      "type": "string",
-      "description": "환경(리그) 이름: KBO 2025, MLB 2025, 고득점(9이닝 10점), 저득점(9이닝 2점)"
-     },
-     {
-      "name": "env_runs9",
-      "type": "number",
-      "description": "그 환경 평균 타자 9명 타선의 9이닝 기대 득점"
-     },
-     {
-      "name": "env_factor",
-      "type": "number",
-      "description": "고득점·저득점 환경을 만들 때 KBO 2025 평균 타자의 볼넷·안타 비율에 곱한 배수(KBO·MLB는 1)"
-     },
-     {
-      "name": "env_avg",
-      "type": "number",
-      "description": "그 환경 평균 타자의 타율"
-     },
-     {
-      "name": "env_obp",
-      "type": "number",
-      "description": "그 환경 평균 타자의 출루율"
-     },
-     {
-      "name": "env_ops",
-      "type": "number",
-      "description": "그 환경 평균 타자의 OPS"
-     },
-     {
-      "name": "avg",
-      "type": "number",
-      "description": "현재 타자의 타율(이 표의 단계)"
-     },
-     {
-      "name": "obp",
-      "type": "number",
-      "description": "현재 타자의 출루율"
-     },
-     {
-      "name": "slg",
-      "type": "number",
-      "description": "현재 타자의 장타율"
-     },
-     {
-      "name": "ops",
-      "type": "number",
-      "description": "현재 타자의 OPS"
-     },
-     {
-      "name": "swing_re",
-      "type": "number",
-      "description": "무사 1루 강공의 그 이닝 기대 득점"
-     },
-     {
-      "name": "swing_score",
-      "type": "number",
-      "description": "무사 1루 강공의 그 이닝 득점 확률(1점 이상)"
-     },
-     {
-      "name": "success_re",
-      "type": "number",
-      "description": "번트가 항상 성공할 때(1사 2루) 기대 득점"
-     },
-     {
-      "name": "success_score",
-      "type": "number",
-      "description": "번트가 항상 성공할 때 득점 확률"
-     },
-     {
-      "name": "actual_re",
-      "type": "number",
-      "description": "번트 결과가 MLB 실제 번트 분포일 때 기대 득점"
-     },
-     {
-      "name": "actual_score",
-      "type": "number",
-      "description": "번트 결과가 실제 분포일 때 득점 확률"
-     },
-     {
-      "name": "success_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 항상 성공 - 강공)"
-     },
-     {
-      "name": "success_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 항상 성공 - 강공)"
-     },
-     {
-      "name": "actual_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 실제 분포 - 강공). 양수면 번트가 낫다"
-     },
-     {
-      "name": "actual_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 실제 분포 - 강공)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "bunt-league",
-   "path": "bunt/league/data/bunt-league.csv",
-   "title": "번트 실험(실제 리그): 현재 타자 생산성(OPS)별 강공과 번트의 기대 득점·득점 확률",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "env",
-      "type": "string",
-      "description": "환경(리그) 이름: KBO 2025, MLB 2025"
-     },
-     {
-      "name": "env_runs9",
-      "type": "number",
-      "description": "그 환경 평균 타자 9명 타선의 9이닝 기대 득점"
-     },
-     {
-      "name": "env_factor",
-      "type": "number",
-      "description": "KBO 2025 평균 타자의 볼넷·안타 비율에 곱해 그 환경을 만든 배수(실제 리그라 1)"
-     },
-     {
-      "name": "env_avg",
-      "type": "number",
-      "description": "그 환경 평균 타자의 타율"
-     },
-     {
-      "name": "env_obp",
-      "type": "number",
-      "description": "그 환경 평균 타자의 출루율"
-     },
-     {
-      "name": "env_ops",
-      "type": "number",
-      "description": "그 환경 평균 타자의 OPS"
-     },
-     {
-      "name": "k",
-      "type": "number",
-      "description": "현재 타자: KBO 2025 평균 타자의 볼넷·안타 비율에 곱한 배수"
-     },
-     {
-      "name": "avg",
-      "type": "number",
-      "description": "현재 타자의 타율"
-     },
-     {
-      "name": "obp",
-      "type": "number",
-      "description": "현재 타자의 출루율"
-     },
-     {
-      "name": "slg",
-      "type": "number",
-      "description": "현재 타자의 장타율"
-     },
-     {
-      "name": "ops",
-      "type": "number",
-      "description": "현재 타자의 OPS"
-     },
-     {
-      "name": "swing_re",
-      "type": "number",
-      "description": "무사 1루 강공의 그 이닝 기대 득점"
-     },
-     {
-      "name": "swing_score",
-      "type": "number",
-      "description": "무사 1루 강공의 그 이닝 득점 확률(1점 이상)"
-     },
-     {
-      "name": "success_re",
-      "type": "number",
-      "description": "번트가 항상 성공할 때(1사 2루) 기대 득점"
-     },
-     {
-      "name": "success_score",
-      "type": "number",
-      "description": "번트가 항상 성공할 때 득점 확률"
-     },
-     {
-      "name": "safe_re",
-      "type": "number",
-      "description": "번트를 대면 타자까지 항상 살 때(무사 1·2루) 기대 득점"
-     },
-     {
-      "name": "safe_score",
-      "type": "number",
-      "description": "번트를 대면 타자까지 항상 살 때 득점 확률"
-     },
-     {
-      "name": "nofail_re",
-      "type": "number",
-      "description": "번트 실패를 뺀 실제 번트 분포일 때 기대 득점"
-     },
-     {
-      "name": "nofail_score",
-      "type": "number",
-      "description": "번트 실패를 뺀 실제 번트 분포일 때 득점 확률"
-     },
-     {
-      "name": "actual_re",
-      "type": "number",
-      "description": "번트 결과가 MLB 실제 번트 분포일 때 기대 득점"
-     },
-     {
-      "name": "actual_score",
-      "type": "number",
-      "description": "번트 결과가 실제 분포일 때 득점 확률"
-     },
-     {
-      "name": "success_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 항상 성공 - 강공)"
-     },
-     {
-      "name": "success_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 항상 성공 - 강공)"
-     },
-     {
-      "name": "safe_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 전원 생존 - 강공)"
-     },
-     {
-      "name": "safe_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 전원 생존 - 강공)"
-     },
-     {
-      "name": "nofail_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 실패 제외 - 강공)"
-     },
-     {
-      "name": "nofail_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 실패 제외 - 강공)"
-     },
-     {
-      "name": "actual_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 실제 분포 - 강공). 양수면 번트가 낫다"
-     },
-     {
-      "name": "actual_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 실제 분포 - 강공)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "bunt-league-fine",
-   "path": "bunt/league/data/bunt-league-fine.csv",
-   "title": "번트 실험(실제 리그): 같은 계산을 볼넷·안타 배수 0~2, 0.05 간격으로",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "env",
-      "type": "string",
-      "description": "환경(리그) 이름: KBO 2025, MLB 2025"
-     },
-     {
-      "name": "env_ops",
-      "type": "number",
-      "description": "그 환경 평균 타자의 OPS"
-     },
-     {
-      "name": "k",
-      "type": "number",
-      "description": "현재 타자: KBO 2025 평균 타자의 볼넷·안타 비율에 곱한 배수"
-     },
-     {
-      "name": "ops",
-      "type": "number",
-      "description": "현재 타자의 OPS"
-     },
-     {
-      "name": "swing_re",
-      "type": "number",
-      "description": "무사 1루 강공의 그 이닝 기대 득점"
-     },
-     {
-      "name": "swing_score",
-      "type": "number",
-      "description": "무사 1루 강공의 그 이닝 득점 확률(1점 이상)"
-     },
-     {
-      "name": "actual_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 실제 분포 - 강공). 양수면 번트가 낫다"
-     },
-     {
-      "name": "actual_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 실제 분포 - 강공)"
-     },
-     {
-      "name": "success_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 항상 성공 - 강공)"
-     },
-     {
-      "name": "success_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 항상 성공 - 강공)"
-     },
-     {
-      "name": "nofail_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 실패 제외 - 강공)"
-     },
-     {
-      "name": "nofail_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 실패 제외 - 강공)"
-     },
-     {
-      "name": "safe_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 전원 생존 - 강공)"
-     },
-     {
-      "name": "safe_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 전원 생존 - 강공)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "bunt-league-env-average",
-   "path": "bunt/league/data/bunt-league-env-average.csv",
-   "title": "번트 실험(실제 리그): 각 환경의 평균 타자 OPS에서의 값(그래프의 ◆). 0.05 간격 결과 사이를 직선으로 이었다",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "env",
-      "type": "string",
-      "description": "환경(리그) 이름: KBO 2025, MLB 2025"
-     },
-     {
-      "name": "ops",
-      "type": "number",
-      "description": "그 환경 평균 타자의 OPS"
-     },
-     {
-      "name": "swing_re",
-      "type": "number",
-      "description": "무사 1루 강공의 그 이닝 기대 득점"
-     },
-     {
-      "name": "swing_score",
-      "type": "number",
-      "description": "무사 1루 강공의 그 이닝 득점 확률(1점 이상)"
-     },
-     {
-      "name": "actual_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 실제 분포 - 강공). 양수면 번트가 낫다"
-     },
-     {
-      "name": "actual_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 실제 분포 - 강공)"
-     },
-     {
-      "name": "success_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 항상 성공 - 강공)"
-     },
-     {
-      "name": "success_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 항상 성공 - 강공)"
-     },
-     {
-      "name": "nofail_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 실패 제외 - 강공)"
-     },
-     {
-      "name": "nofail_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 실패 제외 - 강공)"
-     },
-     {
-      "name": "safe_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 전원 생존 - 강공)"
-     },
-     {
-      "name": "safe_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 전원 생존 - 강공)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "bunt-league-breakeven",
-   "path": "bunt/league/data/bunt-league-breakeven.csv",
-   "title": "번트 실험(실제 리그): 번트가 손해로 바뀌는 OPS. 0.05 간격 결과 사이를 직선으로 이었다",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "env",
-      "type": "string",
-      "description": "환경(리그) 이름: KBO 2025, MLB 2025"
-     },
-     {
-      "name": "env_runs9",
-      "type": "number",
-      "description": "그 환경 평균 타자 9명 타선의 9이닝 기대 득점"
-     },
-     {
-      "name": "env_ops",
-      "type": "number",
-      "description": "그 환경 평균 타자의 OPS"
-     },
-     {
-      "name": "actual_re",
-      "type": "number",
-      "description": "기대 득점 기준 번트가 손해로 바뀌는 OPS(번트 결과는 실제 분포)"
-     },
-     {
-      "name": "actual_score",
-      "type": "number",
-      "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 결과는 실제 분포)"
-     },
-     {
-      "name": "success_re",
-      "type": "number",
-      "description": "기대 득점 기준 번트가 손해로 바뀌는 OPS(번트 항상 성공)"
-     },
-     {
-      "name": "success_score",
-      "type": "number",
-      "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 항상 성공)"
-     },
-     {
-      "name": "nofail_re",
-      "type": "number",
-      "description": "기대 득점 기준 번트가 손해로 바뀌는 OPS(번트 실패 제외)"
-     },
-     {
-      "name": "nofail_score",
-      "type": "number",
-      "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 실패 제외)"
-     },
-     {
-      "name": "safe_re",
-      "type": "number",
-      "description": "기대 득점 기준 번트가 손해로 바뀌는 OPS(번트 전원 생존). 비어 있으면 계산한 OPS 범위에서 손해로 바뀌지 않는다"
-     },
-     {
-      "name": "safe_score",
-      "type": "number",
-      "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 전원 생존). 비어 있으면 계산한 OPS 범위에서 손해로 바뀌지 않는다"
-     }
-    ]
-   }
-  },
-  {
-   "name": "bunt-runs",
-   "path": "bunt/runs/data/bunt-runs.csv",
-   "title": "번트 실험(득점 환경): 현재 타자 생산성(OPS)별 강공과 번트의 기대 득점·득점 확률",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "env",
-      "type": "string",
-      "description": "환경 이름: 9이닝 1점 ~ 9이닝 10점(평균 타자 9명 타선의 9이닝 기대 득점)"
-     },
-     {
-      "name": "env_runs9",
-      "type": "number",
-      "description": "그 환경 평균 타자 9명 타선의 9이닝 기대 득점"
-     },
-     {
-      "name": "env_factor",
-      "type": "number",
-      "description": "KBO 2025 평균 타자의 볼넷·안타 비율에 곱해 그 환경을 만든 배수"
-     },
-     {
-      "name": "env_avg",
-      "type": "number",
-      "description": "그 환경 평균 타자의 타율"
-     },
-     {
-      "name": "env_obp",
-      "type": "number",
-      "description": "그 환경 평균 타자의 출루율"
-     },
-     {
-      "name": "env_ops",
-      "type": "number",
-      "description": "그 환경 평균 타자의 OPS"
-     },
-     {
-      "name": "k",
-      "type": "number",
-      "description": "현재 타자: KBO 2025 평균 타자의 볼넷·안타 비율에 곱한 배수"
-     },
-     {
-      "name": "avg",
-      "type": "number",
-      "description": "현재 타자의 타율"
-     },
-     {
-      "name": "obp",
-      "type": "number",
-      "description": "현재 타자의 출루율"
-     },
-     {
-      "name": "slg",
-      "type": "number",
-      "description": "현재 타자의 장타율"
-     },
-     {
-      "name": "ops",
-      "type": "number",
-      "description": "현재 타자의 OPS"
-     },
-     {
-      "name": "swing_re",
-      "type": "number",
-      "description": "무사 1루 강공의 그 이닝 기대 득점"
-     },
-     {
-      "name": "swing_score",
-      "type": "number",
-      "description": "무사 1루 강공의 그 이닝 득점 확률(1점 이상)"
-     },
-     {
-      "name": "success_re",
-      "type": "number",
-      "description": "번트가 항상 성공할 때(1사 2루) 기대 득점"
-     },
-     {
-      "name": "success_score",
-      "type": "number",
-      "description": "번트가 항상 성공할 때 득점 확률"
-     },
-     {
-      "name": "safe_re",
-      "type": "number",
-      "description": "번트를 대면 타자까지 항상 살 때(무사 1·2루) 기대 득점"
-     },
-     {
-      "name": "safe_score",
-      "type": "number",
-      "description": "번트를 대면 타자까지 항상 살 때 득점 확률"
-     },
-     {
-      "name": "nofail_re",
-      "type": "number",
-      "description": "번트 실패를 뺀 실제 번트 분포일 때 기대 득점"
-     },
-     {
-      "name": "nofail_score",
-      "type": "number",
-      "description": "번트 실패를 뺀 실제 번트 분포일 때 득점 확률"
-     },
-     {
-      "name": "actual_re",
-      "type": "number",
-      "description": "번트 결과가 MLB 실제 번트 분포일 때 기대 득점"
-     },
-     {
-      "name": "actual_score",
-      "type": "number",
-      "description": "번트 결과가 실제 분포일 때 득점 확률"
-     },
-     {
-      "name": "success_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 항상 성공 - 강공)"
-     },
-     {
-      "name": "success_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 항상 성공 - 강공)"
-     },
-     {
-      "name": "safe_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 전원 생존 - 강공)"
-     },
-     {
-      "name": "safe_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 전원 생존 - 강공)"
-     },
-     {
-      "name": "nofail_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 실패 제외 - 강공)"
-     },
-     {
-      "name": "nofail_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 실패 제외 - 강공)"
-     },
-     {
-      "name": "actual_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 실제 분포 - 강공). 양수면 번트가 낫다"
-     },
-     {
-      "name": "actual_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 실제 분포 - 강공)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "bunt-runs-fine",
-   "path": "bunt/runs/data/bunt-runs-fine.csv",
-   "title": "번트 실험(득점 환경): 같은 계산을 볼넷·안타 배수 0~2, 0.05 간격으로",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "env",
-      "type": "string",
-      "description": "환경 이름: 9이닝 1점 ~ 9이닝 10점(평균 타자 9명 타선의 9이닝 기대 득점)"
-     },
-     {
-      "name": "env_ops",
-      "type": "number",
-      "description": "그 환경 평균 타자의 OPS"
-     },
-     {
-      "name": "k",
-      "type": "number",
-      "description": "현재 타자: KBO 2025 평균 타자의 볼넷·안타 비율에 곱한 배수"
-     },
-     {
-      "name": "ops",
-      "type": "number",
-      "description": "현재 타자의 OPS"
-     },
-     {
-      "name": "swing_re",
-      "type": "number",
-      "description": "무사 1루 강공의 그 이닝 기대 득점"
-     },
-     {
-      "name": "swing_score",
-      "type": "number",
-      "description": "무사 1루 강공의 그 이닝 득점 확률(1점 이상)"
-     },
-     {
-      "name": "actual_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 실제 분포 - 강공). 양수면 번트가 낫다"
-     },
-     {
-      "name": "actual_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 실제 분포 - 강공)"
-     },
-     {
-      "name": "success_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 항상 성공 - 강공)"
-     },
-     {
-      "name": "success_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 항상 성공 - 강공)"
-     },
-     {
-      "name": "nofail_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 실패 제외 - 강공)"
-     },
-     {
-      "name": "nofail_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 실패 제외 - 강공)"
-     },
-     {
-      "name": "safe_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 전원 생존 - 강공)"
-     },
-     {
-      "name": "safe_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 전원 생존 - 강공)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "bunt-runs-env-average",
-   "path": "bunt/runs/data/bunt-runs-env-average.csv",
-   "title": "번트 실험(득점 환경): 각 환경의 평균 타자 OPS에서의 값(그래프의 ◆). 0.05 간격 결과 사이를 직선으로 이었다",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "env",
-      "type": "string",
-      "description": "환경 이름: 9이닝 1점 ~ 9이닝 10점(평균 타자 9명 타선의 9이닝 기대 득점)"
-     },
-     {
-      "name": "ops",
-      "type": "number",
-      "description": "그 환경 평균 타자의 OPS"
-     },
-     {
-      "name": "swing_re",
-      "type": "number",
-      "description": "무사 1루 강공의 그 이닝 기대 득점"
-     },
-     {
-      "name": "swing_score",
-      "type": "number",
-      "description": "무사 1루 강공의 그 이닝 득점 확률(1점 이상)"
-     },
-     {
-      "name": "actual_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 실제 분포 - 강공). 양수면 번트가 낫다"
-     },
-     {
-      "name": "actual_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 실제 분포 - 강공)"
-     },
-     {
-      "name": "success_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 항상 성공 - 강공)"
-     },
-     {
-      "name": "success_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 항상 성공 - 강공)"
-     },
-     {
-      "name": "nofail_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 실패 제외 - 강공)"
-     },
-     {
-      "name": "nofail_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 실패 제외 - 강공)"
-     },
-     {
-      "name": "safe_d_re",
-      "type": "number",
-      "description": "기대 득점 변화(번트 전원 생존 - 강공)"
-     },
-     {
-      "name": "safe_d_score",
-      "type": "number",
-      "description": "득점 확률 변화(번트 전원 생존 - 강공)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "bunt-runs-breakeven",
-   "path": "bunt/runs/data/bunt-runs-breakeven.csv",
-   "title": "번트 실험(득점 환경): 번트가 손해로 바뀌는 OPS. 0.05 간격 결과 사이를 직선으로 이었다",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "env",
-      "type": "string",
-      "description": "환경 이름: 9이닝 1점 ~ 9이닝 10점(평균 타자 9명 타선의 9이닝 기대 득점)"
-     },
-     {
-      "name": "env_runs9",
-      "type": "number",
-      "description": "그 환경 평균 타자 9명 타선의 9이닝 기대 득점"
-     },
-     {
-      "name": "env_ops",
-      "type": "number",
-      "description": "그 환경 평균 타자의 OPS"
-     },
-     {
-      "name": "actual_re",
-      "type": "number",
-      "description": "기대 득점 기준 번트가 손해로 바뀌는 OPS(번트 결과는 실제 분포)"
-     },
-     {
-      "name": "actual_score",
-      "type": "number",
-      "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 결과는 실제 분포)"
-     },
-     {
-      "name": "success_re",
-      "type": "number",
-      "description": "기대 득점 기준 번트가 손해로 바뀌는 OPS(번트 항상 성공)"
-     },
-     {
-      "name": "success_score",
-      "type": "number",
-      "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 항상 성공)"
-     },
-     {
-      "name": "nofail_re",
-      "type": "number",
-      "description": "기대 득점 기준 번트가 손해로 바뀌는 OPS(번트 실패 제외)"
-     },
-     {
-      "name": "nofail_score",
-      "type": "number",
-      "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 실패 제외)"
-     },
-     {
-      "name": "safe_re",
-      "type": "number",
-      "description": "기대 득점 기준 번트가 손해로 바뀌는 OPS(번트 전원 생존). 비어 있으면 계산한 OPS 범위에서 손해로 바뀌지 않는다"
-     },
-     {
-      "name": "safe_score",
-      "type": "number",
-      "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 전원 생존). 비어 있으면 계산한 OPS 범위에서 손해로 바뀌지 않는다"
-     }
-    ]
-   }
-  },
-  {
-   "name": "kbo-2025-lineup-dispersion",
-   "path": "lineup/players/2025/data/kbo-2025-lineup-dispersion.csv",
-   "title": "타순 실험: 구단별 선수 실력 분산과 최선 - 최악 차이",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "team",
-      "type": "string",
-      "description": "KBO 구단"
-     },
-     {
-      "name": "solo_mean",
-      "type": "number",
-      "description": "선수 실력 평균"
-     },
-     {
-      "name": "solo_sd",
-      "type": "number",
-      "description": "선수 실력 표준편차(모집단)"
-     },
-     {
-      "name": "solo_max",
-      "type": "number",
-      "description": "선수 실력 최고"
-     },
-     {
-      "name": "solo_min",
-      "type": "number",
-      "description": "선수 실력 최저"
-     },
-     {
-      "name": "obp_sd",
-      "type": "number",
-      "description": "출루율 표준편차"
-     },
-     {
-      "name": "slg_sd",
-      "type": "number",
-      "description": "장타율 표준편차"
-     },
-     {
-      "name": "entropy",
-      "type": "number",
-      "description": "실력 몫(합 1)의 섀넌 엔트로피(자연로그)"
-     },
-     {
-      "name": "effective_n",
-      "type": "number",
-      "description": "e^엔트로피(유효 선수 수)"
-     },
-     {
-      "name": "solo_cv",
-      "type": "number",
-      "description": "변동계수(표준편차 / 평균)"
-     },
-     {
-      "name": "diff_default",
-      "type": "number",
-      "description": "최선 - 최악(sit-val 기본 주루)"
-     },
-     {
-      "name": "diff_common",
-      "type": "number",
-      "description": "최선 - 최악(KBO 2025 리그 공통 주루)"
-     },
-     {
-      "name": "diff_player",
-      "type": "number",
-      "description": "최선 - 최악(선수별 주루)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "kbo-2025-lineup-extremes",
-   "path": "lineup/players/2025/data/kbo-2025-lineup-extremes.csv",
-   "title": "타순 실험: 구단별 최선·최악 타순(전수 계산, sit-val 기본 주루)",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "team",
-      "type": "string",
-      "description": "KBO 구단"
-     },
-     {
-      "name": "n",
-      "type": "integer",
-      "description": "계산한 타순 수"
-     },
-     {
-      "name": "base",
-      "type": "number",
-      "description": "타석 순 타순의 9이닝 기대 득점"
-     },
-     {
-      "name": "best",
-      "type": "number",
-      "description": "최선 타순의 9이닝 기대 득점"
-     },
-     {
-      "name": "best_order",
-      "type": "string",
-      "description": "최선 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
-     },
-     {
-      "name": "worst",
-      "type": "number",
-      "description": "최악 타순의 9이닝 기대 득점"
-     },
-     {
-      "name": "worst_order",
-      "type": "string",
-      "description": "최악 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
-     },
-     {
-      "name": "median",
-      "type": "number",
-      "description": "전체 타순 값의 중앙값"
-     },
-     {
-      "name": "app_best",
-      "type": "number",
-      "description": "sit-val v0.1.1 앱 타순 찾기(최선)의 값"
-     },
-     {
-      "name": "app_best_order",
-      "type": "string",
-      "description": "앱 최선 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
-     },
-     {
-      "name": "app_worst",
-      "type": "number",
-      "description": "앱 타순 찾기(최악)의 값"
-     },
-     {
-      "name": "app_worst_order",
-      "type": "string",
-      "description": "앱 최악 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
-     },
-     {
-      "name": "diff",
-      "type": "number",
-      "description": "최선 - 최악(경기당)"
-     },
-     {
-      "name": "diff_season",
-      "type": "number",
-      "description": "최선 - 최악 × 144경기"
-     },
-     {
-      "name": "app_best_gap",
-      "type": "number",
-      "description": "전수 최선 - 앱 최선"
-     },
-     {
-      "name": "app_worst_gap",
-      "type": "number",
-      "description": "앱 최악 - 전수 최악"
-     }
-    ]
-   }
-  },
-  {
-   "name": "kbo-2025-lineup-players",
-   "path": "data/kbo-2025-lineup-players.csv",
-   "title": "타순 실험의 선수: KBO 2025 구단마다 타석이 가장 많은 9명의 타석 결과 확률과 팀 내 순위",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "team",
-      "type": "string",
-      "description": "KBO 구단"
-     },
-     {
-      "name": "name",
-      "type": "string",
-      "description": "선수 이름"
-     },
-     {
-      "name": "player_id",
-      "type": "integer",
-      "description": "KBO 선수 번호"
-     },
-     {
-      "name": "pa_rank",
-      "type": "integer",
-      "description": "9명 안에서 타석 수가 많은 순위(같으면 선수 번호가 작은 선수가 앞)"
-     },
-     {
-      "name": "g_rank",
-      "type": "integer",
-      "description": "9명 안에서 출장 경기 수가 많은 순위(같으면 선수 번호가 작은 선수가 앞)"
-     },
-     {
-      "name": "ops_rank",
-      "type": "integer",
-      "description": "9명 안에서 OPS가 높은 순위"
-     },
-     {
-      "name": "obp_rank",
-      "type": "integer",
-      "description": "9명 안에서 출루율이 높은 순위"
-     },
-     {
-      "name": "slg_rank",
-      "type": "integer",
-      "description": "9명 안에서 장타율이 높은 순위"
-     },
-     {
-      "name": "bb",
-      "type": "number",
-      "description": "볼넷 + 몸에 맞는 공 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
-     },
-     {
-      "name": "1B",
-      "type": "number",
-      "description": "1루타 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
-     },
-     {
-      "name": "2B",
-      "type": "number",
-      "description": "2루타 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
-     },
-     {
-      "name": "3B",
-      "type": "number",
-      "description": "3루타 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
-     },
-     {
-      "name": "hr",
-      "type": "number",
-      "description": "홈런 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
-     },
-     {
-      "name": "so",
-      "type": "number",
-      "description": "삼진 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
-     },
-     {
-      "name": "go",
-      "type": "number",
-      "description": "땅볼 아웃(인플레이 아웃의 절반) 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
-     },
-     {
-      "name": "fo",
-      "type": "number",
-      "description": "뜬공 아웃(인플레이 아웃의 절반) 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "kbo-2025-lineup-rank",
-   "path": "lineup/players/2025/data/kbo-2025-lineup-rank.csv",
-   "title": "타순 실험: 최선·최악 타순의 자리별 선수와 팀 내 생산성 순위",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "team",
-      "type": "string",
-      "description": "KBO 구단"
-     },
-     {
-      "name": "kind",
-      "type": "string",
-      "description": "best(최선) 또는 worst(최악)"
-     },
-     {
-      "name": "slot",
-      "type": "integer",
-      "description": "타순 자리(1~9)"
-     },
-     {
-      "name": "name",
-      "type": "string",
-      "description": "선수 이름"
-     },
-     {
-      "name": "rank",
-      "type": "integer",
-      "description": "팀 내 생산성 순위(1위가 가장 높음, sit-val 기본 주루)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "kbo-2025-lineup-runner",
-   "path": "lineup/players/2025/data/kbo-2025-lineup-runner.csv",
-   "title": "타순 실험(선수별 주루): 리그 공통·선수별 주루의 최선·최악 타순",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "team",
-      "type": "string",
-      "description": "KBO 구단"
-     },
-     {
-      "name": "common_best",
-      "type": "number",
-      "description": "리그 공통 주루 최선 타순의 값"
-     },
-     {
-      "name": "common_best_order",
-      "type": "string",
-      "description": "리그 공통 주루 최선 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
-     },
-     {
-      "name": "common_best_under_player",
-      "type": "number",
-      "description": "그 타순을 선수별 주루로 계산한 값"
-     },
-     {
-      "name": "player_best_sec",
-      "type": "number",
-      "description": "선수별 주루 최선 탐색 시간(초)"
-     },
-     {
-      "name": "player_best",
-      "type": "number",
-      "description": "선수별 주루 최선 타순의 값"
-     },
-     {
-      "name": "player_best_order",
-      "type": "string",
-      "description": "선수별 주루 최선 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
-     },
-     {
-      "name": "player_best_swap_gain",
-      "type": "number",
-      "description": "찾은 최선 타순에서 두 타자를 맞바꿔 얻는 최대 이득(0 이하면 통과)"
-     },
-     {
-      "name": "old_best",
-      "type": "number",
-      "description": "이전 탐색(v0.1.1) 최선의 값"
-     },
-     {
-      "name": "old_best_order",
-      "type": "string",
-      "description": "이전 탐색 최선 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
-     },
-     {
-      "name": "common_worst",
-      "type": "number",
-      "description": "리그 공통 주루 최악 타순의 값"
-     },
-     {
-      "name": "common_worst_order",
-      "type": "string",
-      "description": "리그 공통 주루 최악 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
-     },
-     {
-      "name": "common_worst_under_player",
-      "type": "number",
-      "description": "그 타순을 선수별 주루로 계산한 값"
-     },
-     {
-      "name": "player_worst_sec",
-      "type": "number",
-      "description": "선수별 주루 최악 탐색 시간(초)"
-     },
-     {
-      "name": "player_worst",
-      "type": "number",
-      "description": "선수별 주루 최악 타순의 값"
-     },
-     {
-      "name": "player_worst_order",
-      "type": "string",
-      "description": "선수별 주루 최악 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
-     },
-     {
-      "name": "player_worst_swap_gain",
-      "type": "number",
-      "description": "찾은 최악 타순에서 두 타자를 맞바꿔 더 나빠지는 최대 폭(0 이하면 통과)"
-     },
-     {
-      "name": "old_worst",
-      "type": "number",
-      "description": "이전 탐색 최악의 값"
-     },
-     {
-      "name": "old_worst_order",
-      "type": "string",
-      "description": "이전 탐색 최악 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
-     },
-     {
-      "name": "base_player",
-      "type": "number",
-      "description": "타석 순 타순의 값(선수별 주루)"
-     },
-     {
-      "name": "base_common",
-      "type": "number",
-      "description": "타석 순 타순의 값(리그 공통 주루)"
-     },
-     {
-      "name": "common_diff",
-      "type": "number",
-      "description": "최선 - 최악(리그 공통 주루)"
-     },
-     {
-      "name": "player_diff",
-      "type": "number",
-      "description": "최선 - 최악(선수별 주루)"
-     },
-     {
-      "name": "player_diff_season",
-      "type": "number",
-      "description": "선수별 주루 차이 × 144경기"
-     },
-     {
-      "name": "old_best_gap",
-      "type": "number",
-      "description": "선수별 최선 - 이전 탐색 최선"
-     },
-     {
-      "name": "old_worst_gap",
-      "type": "number",
-      "description": "이전 탐색 최악 - 선수별 최악"
-     },
-     {
-      "name": "common_best_loss",
-      "type": "number",
-      "description": "선수별 최선 - 리그 공통 최선 타순을 선수별 주루로 계산한 값"
-     }
-    ]
-   }
-  },
-  {
-   "name": "kbo-2025-lineup-scale-league-rank",
-   "path": "lineup/players/2025/data/kbo-2025-lineup-scale-league-rank.csv",
-   "title": "타순 실험(리그 환경 기준 생산성 배율, 10개 구단): 구단·배율·타순 자리별 선수와 순위",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "team",
-      "type": "string",
-      "description": "KBO 구단"
-     },
-     {
-      "name": "k",
-      "type": "number",
-      "description": "생산성 배율"
-     },
-     {
-      "name": "kind",
-      "type": "string",
-      "description": "best(최선) 또는 worst(최악)"
-     },
-     {
-      "name": "slot",
-      "type": "integer",
-      "description": "타순 자리(1~9)"
-     },
-     {
-      "name": "name",
-      "type": "string",
-      "description": "선수 이름"
-     },
-     {
-      "name": "rank",
-      "type": "integer",
-      "description": "그 배율에서의 팀 내 생산성 순위"
-     }
-    ]
-   }
-  },
-  {
-   "name": "kbo-2025-lineup-scale-league",
-   "path": "lineup/players/2025/data/kbo-2025-lineup-scale-league.csv",
-   "title": "타순 실험(리그 환경 기준 생산성 배율, 10개 구단): 구단·배율별 최선·최악 타순",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "team",
-      "type": "string",
-      "description": "KBO 구단"
-     },
-     {
-      "name": "k",
-      "type": "number",
-      "description": "생산성 배율(출루 대 아웃의 비에 곱함). 1이 기준"
-     },
-     {
-      "name": "c",
-      "type": "number",
-      "description": "리그 평균 수준으로 맞추려고 출루 대 아웃의 비에 곱한 값"
-     },
-     {
-      "name": "base",
-      "type": "number",
-      "description": "타석 순 타순의 9이닝 기대 득점"
-     },
-     {
-      "name": "best",
-      "type": "number",
-      "description": "최선 타순의 9이닝 기대 득점"
-     },
-     {
-      "name": "worst",
-      "type": "number",
-      "description": "최악 타순의 9이닝 기대 득점"
-     },
-     {
-      "name": "diff",
-      "type": "number",
-      "description": "최선 - 최악"
-     },
-     {
-      "name": "median",
-      "type": "number",
-      "description": "타순 362,880가지 값의 중앙값"
-     },
-     {
-      "name": "best_same",
-      "type": "boolean",
-      "description": "최선 타순이 그 구단 ×1과 같은가"
-     },
-     {
-      "name": "x1_best_loss",
-      "type": "number",
-      "description": "이 배율의 최선 - ×1 최선 타순의 값"
-     },
-     {
-      "name": "worst_same",
-      "type": "boolean",
-      "description": "최악 타순이 그 구단 ×1과 같은가"
-     },
-     {
-      "name": "x1_worst_gap",
-      "type": "number",
-      "description": "×1 최악 타순의 값 - 이 배율의 최악"
-     },
-     {
-      "name": "best_order",
-      "type": "string",
-      "description": "최선 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
-     },
-     {
-      "name": "best_ranks",
-      "type": "string",
-      "description": "최선 같은 타순의 팀 내 생산성 순위(1번부터, \" / \"로 이음)"
-     },
-     {
-      "name": "worst_order",
-      "type": "string",
-      "description": "최악 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
-     },
-     {
-      "name": "worst_ranks",
-      "type": "string",
-      "description": "최악 같은 타순의 팀 내 생산성 순위(1번부터, \" / \"로 이음)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "kbo-2025-player-solo-default",
-   "path": "lineup/players/2025/data/kbo-2025-player-solo-default.csv",
-   "title": "선수 실력(sit-val 기본 주루)",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "team",
-      "type": "string",
-      "description": "KBO 구단"
-     },
-     {
-      "name": "name",
-      "type": "string",
-      "description": "선수 이름"
-     },
-     {
-      "name": "solo",
-      "type": "number",
-      "description": "그 선수 9명으로만 짠 타선의 9이닝 기대 득점"
-     },
-     {
-      "name": "rank",
-      "type": "integer",
-      "description": "팀 내 순위"
-     }
-    ]
-   }
-  },
-  {
-   "name": "kbo-2025-player-solo-re",
-   "path": "lineup/players/2025/data/kbo-2025-player-solo-re.csv",
-   "title": "선수 실력(KBO 2025 리그 공통 주루)",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "team",
-      "type": "string",
-      "description": "KBO 구단"
-     },
-     {
-      "name": "name",
-      "type": "string",
-      "description": "선수 이름"
-     },
-     {
-      "name": "player_id",
-      "type": "integer",
-      "description": "KBO 선수 번호"
-     },
-     {
-      "name": "solo",
-      "type": "number",
-      "description": "그 선수 9명으로만 짠 타선의 9이닝 기대 득점"
-     }
-    ]
-   }
-  },
-  {
-   "name": "kbo-2025-runner-players",
-   "path": "lineup/players/2025/data/kbo-2025-runner-players.csv",
-   "title": "선수별 주루값(KBO 2025 문자중계, 리그 값으로 축소 추정)",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "team",
-      "type": "string",
-      "description": "KBO 구단"
-     },
-     {
-      "name": "name",
-      "type": "string",
-      "description": "선수 이름"
-     },
-     {
-      "name": "player_id",
-      "type": "number",
-      "description": "KBO 선수 번호"
-     },
-     {
-      "name": "n_s1",
-      "type": "integer",
-      "description": "1루 주자 도루 기회(다음 루가 빈 타석)"
-     },
-     {
-      "name": "n_s2",
-      "type": "integer",
-      "description": "2루 주자 도루 기회"
-     },
-     {
-      "name": "n_1B_r2",
-      "type": "integer",
-      "description": "단타 때 2루 주자였던 횟수"
-     },
-     {
-      "name": "n_1B_r1",
-      "type": "integer",
-      "description": "단타 때 1루 주자였던 횟수(2루가 빈 경우)"
-     },
-     {
-      "name": "n_2B_r1",
-      "type": "integer",
-      "description": "2루타 때 1루 주자였던 횟수"
-     },
-     {
-      "name": "n_fo_r3",
-      "type": "integer",
-      "description": "2사 전 뜬공 아웃 때 3루 주자였던 횟수"
-     },
-     {
-      "name": "c_s_r1_r2_safe",
-      "type": "integer",
-      "description": "횟수: 1루 주자 2루 도루 성공률(타석당)"
-     },
-     {
-      "name": "c_s_r1_r2_out",
-      "type": "integer",
-      "description": "횟수: 1루 주자 2루 도루 실패율"
-     },
-     {
-      "name": "c_s_r2_r3_safe",
-      "type": "integer",
-      "description": "횟수: 2루 주자 3루 도루 성공률"
-     },
-     {
-      "name": "c_s_r2_r3_out",
-      "type": "integer",
-      "description": "횟수: 2루 주자 3루 도루 실패율"
-     },
-     {
-      "name": "c_1B_r2_home_safe",
-      "type": "integer",
-      "description": "횟수: 단타 때 2루 주자 홈인"
-     },
-     {
-      "name": "c_1B_r2_home_out",
-      "type": "integer",
-      "description": "횟수: 단타 때 2루 주자 홈 아웃"
-     },
-     {
-      "name": "c_1B_r2_r3_safe",
-      "type": "integer",
-      "description": "횟수: 단타 때 2루 주자 3루 진루·잔류"
-     },
-     {
-      "name": "c_1B_r1_r3_safe",
-      "type": "integer",
-      "description": "횟수: 단타 때 1루 주자 3루(홈 포함) 진루"
-     },
-     {
-      "name": "c_1B_r1_r3_out",
-      "type": "integer",
-      "description": "횟수: 단타 때 1루 주자 아웃"
-     },
-     {
-      "name": "c_1B_r1_r2_safe",
-      "type": "integer",
-      "description": "횟수: 단타 때 1루 주자 2루"
-     },
-     {
-      "name": "c_2B_r1_home_safe",
-      "type": "integer",
-      "description": "횟수: 2루타 때 1루 주자 홈인"
-     },
-     {
-      "name": "c_2B_r1_home_out",
-      "type": "integer",
-      "description": "횟수: 2루타 때 1루 주자 아웃"
-     },
-     {
-      "name": "c_2B_r1_r3_safe",
-      "type": "integer",
-      "description": "횟수: 2루타 때 1루 주자 그 밖"
-     },
-     {
-      "name": "c_fo_r3_home_safe",
-      "type": "integer",
-      "description": "횟수: 뜬공 때 3루 주자 홈인"
-     },
-     {
-      "name": "c_fo_r3_home_out",
-      "type": "integer",
-      "description": "횟수: 뜬공 때 3루 주자 아웃"
-     },
-     {
-      "name": "c_fo_r3_r3_safe",
-      "type": "integer",
-      "description": "횟수: 뜬공 때 3루 주자 잔류"
-     },
-     {
-      "name": "s_r1_r2_safe",
-      "type": "number",
-      "description": "축소 추정 비율: 1루 주자 2루 도루 성공률(타석당). (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
-     },
-     {
-      "name": "s_r1_r2_out",
-      "type": "number",
-      "description": "축소 추정 비율: 1루 주자 2루 도루 실패율. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
-     },
-     {
-      "name": "s_r2_r3_safe",
-      "type": "number",
-      "description": "축소 추정 비율: 2루 주자 3루 도루 성공률. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
-     },
-     {
-      "name": "s_r2_r3_out",
-      "type": "number",
-      "description": "축소 추정 비율: 2루 주자 3루 도루 실패율. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
-     },
-     {
-      "name": "1B_r2_home_safe",
-      "type": "number",
-      "description": "축소 추정 비율: 단타 때 2루 주자 홈인. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
-     },
-     {
-      "name": "1B_r2_home_out",
-      "type": "number",
-      "description": "축소 추정 비율: 단타 때 2루 주자 홈 아웃. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
-     },
-     {
-      "name": "1B_r2_r3_safe",
-      "type": "number",
-      "description": "축소 추정 비율: 단타 때 2루 주자 3루 진루·잔류. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
-     },
-     {
-      "name": "1B_r1_r3_safe",
-      "type": "number",
-      "description": "축소 추정 비율: 단타 때 1루 주자 3루(홈 포함) 진루. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
-     },
-     {
-      "name": "1B_r1_r3_out",
-      "type": "number",
-      "description": "축소 추정 비율: 단타 때 1루 주자 아웃. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
-     },
-     {
-      "name": "1B_r1_r2_safe",
-      "type": "number",
-      "description": "축소 추정 비율: 단타 때 1루 주자 2루. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
-     },
-     {
-      "name": "2B_r1_home_safe",
-      "type": "number",
-      "description": "축소 추정 비율: 2루타 때 1루 주자 홈인. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
-     },
-     {
-      "name": "2B_r1_home_out",
-      "type": "number",
-      "description": "축소 추정 비율: 2루타 때 1루 주자 아웃. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
-     },
-     {
-      "name": "2B_r1_r3_safe",
-      "type": "number",
-      "description": "축소 추정 비율: 2루타 때 1루 주자 그 밖. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
-     },
-     {
-      "name": "fo_r3_home_safe",
-      "type": "number",
-      "description": "축소 추정 비율: 뜬공 때 3루 주자 홈인. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
-     },
-     {
-      "name": "fo_r3_home_out",
-      "type": "number",
-      "description": "축소 추정 비율: 뜬공 때 3루 주자 아웃. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
-     },
-     {
-      "name": "fo_r3_r3_safe",
-      "type": "number",
-      "description": "축소 추정 비율: 뜬공 때 3루 주자 잔류. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "kbo-2025-league-average",
-   "path": "data/kbo-2025-league-average.csv",
-   "title": "KBO 2025 리그 평균 타자의 타석 결과 확률",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "bb",
-      "type": "number",
-      "description": "볼넷 + 몸에 맞는 공 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
-     },
-     {
-      "name": "1B",
-      "type": "number",
-      "description": "1루타 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
-     },
-     {
-      "name": "2B",
-      "type": "number",
-      "description": "2루타 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
-     },
-     {
-      "name": "3B",
-      "type": "number",
-      "description": "3루타 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
-     },
-     {
-      "name": "hr",
-      "type": "number",
-      "description": "홈런 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
-     },
-     {
-      "name": "so",
-      "type": "number",
-      "description": "삼진 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
-     },
-     {
-      "name": "go",
-      "type": "number",
-      "description": "땅볼 아웃(인플레이 아웃의 절반) 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
-     },
-     {
-      "name": "fo",
-      "type": "number",
-      "description": "뜬공 아웃(인플레이 아웃의 절반) 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "mlb-bunt-outcomes-2015-2026",
-   "path": "data/mlb-bunt-outcomes-2015-2026.csv",
-   "title": "MLB 2015~2026 1~8회 무사 1루 번트 타구의 결과 상태 분포(Retrosheet)",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "outs",
-      "type": "integer",
-      "description": "번트 뒤 아웃 수"
-     },
-     {
-      "name": "runner_1b",
-      "type": "integer",
-      "description": "번트 뒤 1루 주자(1 있음)"
-     },
-     {
-      "name": "runner_2b",
-      "type": "integer",
-      "description": "번트 뒤 2루 주자"
-     },
-     {
-      "name": "runner_3b",
-      "type": "integer",
-      "description": "번트 뒤 3루 주자"
-     },
-     {
-      "name": "runs",
-      "type": "integer",
-      "description": "번트 플레이 중 득점"
-     },
-     {
-      "name": "share",
-      "type": "number",
-      "description": "비율"
-     },
-     {
-      "name": "n",
-      "type": "integer",
-      "description": "번트 수"
-     }
-    ]
-   }
-  },
-  {
-   "name": "mlb-re24-actual-vs-sitval-2024-2025",
-   "path": "appendix/data/mlb-re24-actual-vs-sitval-2024-2025.csv",
-   "title": "MLB 2024·2025 상태별 실제 기대 득점과 sit-val 값",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "season",
-      "type": "integer",
-      "description": "시즌"
-     },
-     {
-      "name": "outs",
-      "type": "integer",
-      "description": "아웃 수"
-     },
-     {
-      "name": "runner_1b",
-      "type": "integer",
-      "description": "1루 주자"
-     },
-     {
-      "name": "runner_2b",
-      "type": "integer",
-      "description": "2루 주자"
-     },
-     {
-      "name": "runner_3b",
-      "type": "integer",
-      "description": "3루 주자"
-     },
-     {
-      "name": "actual_re",
-      "type": "number",
-      "description": "실제 그 이닝 남은 득점 평균(Retrosheet)"
-     },
-     {
-      "name": "sitval_default",
-      "type": "number",
-      "description": "sit-val(기본 주루) 기대 득점"
-     },
-     {
-      "name": "pa",
-      "type": "integer",
-      "description": "그 상태의 타석 수"
-     }
-    ]
-   }
-  },
-  {
-   "name": "samsung-2025-lineup-scale-league",
-   "path": "lineup/players/2025/data/samsung-2025-lineup-scale-league.csv",
-   "title": "타순 실험(리그 환경 기준 생산성 배율): 삼성 2025. ×1은 리그 평균 수준",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "k",
-      "type": "number",
-      "description": "생산성 배율(출루 대 아웃의 비에 곱함). 1이 기준"
-     },
-     {
-      "name": "base",
-      "type": "number",
-      "description": "타석 순 타순의 9이닝 기대 득점"
-     },
-     {
-      "name": "best",
-      "type": "number",
-      "description": "최선 타순의 9이닝 기대 득점"
-     },
-     {
-      "name": "worst",
-      "type": "number",
-      "description": "최악 타순의 9이닝 기대 득점"
-     },
-     {
-      "name": "diff",
-      "type": "number",
-      "description": "최선 - 최악"
-     },
-     {
-      "name": "median",
-      "type": "number",
-      "description": "타순 362,880가지 값의 중앙값"
-     },
-     {
-      "name": "x1_best_value",
-      "type": "number",
-      "description": "×1의 최선 타순을 이 배율에 쓴 값"
-     },
-     {
-      "name": "x1_best_loss",
-      "type": "number",
-      "description": "이 배율의 최선 - ×1 최선 타순의 값"
-     },
-     {
-      "name": "x1_worst_value",
-      "type": "number",
-      "description": "×1의 최악 타순을 이 배율에 쓴 값"
-     },
-     {
-      "name": "x1_worst_gap",
-      "type": "number",
-      "description": "×1 최악 타순의 값 - 이 배율의 최악"
-     },
-     {
-      "name": "best_order",
-      "type": "string",
-      "description": "최선 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
-     },
-     {
-      "name": "best_ranks",
-      "type": "string",
-      "description": "최선 같은 타순의 팀 내 생산성 순위(1번부터, \" / \"로 이음)"
-     },
-     {
-      "name": "worst_order",
-      "type": "string",
-      "description": "최악 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
-     },
-     {
-      "name": "worst_ranks",
-      "type": "string",
-      "description": "최악 같은 타순의 팀 내 생산성 순위(1번부터, \" / \"로 이음)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "samsung-2025-lineup-scale-players-league",
-   "path": "lineup/players/2025/data/samsung-2025-lineup-scale-players-league.csv",
-   "title": "타순 실험(리그 환경 기준 생산성 배율): 배율별 선수 능력과 순위",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "k",
-      "type": "number",
-      "description": "생산성 배율"
-     },
-     {
-      "name": "name",
-      "type": "string",
-      "description": "선수 이름"
-     },
-     {
-      "name": "obp",
-      "type": "number",
-      "description": "이 배율에서의 출루율"
-     },
-     {
-      "name": "slg",
-      "type": "number",
-      "description": "이 배율에서의 장타율"
-     },
-     {
-      "name": "solo",
-      "type": "number",
-      "description": "선수 실력: 그 선수 9명 타선의 9이닝 기대 득점(sit-val 기본 주루)"
-     },
-     {
-      "name": "rank",
-      "type": "integer",
-      "description": "팀 내 생산성 순위(1위가 가장 높음)"
-     },
-     {
-      "name": "ops",
-      "type": "number",
-      "description": "이 배율에서의 OPS"
-     }
-    ]
-   }
-  },
-  {
-   "name": "samsung-2025-lineup-scale-players",
-   "path": "lineup/players/2025/data/samsung-2025-lineup-scale-players.csv",
-   "title": "타순 실험(생산성 배율): 배율별 선수 능력과 순위",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "k",
-      "type": "number",
-      "description": "생산성 배율"
-     },
-     {
-      "name": "name",
-      "type": "string",
-      "description": "선수 이름"
-     },
-     {
-      "name": "obp",
-      "type": "number",
-      "description": "이 배율에서의 출루율"
-     },
-     {
-      "name": "slg",
-      "type": "number",
-      "description": "이 배율에서의 장타율"
-     },
-     {
-      "name": "solo",
-      "type": "number",
-      "description": "선수 실력: 그 선수 9명 타선의 9이닝 기대 득점(sit-val 기본 주루)"
-     },
-     {
-      "name": "rank",
-      "type": "integer",
-      "description": "팀 내 생산성 순위(1위가 가장 높음)"
-     },
-     {
-      "name": "ops",
-      "type": "number",
-      "description": "이 배율에서의 OPS"
-     }
-    ]
-   }
-  },
-  {
-   "name": "samsung-2025-lineup-scale",
-   "path": "lineup/players/2025/data/samsung-2025-lineup-scale.csv",
-   "title": "타순 실험(생산성 배율): 삼성 2025 배율별 최선·최악 타순. ×1은 실제 기록",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "k",
-      "type": "number",
-      "description": "생산성 배율(출루 대 아웃의 비에 곱함). 1이 기준"
-     },
-     {
-      "name": "base",
-      "type": "number",
-      "description": "타석 순 타순의 9이닝 기대 득점"
-     },
-     {
-      "name": "best",
-      "type": "number",
-      "description": "최선 타순의 9이닝 기대 득점"
-     },
-     {
-      "name": "worst",
-      "type": "number",
-      "description": "최악 타순의 9이닝 기대 득점"
-     },
-     {
-      "name": "diff",
-      "type": "number",
-      "description": "최선 - 최악"
-     },
-     {
-      "name": "median",
-      "type": "number",
-      "description": "타순 362,880가지 값의 중앙값"
-     },
-     {
-      "name": "x1_best_value",
-      "type": "number",
-      "description": "×1의 최선 타순을 이 배율에 쓴 값"
-     },
-     {
-      "name": "x1_best_loss",
-      "type": "number",
-      "description": "이 배율의 최선 - ×1 최선 타순의 값"
-     },
-     {
-      "name": "x1_worst_value",
-      "type": "number",
-      "description": "×1의 최악 타순을 이 배율에 쓴 값"
-     },
-     {
-      "name": "x1_worst_gap",
-      "type": "number",
-      "description": "×1 최악 타순의 값 - 이 배율의 최악"
-     },
-     {
-      "name": "best_order",
-      "type": "string",
-      "description": "최선 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
-     },
-     {
-      "name": "best_ranks",
-      "type": "string",
-      "description": "최선 같은 타순의 팀 내 생산성 순위(1번부터, \" / \"로 이음)"
-     },
-     {
-      "name": "worst_order",
-      "type": "string",
-      "description": "최악 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
-     },
-     {
-      "name": "worst_ranks",
-      "type": "string",
-      "description": "최악 같은 타순의 팀 내 생산성 순위(1번부터, \" / \"로 이음)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "sensitivity-bunt",
-   "path": "bunt/uncertainty/data/sensitivity-bunt.csv",
-   "title": "민감도: 주루와 땅볼 비중을 바꿨을 때 번트 손익이 바뀌는 OPS",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "variant",
-      "type": "string",
-      "description": "조건"
-     },
-     {
-      "name": "env",
-      "type": "string",
-      "description": "환경 이름: KBO 2025, MLB 2025, 9이닝 1점 ~ 9이닝 10점"
-     },
-     {
-      "name": "breakeven_re",
-      "type": "number",
-      "description": "기대 득점 기준 손익이 바뀌는 OPS"
-     },
-     {
-      "name": "breakeven_score",
-      "type": "number",
-      "description": "득점 확률 기준 손익이 바뀌는 OPS"
-     }
-    ]
-   }
-  },
-  {
-   "name": "uncertainty-bunt-breakeven",
-   "path": "bunt/uncertainty/data/uncertainty-bunt-breakeven.csv",
-   "title": "불확실성: 번트 손익이 바뀌는 OPS의 95% 구간",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "env",
-      "type": "string",
-      "description": "환경 이름: KBO 2025, MLB 2025, 9이닝 1점 ~ 9이닝 10점"
-     },
-     {
-      "name": "measure",
-      "type": "string",
-      "description": "re(기대 득점) 또는 score(득점 확률)"
-     },
-     {
-      "name": "breakeven_ops",
-      "type": "number",
-      "description": "번트 이득이 손해로 바뀌는 OPS(0.05 간격 사이 직선)"
-     },
-     {
-      "name": "lo",
-      "type": "number",
-      "description": "95% 구간 아래"
-     },
-     {
-      "name": "hi",
-      "type": "number",
-      "description": "95% 구간 위"
-     }
-    ]
-   }
-  },
-  {
-   "name": "uncertainty-bunt",
-   "path": "bunt/uncertainty/data/uncertainty-bunt.csv",
-   "title": "불확실성: 번트 손익의 95% 구간(번트 결과 분포 3,671개를 5,000번 다시 뽑음)",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "env",
-      "type": "string",
-      "description": "환경 이름: KBO 2025, MLB 2025, 9이닝 1점 ~ 9이닝 10점"
-     },
-     {
-      "name": "k",
-      "type": "number",
-      "description": "현재 타자: KBO 2025 평균 타자의 볼넷·안타 비율에 곱한 배수"
-     },
-     {
-      "name": "ops",
-      "type": "number",
-      "description": "현재 타자의 OPS"
-     },
-     {
-      "name": "d_re",
-      "type": "number",
-      "description": "기대 득점 변화(실제 분포)"
-     },
-     {
-      "name": "d_re_lo",
-      "type": "number",
-      "description": "95% 구간 아래"
-     },
-     {
-      "name": "d_re_hi",
-      "type": "number",
-      "description": "95% 구간 위"
-     },
-     {
-      "name": "d_score",
-      "type": "number",
-      "description": "득점 확률 변화(실제 분포)"
-     },
-     {
-      "name": "d_score_lo",
-      "type": "number",
-      "description": "95% 구간 아래"
-     },
-     {
-      "name": "d_score_hi",
-      "type": "number",
-      "description": "95% 구간 위"
-     }
-    ]
-   }
-  },
-  {
-   "name": "uncertainty-dispersion-corr",
-   "path": "lineup/players/2025/data/uncertainty-dispersion-corr.csv",
-   "title": "불확실성: 선수 실력 분산 지표와 타순 차이의 상관(구단 10개)",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "x",
-      "type": "string",
-      "description": "분산 지표"
-     },
-     {
-      "name": "y",
-      "type": "string",
-      "description": "타순 차이"
-     },
-     {
-      "name": "method",
-      "type": "string",
-      "description": "pearson 또는 spearman"
-     },
-     {
-      "name": "r",
-      "type": "number",
-      "description": "상관계수"
-     },
-     {
-      "name": "lo",
-      "type": "number",
-      "description": "부트스트랩 95% 구간 아래(구단 복원추출 5,000번)"
-     },
-     {
-      "name": "hi",
-      "type": "number",
-      "description": "95% 구간 위"
-     },
-     {
-      "name": "p",
-      "type": "number",
-      "description": "양측 순열 검정 p값(20,000번)"
-     },
-     {
-      "name": "n",
-      "type": "integer",
-      "description": "구단 수"
-     },
-     {
-      "name": "p_holm",
-      "type": "number",
-      "description": "Holm 보정 p값(이 표의 16번 비교)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "uncertainty-lineup-gap",
-   "path": "lineup/players/2025/data/uncertainty-lineup-gap.csv",
-   "title": "불확실성: 최선·최악 타순 차이의 95% 구간(선수 타석 결과를 구단마다 500번 다시 뽑음)",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "team",
-      "type": "string",
-      "description": "KBO 구단"
-     },
-     {
-      "name": "diff",
-      "type": "number",
-      "description": "최선 - 최악(타순 실험)"
-     },
-     {
-      "name": "lo",
-      "type": "number",
-      "description": "95% 구간 아래"
-     },
-     {
-      "name": "hi",
-      "type": "number",
-      "description": "95% 구간 위"
-     },
-     {
-      "name": "share_positive",
-      "type": "number",
-      "description": "다시 뽑은 표본에서 최선 타순이 최악 타순보다 나은 비율"
-     },
-     {
-      "name": "n_boot",
-      "type": "integer",
-      "description": "다시 뽑은 횟수"
-     }
-    ]
-   }
-  },
-  {
-   "name": "kbo-2025-runner-league",
-   "path": "lineup/players/2025/data/kbo-2025-runner-league.json",
-   "title": "KBO 2025 리그 공통 주루값(sit-val RunnerStats 형식)",
-   "format": "json",
-   "encoding": "utf-8"
-  },
-  {
-   "name": "sitval-input-mlb-2024",
-   "path": "data/sitval-input-mlb-2024.json",
-   "title": "MLB 2024 리그 타격 합계와 주루(sit-val 입력 형식)",
-   "format": "json",
-   "encoding": "utf-8"
-  },
-  {
-   "name": "sitval-input-mlb-2025",
-   "path": "data/sitval-input-mlb-2025.json",
-   "title": "MLB 2025 리그 타격 합계와 주루(sit-val 입력 형식)",
-   "format": "json",
-   "encoding": "utf-8"
-  },
-  {
-   "name": "lineup-benchmarks",
-   "path": "lineup/players/2025/data/lineup-benchmarks.csv",
-   "title": "타순 실험(득점 분포): 비교 타순의 9이닝 기대 득점과 전체 분포 안의 위치",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "team",
-      "type": "string",
-      "description": "KBO 구단"
-     },
-     {
-      "name": "scenario",
-      "type": "string",
-      "description": "계산 조건(default-runner: 모든 선수에게 sit-val 기본 주루)"
-     },
-     {
-      "name": "rule",
-      "type": "string",
-      "description": "타순을 정한 규칙(pa: 타석수순, games: 경기수순(출장 경기 내림차순), ops·obp·slg: 그 값 내림차순, best: 최선, worst: 최악, mean: 전체 순열의 평균)"
-     },
-     {
-      "name": "re9",
-      "type": "number",
-      "description": "9이닝 기대 득점"
-     },
-     {
-      "name": "loss",
-      "type": "number",
-      "description": "최선 대비 손실(최선 - 이 타순, 9이닝당 점)"
-     },
-     {
-      "name": "loss_season",
-      "type": "number",
-      "description": "최선 대비 손실 × 144경기"
-     },
-     {
-      "name": "gain_vs_mean",
-      "type": "number",
-      "description": "이 타순 - 전체 평균(9이닝당 점)"
-     },
-     {
-      "name": "percentile",
-      "type": "number",
-      "description": "중간순위 백분위: 100 × (더 낮은 타순 수 + 0.5 × 동률 수) / 362,880"
-     },
-     {
-      "name": "range_position",
-      "type": "number",
-      "description": "범위 내 위치: 100 × (이 타순 - 최악) / (최선 - 최악)"
-     },
-     {
-      "name": "order",
-      "type": "string",
-      "description": "1번부터 9번까지 선수 이름을 \" / \"로 이음(mean은 빈칸)"
-     },
-     {
-      "name": "order_ids",
-      "type": "string",
-      "description": "1번부터 9번까지 선수 ID를 \" / \"로 이음(mean은 빈칸)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "lineup-distribution",
-   "path": "lineup/players/2025/data/lineup-distribution.csv",
-   "title": "타순 실험(득점 분포): 구단별 362,880개 타순 값의 분포 요약",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "team",
-      "type": "string",
-      "description": "KBO 구단"
-     },
-     {
-      "name": "scenario",
-      "type": "string",
-      "description": "계산 조건(default-runner: 모든 선수에게 sit-val 기본 주루)"
-     },
-     {
-      "name": "n",
-      "type": "integer",
-      "description": "계산한 타순 수"
-     },
-     {
-      "name": "mean",
-      "type": "number",
-      "description": "평균"
-     },
-     {
-      "name": "sd",
-      "type": "number",
-      "description": "모집단 표준편차"
-     },
-     {
-      "name": "skew",
-      "type": "number",
-      "description": "왜도(0이면 좌우 대칭, 양수면 높은 득점 쪽 꼬리가 길다)"
-     },
-     {
-      "name": "kurtosis_excess",
-      "type": "number",
-      "description": "초과 첨도(정규분포는 0)"
-     },
-     {
-      "name": "min",
-      "type": "number",
-      "description": "최악 타순의 값"
-     },
-     {
-      "name": "p1",
-      "type": "number",
-      "description": "1백분위수(오름차순 ceil(pN)번째 값)"
-     },
-     {
-      "name": "p5",
-      "type": "number",
-      "description": "5백분위수(오름차순 ceil(pN)번째 값)"
-     },
-     {
-      "name": "p10",
-      "type": "number",
-      "description": "10백분위수(오름차순 ceil(pN)번째 값)"
-     },
-     {
-      "name": "p50",
-      "type": "number",
-      "description": "50백분위수(오름차순 ceil(pN)번째 값)"
-     },
-     {
-      "name": "p90",
-      "type": "number",
-      "description": "90백분위수(오름차순 ceil(pN)번째 값)"
-     },
-     {
-      "name": "p95",
-      "type": "number",
-      "description": "95백분위수(오름차순 ceil(pN)번째 값)"
-     },
-     {
-      "name": "p99",
-      "type": "number",
-      "description": "99백분위수(오름차순 ceil(pN)번째 값)"
-     },
-     {
-      "name": "max",
-      "type": "number",
-      "description": "최선 타순의 값"
-     },
-     {
-      "name": "range",
-      "type": "number",
-      "description": "최선 - 최악"
-     },
-     {
-      "name": "mid80",
-      "type": "number",
-      "description": "중앙 80% 폭(P90 - P10)"
-     },
-     {
-      "name": "loss_pa",
-      "type": "number",
-      "description": "타석수순의 최선 대비 손실"
-     },
-     {
-      "name": "loss_games",
-      "type": "number",
-      "description": "경기수순의 최선 대비 손실"
-     },
-     {
-      "name": "loss_ops",
-      "type": "number",
-      "description": "OPS순의 최선 대비 손실"
-     },
-     {
-      "name": "loss_mean",
-      "type": "number",
-      "description": "전체 평균의 최선 대비 손실"
-     },
-     {
-      "name": "n_best",
-      "type": "integer",
-      "description": "최선과 동률인 타순 수"
-     },
-     {
-      "name": "n_worst",
-      "type": "integer",
-      "description": "최악과 동률인 타순 수"
-     },
-     {
-      "name": "n_top1",
-      "type": "integer",
-      "description": "상위 1% 집합의 타순 수(경계 동률 포함)"
-     },
-     {
-      "name": "n_bottom1",
-      "type": "integer",
-      "description": "하위 1% 집합의 타순 수(경계 동률 포함)"
-     },
-     {
-      "name": "n_overlap",
-      "type": "integer",
-      "description": "상위·하위 1%에 모두 든 타순 수"
-     },
-     {
-      "name": "near_005",
-      "type": "integer",
-      "description": "최선 대비 손실이 0.005점 이하인 타순 수"
-     },
-     {
-      "name": "near_010",
-      "type": "integer",
-      "description": "최선 대비 손실이 0.010점 이하인 타순 수"
-     },
-     {
-      "name": "near_020",
-      "type": "integer",
-      "description": "최선 대비 손실이 0.020점 이하인 타순 수"
-     },
-     {
-      "name": "near_050",
-      "type": "integer",
-      "description": "최선 대비 손실이 0.050점 이하인 타순 수"
-     }
-    ]
-   }
-  },
-  {
-   "name": "lineup-density",
-   "path": "lineup/players/2025/data/lineup-density.csv",
-   "title": "타순 실험(득점 분포): 9이닝 기대 득점 0.002점 구간별 타순 비율과 정규분포",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "team",
-      "type": "string",
-      "description": "KBO 구단"
-     },
-     {
-      "name": "scenario",
-      "type": "string",
-      "description": "계산 조건(default-runner: 모든 선수에게 sit-val 기본 주루)"
-     },
-     {
-      "name": "re9",
-      "type": "number",
-      "description": "구간 가운데의 9이닝 기대 득점"
-     },
-     {
-      "name": "z",
-      "type": "number",
-      "description": "구간 가운데가 평균에서 표준편차의 몇 배 떨어졌는지"
-     },
-     {
-      "name": "share",
-      "type": "number",
-      "description": "이 구간에 든 타순의 비율(%)"
-     },
-     {
-      "name": "normal",
-      "type": "number",
-      "description": "평균과 표준편차가 같은 정규분포에서 이 구간에 들 비율(%)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "lineup-slots",
-   "path": "lineup/players/2025/data/lineup-slots.csv",
-   "title": "타순 실험(득점 분포): 상·하위 타순에서 선수별 자리 비율과 자리 고정 손실",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "team",
-      "type": "string",
-      "description": "KBO 구단"
-     },
-     {
-      "name": "scenario",
-      "type": "string",
-      "description": "계산 조건(default-runner: 모든 선수에게 sit-val 기본 주루)"
-     },
-     {
-      "name": "group",
-      "type": "string",
-      "description": "타순 집합(top1: 상위 1%, bottom1: 하위 1%, within010: 최선에서 0.010점 이내)"
-     },
-     {
-      "name": "n",
-      "type": "integer",
-      "description": "집합의 타순 수"
-     },
-     {
-      "name": "player_id",
-      "type": "integer",
-      "description": "KBO 선수 ID"
-     },
-     {
-      "name": "name",
-      "type": "string",
-      "description": "선수 이름"
-     },
-     {
-      "name": "pa_rank",
-      "type": "integer",
-      "description": "팀 9명 안의 타석수 순위(타석수순에서 서는 자리)"
-     },
-     {
-      "name": "slot",
-      "type": "integer",
-      "description": "타순 자리(1~9번)"
-     },
-     {
-      "name": "share",
-      "type": "number",
-      "description": "집합에서 이 선수가 이 자리에 선 비율(전체 순열이면 1/9)"
-     },
-     {
-      "name": "fixed_slot_loss",
-      "type": "number",
-      "description": "이 선수를 이 자리에 고정하고 나머지를 가장 좋게 짰을 때의 최선 대비 손실(집합과 무관)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "lineup-histogram",
-   "path": "lineup/players/2025/data/lineup-histogram.csv",
-   "title": "타순 실험(득점 분포): 최선 대비 손실 0.002점 구간별 타순 수",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "team",
-      "type": "string",
-      "description": "KBO 구단"
-     },
-     {
-      "name": "scenario",
-      "type": "string",
-      "description": "계산 조건(default-runner: 모든 선수에게 sit-val 기본 주루)"
-     },
-     {
-      "name": "loss_lo",
-      "type": "number",
-      "description": "구간 왼쪽(초과. 첫 구간은 손실 0을 포함)"
-     },
-     {
-      "name": "loss_hi",
-      "type": "number",
-      "description": "구간 오른쪽(이하)"
-     },
-     {
-      "name": "count",
-      "type": "integer",
-      "description": "타순 수"
-     },
-     {
-      "name": "share",
-      "type": "number",
-      "description": "타순 비율(%)"
-     },
-     {
-      "name": "cum_share",
-      "type": "number",
-      "description": "손실이 loss_hi 이하인 타순의 비율(%)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "lineup-stability",
-   "path": "lineup/players/2025/data/lineup-stability.csv",
-   "title": "타순 실험(득점 분포): 선수 타석을 다시 뽑았을 때 최선·타석수순·OPS순의 차이",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "team",
-      "type": "string",
-      "description": "KBO 구단"
-     },
-     {
-      "name": "a",
-      "type": "string",
-      "description": "앞 타순(best, ops, games)"
-     },
-     {
-      "name": "b",
-      "type": "string",
-      "description": "뒤 타순(pa, ops, games)"
-     },
-     {
-      "name": "diff",
-      "type": "number",
-      "description": "원래 기록에서 a - b(9이닝당 점)"
-     },
-     {
-      "name": "median",
-      "type": "number",
-      "description": "다시 뽑은 표본에서 a - b의 중앙값"
-     },
-     {
-      "name": "lo",
-      "type": "number",
-      "description": "2.5백분위"
-     },
-     {
-      "name": "hi",
-      "type": "number",
-      "description": "97.5백분위"
-     },
-     {
-      "name": "share_flipped",
-      "type": "number",
-      "description": "차이의 부호가 원래와 반대인 표본의 비율"
-     },
-     {
-      "name": "n_boot",
-      "type": "integer",
-      "description": "다시 뽑은 횟수"
-     }
-    ]
-   }
-  },
-  {
-   "name": "run-manifest",
-   "path": "lineup/players/2025/data/run-manifest.json",
-   "title": "타순 실험(득점 분포): 입력·결과 해시, 엔진 버전, 설정, 검증 결과",
-   "format": "json",
-   "encoding": "utf-8"
-  },
-  {
-   "name": "bunt-safe-rate",
-   "path": "bunt/league/data/bunt-safe-rate.csv",
-   "title": "번트 실험: 번트가 이득이 되는 타자 생존 비율",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "fail_share",
-      "type": "number",
-      "description": "타자가 살지 못한 번트 가운데 번트 실패(1사 1루)의 비율"
-     },
-     {
-      "name": "safe_rate_re",
-      "type": "number",
-      "description": "기대 득점 기준 번트와 강공이 같아지는 타자 생존 비율"
-     },
-     {
-      "name": "safe_rate_score",
-      "type": "number",
-      "description": "득점 확률 기준 번트와 강공이 같아지는 타자 생존 비율"
-     }
-    ]
-   }
-  },
-  {
-   "name": "bunt-runs-extended",
-   "path": "bunt/runs/data/bunt-runs-extended.csv",
-   "title": "번트 실험: 9이닝 1~30점 환경",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "env_runs9",
-      "type": "number",
-      "description": "환경의 9이닝 기대 득점(평균 타자 9명 타선)"
-     },
-     {
-      "name": "env_obp",
-      "type": "number",
-      "description": "그 환경 평균 타자의 출루율"
-     },
-     {
-      "name": "env_ops",
-      "type": "number",
-      "description": "그 환경 평균 타자의 OPS"
-     },
-     {
-      "name": "nofail_d_re",
-      "type": "number",
-      "description": "환경 평균 타자의 기대 득점 변화(번트 실패 제외 - 강공)"
-     },
-     {
-      "name": "nofail_breakeven_re",
-      "type": "number",
-      "description": "기대 득점 기준 번트가 손해로 바뀌는 OPS(번트 실패 제외). 비어 있으면 계산한 OPS 범위에서 손해로 바뀌지 않는다"
-     },
-     {
-      "name": "nofail_d_score",
-      "type": "number",
-      "description": "환경 평균 타자의 득점 확률 변화(번트 실패 제외 - 강공)"
-     },
-     {
-      "name": "nofail_breakeven_score",
-      "type": "number",
-      "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 실패 제외). 비어 있으면 계산한 OPS 범위에서 손해로 바뀌지 않는다"
-     },
-     {
-      "name": "safe_d_re",
-      "type": "number",
-      "description": "환경 평균 타자의 기대 득점 변화(번트 전원 생존 - 강공)"
-     },
-     {
-      "name": "safe_breakeven_re",
-      "type": "number",
-      "description": "기대 득점 기준 번트가 손해로 바뀌는 OPS(번트 전원 생존). 비어 있으면 계산한 OPS 범위에서 손해로 바뀌지 않는다"
-     },
-     {
-      "name": "safe_d_score",
-      "type": "number",
-      "description": "환경 평균 타자의 득점 확률 변화(번트 전원 생존 - 강공)"
-     },
-     {
-      "name": "safe_breakeven_score",
-      "type": "number",
-      "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 전원 생존). 비어 있으면 계산한 OPS 범위에서 손해로 바뀌지 않는다"
-     }
-    ]
-   }
-  },
-  {
-   "name": "slot-importance",
-   "path": "lineup/synthetic/data/slot-importance.csv",
-   "title": "타순 실험(가상 타선): 타순 자리의 중요도",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "ops",
-      "type": "number",
-      "description": "바꾼 타자의 OPS"
-     },
-     {
-      "name": "factor",
-      "type": "number",
-      "description": "리그 평균 타자의 볼넷·안타 비율에 곱한 배수"
-     },
-     {
-      "name": "obp",
-      "type": "number",
-      "description": "바꾼 타자의 출루율"
-     },
-     {
-      "name": "slot",
-      "type": "integer",
-      "description": "바꾼 타순 자리(1~9)"
-     },
-     {
-      "name": "base",
-      "type": "number",
-      "description": "9명이 모두 리그 평균 타자인 타선의 9이닝 기대 득점"
-     },
-     {
-      "name": "runs",
-      "type": "number",
-      "description": "그 자리만 바꾼 타선의 9이닝 기대 득점"
-     },
-     {
-      "name": "delta",
-      "type": "number",
-      "description": "runs - base"
-     },
-     {
-      "name": "delta_144",
-      "type": "number",
-      "description": "delta에 144를 곱한 값"
-     },
-     {
-      "name": "rank",
-      "type": "integer",
-      "description": "같은 OPS 안에서 변화 크기의 순위(1이 가장 큼)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "slot-obp-slg",
-   "path": "lineup/synthetic/data/slot-obp-slg.csv",
-   "title": "타순 실험(가상 타선): 타순 자리별 출루율·장타율 중요도",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "step",
-      "type": "string",
-      "description": "올리는 양의 기준: point(.030), sd(KBO 2025 구단별 타석 상위 9명 90명의 표준편차)"
-     },
-     {
-      "name": "stat",
-      "type": "string",
-      "description": "올린 것: obp(출루율만) 또는 slg(장타율만)"
-     },
-     {
-      "name": "amount",
-      "type": "number",
-      "description": "올린 양"
-     },
-     {
-      "name": "obp",
-      "type": "number",
-      "description": "바꾼 타자의 출루율"
-     },
-     {
-      "name": "slg",
-      "type": "number",
-      "description": "바꾼 타자의 장타율"
-     },
-     {
-      "name": "slot",
-      "type": "integer",
-      "description": "타순 자리(1~9)"
-     },
-     {
-      "name": "runs",
-      "type": "number",
-      "description": "9이닝 기대 득점"
-     },
-     {
-      "name": "delta",
-      "type": "number",
-      "description": "9명 모두 리그 평균 타자일 때와의 차이"
-     },
-     {
-      "name": "rank",
-      "type": "integer",
-      "description": "같은 step·stat 안에서 delta가 큰 순위(1 = 가장 중요)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "slot-type",
-   "path": "lineup/synthetic/data/slot-type.csv",
-   "title": "타순 실험(가상 타선): 출루형과 장타형의 자리",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "ops",
-      "type": "number",
-      "description": "바꾼 타자의 OPS"
-     },
-     {
-      "name": "type",
-      "type": "string",
-      "description": "onbase(출루형), balanced(균형형), power(장타형)"
-     },
-     {
-      "name": "obp",
-      "type": "number",
-      "description": "바꾼 타자의 출루율"
-     },
-     {
-      "name": "slg",
-      "type": "number",
-      "description": "바꾼 타자의 장타율"
-     },
-     {
-      "name": "bb",
-      "type": "number",
-      "description": "타석당 볼넷 확률"
-     },
-     {
-      "name": "1B",
-      "type": "number",
-      "description": "타석당 1루타 확률"
-     },
-     {
-      "name": "2B",
-      "type": "number",
-      "description": "타석당 2루타 확률"
-     },
-     {
-      "name": "3B",
-      "type": "number",
-      "description": "타석당 3루타 확률"
-     },
-     {
-      "name": "hr",
-      "type": "number",
-      "description": "타석당 홈런 확률"
-     },
-     {
-      "name": "solo",
-      "type": "number",
-      "description": "그 타자 9명으로만 짠 타선의 9이닝 기대 득점"
-     },
-     {
-      "name": "slot",
-      "type": "integer",
-      "description": "바꾼 타순 자리(1~9)"
-     },
-     {
-      "name": "runs",
-      "type": "number",
-      "description": "그 자리만 바꾼 타선의 9이닝 기대 득점"
-     },
-     {
-      "name": "delta",
-      "type": "number",
-      "description": "runs - 9명이 모두 리그 평균 타자인 타선의 값"
-     },
-     {
-      "name": "rank",
-      "type": "integer",
-      "description": "같은 OPS·유형 안에서 runs가 높은 순위(1이 가장 높음)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "slot-pair",
-   "path": "lineup/synthetic/data/slot-pair.csv",
-   "title": "타순 실험(가상 타선): 출루형 1명과 장타형 1명의 자리 조합",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "ops",
-      "type": "number",
-      "description": "두 타자의 OPS"
-     },
-     {
-      "name": "onbase_slot",
-      "type": "integer",
-      "description": "출루형의 타순 자리(1~9)"
-     },
-     {
-      "name": "power_slot",
-      "type": "integer",
-      "description": "장타형의 타순 자리(1~9)"
-     },
-     {
-      "name": "gap",
-      "type": "integer",
-      "description": "(장타형 자리 - 출루형 자리)를 9로 나눈 나머지"
-     },
-     {
-      "name": "runs",
-      "type": "number",
-      "description": "두 명을 바꾼 타선의 9이닝 기대 득점"
-     },
-     {
-      "name": "delta",
-      "type": "number",
-      "description": "runs - 9명이 모두 리그 평균 타자인 타선의 값"
-     },
-     {
-      "name": "synergy",
-      "type": "number",
-      "description": "delta - 한 명씩 바꿨을 때 delta의 합"
-     },
-     {
-      "name": "rank",
-      "type": "integer",
-      "description": "같은 OPS 안에서 runs가 높은 순위(1이 가장 높음)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "slot-rank",
-   "path": "lineup/synthetic/data/slot-rank.csv",
-   "title": "타순 실험(가상 타선): 뽑은 타선의 자리별 평균 순위",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "sample",
-      "type": "string",
-      "description": "ops(OPS만 다른 타자), mix0.5·mix1·mix2(출루·장타 구성도 다른 타자, 흩어짐 0.5·1·2배), players(실제 선수)"
-     },
-     {
-      "name": "rank_by",
-      "type": "string",
-      "description": "순위 기준: ops(OPS 순), solo(그 타자 9명 타선의 9이닝 기대 득점 순)"
-     },
-     {
-      "name": "kind",
-      "type": "string",
-      "description": "best(최선) 또는 worst(최악)"
-     },
-     {
-      "name": "slot",
-      "type": "integer",
-      "description": "타순 자리(1~9)"
-     },
-     {
-      "name": "mean_rank",
-      "type": "number",
-      "description": "그 자리에 선 타자의 타선 내 순위 평균(1 = 가장 잘 치는 타자)"
-     },
-     {
-      "name": "ci95",
-      "type": "number",
-      "description": "평균 순위의 95% 구간 반폭"
-     },
-     {
-      "name": "p_first",
-      "type": "number",
-      "description": "1위 타자가 선 비율(0~1)"
-     },
-     {
-      "name": "p_last",
-      "type": "number",
-      "description": "9위 타자가 선 비율(0~1)"
-     },
-     {
-      "name": "obp",
-      "type": "number",
-      "description": "그 자리에 선 타자의 평균 출루율"
-     },
-     {
-      "name": "slg",
-      "type": "number",
-      "description": "그 자리에 선 타자의 평균 장타율"
-     },
-     {
-      "name": "n",
-      "type": "integer",
-      "description": "뽑은 타선 수"
-     },
-     {
-      "name": "best_worst",
-      "type": "number",
-      "description": "최선 - 최악 차이의 평균(9이닝 기대 득점)"
-     }
-    ]
-   }
-  },
-  {
-   "name": "slot-rank-check",
-   "path": "lineup/synthetic/data/slot-rank-check.csv",
-   "title": "타순 실험(가상 타선): 빠른 탐색과 10개 구단 전수 결과의 대조",
-   "format": "csv",
-   "encoding": "utf-8",
-   "schema": {
-    "fields": [
-     {
-      "name": "team",
-      "type": "string",
-      "description": "KBO 구단"
-     },
-     {
-      "name": "kind",
-      "type": "string",
-      "description": "best(최선) 또는 worst(최악)"
-     },
-     {
-      "name": "search",
-      "type": "number",
-      "description": "빠른 탐색이 찾은 값"
-     },
-     {
-      "name": "exhaustive",
-      "type": "number",
-      "description": "전수 계산의 값"
-     },
-     {
-      "name": "diff",
-      "type": "number",
-      "description": "search - exhaustive"
-     },
-     {
-      "name": "same_order",
-      "type": "boolean",
-      "description": "두 타순이 같은가"
-     },
-     {
-      "name": "evals",
-      "type": "integer",
-      "description": "탐색에서 계산한 타순 수"
-     }
-    ]
-   }
-  }
- ]
+  "name": "markov-run-expectancy-data",
+  "title": "흡수 마르코프 연쇄 기대 득점 모델: 실험 자료",
+  "description": "실험 결과 표와 입력 자료. 열 설명은 각 자원의 schema.fields에 있다. 기록실·문자중계 원본은 포함하지 않는다.",
+  "resources": [
+    {
+      "name": "bunt-by-batting-average",
+      "path": "appendix/data/bunt-by-batting-average.csv",
+      "title": "번트 실험(부록, 타율 기준): 환경·현재 타자 타율별 강공과 번트",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "env",
+            "type": "string",
+            "description": "환경(리그) 이름: KBO 2025, MLB 2025, 고득점(9이닝 10점), 저득점(9이닝 2점)"
+          },
+          {
+            "name": "env_runs9",
+            "type": "number",
+            "description": "그 환경 평균 타자 9명 타선의 9이닝 기대 득점"
+          },
+          {
+            "name": "env_factor",
+            "type": "number",
+            "description": "고득점·저득점 환경을 만들 때 KBO 2025 평균 타자의 볼넷·안타 비율에 곱한 배수(KBO·MLB는 1)"
+          },
+          {
+            "name": "env_avg",
+            "type": "number",
+            "description": "그 환경 평균 타자의 타율"
+          },
+          {
+            "name": "env_obp",
+            "type": "number",
+            "description": "그 환경 평균 타자의 출루율"
+          },
+          {
+            "name": "env_ops",
+            "type": "number",
+            "description": "그 환경 평균 타자의 OPS"
+          },
+          {
+            "name": "avg",
+            "type": "number",
+            "description": "현재 타자의 타율(이 표의 단계)"
+          },
+          {
+            "name": "obp",
+            "type": "number",
+            "description": "현재 타자의 출루율"
+          },
+          {
+            "name": "slg",
+            "type": "number",
+            "description": "현재 타자의 장타율"
+          },
+          {
+            "name": "ops",
+            "type": "number",
+            "description": "현재 타자의 OPS"
+          },
+          {
+            "name": "swing_re",
+            "type": "number",
+            "description": "무사 1루 강공의 그 이닝 기대 득점"
+          },
+          {
+            "name": "swing_score",
+            "type": "number",
+            "description": "무사 1루 강공의 그 이닝 득점 확률(1점 이상)"
+          },
+          {
+            "name": "success_re",
+            "type": "number",
+            "description": "번트가 항상 성공할 때(1사 2루) 기대 득점"
+          },
+          {
+            "name": "success_score",
+            "type": "number",
+            "description": "번트가 항상 성공할 때 득점 확률"
+          },
+          {
+            "name": "actual_re",
+            "type": "number",
+            "description": "번트 결과가 MLB 실제 번트 분포일 때 기대 득점"
+          },
+          {
+            "name": "actual_score",
+            "type": "number",
+            "description": "번트 결과가 실제 분포일 때 득점 확률"
+          },
+          {
+            "name": "success_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 항상 성공 - 강공)"
+          },
+          {
+            "name": "success_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 항상 성공 - 강공)"
+          },
+          {
+            "name": "actual_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 실제 분포 - 강공). 양수면 번트가 낫다"
+          },
+          {
+            "name": "actual_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 실제 분포 - 강공)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bunt-league",
+      "path": "bunt/league/data/bunt-league.csv",
+      "title": "번트 실험(실제 리그): 현재 타자 생산성(OPS)별 강공과 번트의 기대 득점·득점 확률",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "env",
+            "type": "string",
+            "description": "환경(리그) 이름: KBO 2025, MLB 2025"
+          },
+          {
+            "name": "env_runs9",
+            "type": "number",
+            "description": "그 환경 평균 타자 9명 타선의 9이닝 기대 득점"
+          },
+          {
+            "name": "env_factor",
+            "type": "number",
+            "description": "KBO 2025 평균 타자의 볼넷·안타 비율에 곱해 그 환경을 만든 배수(실제 리그라 1)"
+          },
+          {
+            "name": "env_avg",
+            "type": "number",
+            "description": "그 환경 평균 타자의 타율"
+          },
+          {
+            "name": "env_obp",
+            "type": "number",
+            "description": "그 환경 평균 타자의 출루율"
+          },
+          {
+            "name": "env_ops",
+            "type": "number",
+            "description": "그 환경 평균 타자의 OPS"
+          },
+          {
+            "name": "k",
+            "type": "number",
+            "description": "현재 타자: KBO 2025 평균 타자의 볼넷·안타 비율에 곱한 배수"
+          },
+          {
+            "name": "avg",
+            "type": "number",
+            "description": "현재 타자의 타율"
+          },
+          {
+            "name": "obp",
+            "type": "number",
+            "description": "현재 타자의 출루율"
+          },
+          {
+            "name": "slg",
+            "type": "number",
+            "description": "현재 타자의 장타율"
+          },
+          {
+            "name": "ops",
+            "type": "number",
+            "description": "현재 타자의 OPS"
+          },
+          {
+            "name": "swing_re",
+            "type": "number",
+            "description": "무사 1루 강공의 그 이닝 기대 득점"
+          },
+          {
+            "name": "swing_score",
+            "type": "number",
+            "description": "무사 1루 강공의 그 이닝 득점 확률(1점 이상)"
+          },
+          {
+            "name": "success_re",
+            "type": "number",
+            "description": "번트가 항상 성공할 때(1사 2루) 기대 득점"
+          },
+          {
+            "name": "success_score",
+            "type": "number",
+            "description": "번트가 항상 성공할 때 득점 확률"
+          },
+          {
+            "name": "safe_re",
+            "type": "number",
+            "description": "번트를 대면 타자까지 항상 살 때(무사 1·2루) 기대 득점"
+          },
+          {
+            "name": "safe_score",
+            "type": "number",
+            "description": "번트를 대면 타자까지 항상 살 때 득점 확률"
+          },
+          {
+            "name": "nofail_re",
+            "type": "number",
+            "description": "번트 실패를 뺀 실제 번트 분포일 때 기대 득점"
+          },
+          {
+            "name": "nofail_score",
+            "type": "number",
+            "description": "번트 실패를 뺀 실제 번트 분포일 때 득점 확률"
+          },
+          {
+            "name": "actual_re",
+            "type": "number",
+            "description": "번트 결과가 MLB 실제 번트 분포일 때 기대 득점"
+          },
+          {
+            "name": "actual_score",
+            "type": "number",
+            "description": "번트 결과가 실제 분포일 때 득점 확률"
+          },
+          {
+            "name": "success_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 항상 성공 - 강공)"
+          },
+          {
+            "name": "success_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 항상 성공 - 강공)"
+          },
+          {
+            "name": "safe_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 전원 생존 - 강공)"
+          },
+          {
+            "name": "safe_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 전원 생존 - 강공)"
+          },
+          {
+            "name": "nofail_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 실패 제외 - 강공)"
+          },
+          {
+            "name": "nofail_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 실패 제외 - 강공)"
+          },
+          {
+            "name": "actual_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 실제 분포 - 강공). 양수면 번트가 낫다"
+          },
+          {
+            "name": "actual_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 실제 분포 - 강공)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bunt-league-fine",
+      "path": "bunt/league/data/bunt-league-fine.csv",
+      "title": "번트 실험(실제 리그): 같은 계산을 볼넷·안타 배수 0~2, 0.05 간격으로",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "env",
+            "type": "string",
+            "description": "환경(리그) 이름: KBO 2025, MLB 2025"
+          },
+          {
+            "name": "env_ops",
+            "type": "number",
+            "description": "그 환경 평균 타자의 OPS"
+          },
+          {
+            "name": "k",
+            "type": "number",
+            "description": "현재 타자: KBO 2025 평균 타자의 볼넷·안타 비율에 곱한 배수"
+          },
+          {
+            "name": "ops",
+            "type": "number",
+            "description": "현재 타자의 OPS"
+          },
+          {
+            "name": "swing_re",
+            "type": "number",
+            "description": "무사 1루 강공의 그 이닝 기대 득점"
+          },
+          {
+            "name": "swing_score",
+            "type": "number",
+            "description": "무사 1루 강공의 그 이닝 득점 확률(1점 이상)"
+          },
+          {
+            "name": "actual_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 실제 분포 - 강공). 양수면 번트가 낫다"
+          },
+          {
+            "name": "actual_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 실제 분포 - 강공)"
+          },
+          {
+            "name": "success_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 항상 성공 - 강공)"
+          },
+          {
+            "name": "success_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 항상 성공 - 강공)"
+          },
+          {
+            "name": "nofail_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 실패 제외 - 강공)"
+          },
+          {
+            "name": "nofail_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 실패 제외 - 강공)"
+          },
+          {
+            "name": "safe_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 전원 생존 - 강공)"
+          },
+          {
+            "name": "safe_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 전원 생존 - 강공)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bunt-league-env-average",
+      "path": "bunt/league/data/bunt-league-env-average.csv",
+      "title": "번트 실험(실제 리그): 각 환경의 평균 타자 OPS에서의 값(그래프의 ◆). 0.05 간격 결과 사이를 직선으로 이었다",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "env",
+            "type": "string",
+            "description": "환경(리그) 이름: KBO 2025, MLB 2025"
+          },
+          {
+            "name": "ops",
+            "type": "number",
+            "description": "그 환경 평균 타자의 OPS"
+          },
+          {
+            "name": "swing_re",
+            "type": "number",
+            "description": "무사 1루 강공의 그 이닝 기대 득점"
+          },
+          {
+            "name": "swing_score",
+            "type": "number",
+            "description": "무사 1루 강공의 그 이닝 득점 확률(1점 이상)"
+          },
+          {
+            "name": "actual_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 실제 분포 - 강공). 양수면 번트가 낫다"
+          },
+          {
+            "name": "actual_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 실제 분포 - 강공)"
+          },
+          {
+            "name": "success_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 항상 성공 - 강공)"
+          },
+          {
+            "name": "success_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 항상 성공 - 강공)"
+          },
+          {
+            "name": "nofail_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 실패 제외 - 강공)"
+          },
+          {
+            "name": "nofail_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 실패 제외 - 강공)"
+          },
+          {
+            "name": "safe_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 전원 생존 - 강공)"
+          },
+          {
+            "name": "safe_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 전원 생존 - 강공)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bunt-league-breakeven",
+      "path": "bunt/league/data/bunt-league-breakeven.csv",
+      "title": "번트 실험(실제 리그): 번트가 손해로 바뀌는 OPS. 0.05 간격 결과 사이를 직선으로 이었다",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "env",
+            "type": "string",
+            "description": "환경(리그) 이름: KBO 2025, MLB 2025"
+          },
+          {
+            "name": "env_runs9",
+            "type": "number",
+            "description": "그 환경 평균 타자 9명 타선의 9이닝 기대 득점"
+          },
+          {
+            "name": "env_ops",
+            "type": "number",
+            "description": "그 환경 평균 타자의 OPS"
+          },
+          {
+            "name": "actual_re",
+            "type": "number",
+            "description": "기대 득점 기준 번트가 손해로 바뀌는 OPS(번트 결과는 실제 분포)"
+          },
+          {
+            "name": "actual_score",
+            "type": "number",
+            "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 결과는 실제 분포)"
+          },
+          {
+            "name": "success_re",
+            "type": "number",
+            "description": "기대 득점 기준 번트가 손해로 바뀌는 OPS(번트 항상 성공)"
+          },
+          {
+            "name": "success_score",
+            "type": "number",
+            "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 항상 성공)"
+          },
+          {
+            "name": "nofail_re",
+            "type": "number",
+            "description": "기대 득점 기준 번트가 손해로 바뀌는 OPS(번트 실패 제외)"
+          },
+          {
+            "name": "nofail_score",
+            "type": "number",
+            "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 실패 제외)"
+          },
+          {
+            "name": "safe_re",
+            "type": "number",
+            "description": "기대 득점 기준 번트가 손해로 바뀌는 OPS(번트 전원 생존). 비어 있으면 계산한 OPS 범위에서 손해로 바뀌지 않는다"
+          },
+          {
+            "name": "safe_score",
+            "type": "number",
+            "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 전원 생존). 비어 있으면 계산한 OPS 범위에서 손해로 바뀌지 않는다"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bunt-runs",
+      "path": "bunt/runs/data/bunt-runs.csv",
+      "title": "번트 실험(득점 환경): 현재 타자 생산성(OPS)별 강공과 번트의 기대 득점·득점 확률",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "env",
+            "type": "string",
+            "description": "환경 이름: 9이닝 1점 ~ 9이닝 10점(평균 타자 9명 타선의 9이닝 기대 득점)"
+          },
+          {
+            "name": "env_runs9",
+            "type": "number",
+            "description": "그 환경 평균 타자 9명 타선의 9이닝 기대 득점"
+          },
+          {
+            "name": "env_factor",
+            "type": "number",
+            "description": "KBO 2025 평균 타자의 볼넷·안타 비율에 곱해 그 환경을 만든 배수"
+          },
+          {
+            "name": "env_avg",
+            "type": "number",
+            "description": "그 환경 평균 타자의 타율"
+          },
+          {
+            "name": "env_obp",
+            "type": "number",
+            "description": "그 환경 평균 타자의 출루율"
+          },
+          {
+            "name": "env_ops",
+            "type": "number",
+            "description": "그 환경 평균 타자의 OPS"
+          },
+          {
+            "name": "k",
+            "type": "number",
+            "description": "현재 타자: KBO 2025 평균 타자의 볼넷·안타 비율에 곱한 배수"
+          },
+          {
+            "name": "avg",
+            "type": "number",
+            "description": "현재 타자의 타율"
+          },
+          {
+            "name": "obp",
+            "type": "number",
+            "description": "현재 타자의 출루율"
+          },
+          {
+            "name": "slg",
+            "type": "number",
+            "description": "현재 타자의 장타율"
+          },
+          {
+            "name": "ops",
+            "type": "number",
+            "description": "현재 타자의 OPS"
+          },
+          {
+            "name": "swing_re",
+            "type": "number",
+            "description": "무사 1루 강공의 그 이닝 기대 득점"
+          },
+          {
+            "name": "swing_score",
+            "type": "number",
+            "description": "무사 1루 강공의 그 이닝 득점 확률(1점 이상)"
+          },
+          {
+            "name": "success_re",
+            "type": "number",
+            "description": "번트가 항상 성공할 때(1사 2루) 기대 득점"
+          },
+          {
+            "name": "success_score",
+            "type": "number",
+            "description": "번트가 항상 성공할 때 득점 확률"
+          },
+          {
+            "name": "safe_re",
+            "type": "number",
+            "description": "번트를 대면 타자까지 항상 살 때(무사 1·2루) 기대 득점"
+          },
+          {
+            "name": "safe_score",
+            "type": "number",
+            "description": "번트를 대면 타자까지 항상 살 때 득점 확률"
+          },
+          {
+            "name": "nofail_re",
+            "type": "number",
+            "description": "번트 실패를 뺀 실제 번트 분포일 때 기대 득점"
+          },
+          {
+            "name": "nofail_score",
+            "type": "number",
+            "description": "번트 실패를 뺀 실제 번트 분포일 때 득점 확률"
+          },
+          {
+            "name": "actual_re",
+            "type": "number",
+            "description": "번트 결과가 MLB 실제 번트 분포일 때 기대 득점"
+          },
+          {
+            "name": "actual_score",
+            "type": "number",
+            "description": "번트 결과가 실제 분포일 때 득점 확률"
+          },
+          {
+            "name": "success_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 항상 성공 - 강공)"
+          },
+          {
+            "name": "success_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 항상 성공 - 강공)"
+          },
+          {
+            "name": "safe_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 전원 생존 - 강공)"
+          },
+          {
+            "name": "safe_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 전원 생존 - 강공)"
+          },
+          {
+            "name": "nofail_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 실패 제외 - 강공)"
+          },
+          {
+            "name": "nofail_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 실패 제외 - 강공)"
+          },
+          {
+            "name": "actual_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 실제 분포 - 강공). 양수면 번트가 낫다"
+          },
+          {
+            "name": "actual_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 실제 분포 - 강공)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bunt-runs-fine",
+      "path": "bunt/runs/data/bunt-runs-fine.csv",
+      "title": "번트 실험(득점 환경): 같은 계산을 볼넷·안타 배수 0~2, 0.05 간격으로",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "env",
+            "type": "string",
+            "description": "환경 이름: 9이닝 1점 ~ 9이닝 10점(평균 타자 9명 타선의 9이닝 기대 득점)"
+          },
+          {
+            "name": "env_ops",
+            "type": "number",
+            "description": "그 환경 평균 타자의 OPS"
+          },
+          {
+            "name": "k",
+            "type": "number",
+            "description": "현재 타자: KBO 2025 평균 타자의 볼넷·안타 비율에 곱한 배수"
+          },
+          {
+            "name": "ops",
+            "type": "number",
+            "description": "현재 타자의 OPS"
+          },
+          {
+            "name": "swing_re",
+            "type": "number",
+            "description": "무사 1루 강공의 그 이닝 기대 득점"
+          },
+          {
+            "name": "swing_score",
+            "type": "number",
+            "description": "무사 1루 강공의 그 이닝 득점 확률(1점 이상)"
+          },
+          {
+            "name": "actual_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 실제 분포 - 강공). 양수면 번트가 낫다"
+          },
+          {
+            "name": "actual_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 실제 분포 - 강공)"
+          },
+          {
+            "name": "success_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 항상 성공 - 강공)"
+          },
+          {
+            "name": "success_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 항상 성공 - 강공)"
+          },
+          {
+            "name": "nofail_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 실패 제외 - 강공)"
+          },
+          {
+            "name": "nofail_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 실패 제외 - 강공)"
+          },
+          {
+            "name": "safe_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 전원 생존 - 강공)"
+          },
+          {
+            "name": "safe_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 전원 생존 - 강공)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bunt-runs-env-average",
+      "path": "bunt/runs/data/bunt-runs-env-average.csv",
+      "title": "번트 실험(득점 환경): 각 환경의 평균 타자 OPS에서의 값(그래프의 ◆). 0.05 간격 결과 사이를 직선으로 이었다",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "env",
+            "type": "string",
+            "description": "환경 이름: 9이닝 1점 ~ 9이닝 10점(평균 타자 9명 타선의 9이닝 기대 득점)"
+          },
+          {
+            "name": "ops",
+            "type": "number",
+            "description": "그 환경 평균 타자의 OPS"
+          },
+          {
+            "name": "swing_re",
+            "type": "number",
+            "description": "무사 1루 강공의 그 이닝 기대 득점"
+          },
+          {
+            "name": "swing_score",
+            "type": "number",
+            "description": "무사 1루 강공의 그 이닝 득점 확률(1점 이상)"
+          },
+          {
+            "name": "actual_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 실제 분포 - 강공). 양수면 번트가 낫다"
+          },
+          {
+            "name": "actual_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 실제 분포 - 강공)"
+          },
+          {
+            "name": "success_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 항상 성공 - 강공)"
+          },
+          {
+            "name": "success_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 항상 성공 - 강공)"
+          },
+          {
+            "name": "nofail_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 실패 제외 - 강공)"
+          },
+          {
+            "name": "nofail_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 실패 제외 - 강공)"
+          },
+          {
+            "name": "safe_d_re",
+            "type": "number",
+            "description": "기대 득점 변화(번트 전원 생존 - 강공)"
+          },
+          {
+            "name": "safe_d_score",
+            "type": "number",
+            "description": "득점 확률 변화(번트 전원 생존 - 강공)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bunt-runs-breakeven",
+      "path": "bunt/runs/data/bunt-runs-breakeven.csv",
+      "title": "번트 실험(득점 환경): 번트가 손해로 바뀌는 OPS. 0.05 간격 결과 사이를 직선으로 이었다",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "env",
+            "type": "string",
+            "description": "환경 이름: 9이닝 1점 ~ 9이닝 10점(평균 타자 9명 타선의 9이닝 기대 득점)"
+          },
+          {
+            "name": "env_runs9",
+            "type": "number",
+            "description": "그 환경 평균 타자 9명 타선의 9이닝 기대 득점"
+          },
+          {
+            "name": "env_ops",
+            "type": "number",
+            "description": "그 환경 평균 타자의 OPS"
+          },
+          {
+            "name": "actual_re",
+            "type": "number",
+            "description": "기대 득점 기준 번트가 손해로 바뀌는 OPS(번트 결과는 실제 분포)"
+          },
+          {
+            "name": "actual_score",
+            "type": "number",
+            "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 결과는 실제 분포)"
+          },
+          {
+            "name": "success_re",
+            "type": "number",
+            "description": "기대 득점 기준 번트가 손해로 바뀌는 OPS(번트 항상 성공)"
+          },
+          {
+            "name": "success_score",
+            "type": "number",
+            "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 항상 성공)"
+          },
+          {
+            "name": "nofail_re",
+            "type": "number",
+            "description": "기대 득점 기준 번트가 손해로 바뀌는 OPS(번트 실패 제외)"
+          },
+          {
+            "name": "nofail_score",
+            "type": "number",
+            "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 실패 제외)"
+          },
+          {
+            "name": "safe_re",
+            "type": "number",
+            "description": "기대 득점 기준 번트가 손해로 바뀌는 OPS(번트 전원 생존). 비어 있으면 계산한 OPS 범위에서 손해로 바뀌지 않는다"
+          },
+          {
+            "name": "safe_score",
+            "type": "number",
+            "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 전원 생존). 비어 있으면 계산한 OPS 범위에서 손해로 바뀌지 않는다"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kbo-2025-lineup-dispersion",
+      "path": "lineup/players/2025/data/kbo-2025-lineup-dispersion.csv",
+      "title": "타순 실험: 구단별 선수 실력 분산과 최선 - 최악 차이",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "team",
+            "type": "string",
+            "description": "KBO 구단"
+          },
+          {
+            "name": "solo_mean",
+            "type": "number",
+            "description": "선수 실력 평균"
+          },
+          {
+            "name": "solo_sd",
+            "type": "number",
+            "description": "선수 실력 표준편차(모집단)"
+          },
+          {
+            "name": "solo_max",
+            "type": "number",
+            "description": "선수 실력 최고"
+          },
+          {
+            "name": "solo_min",
+            "type": "number",
+            "description": "선수 실력 최저"
+          },
+          {
+            "name": "obp_sd",
+            "type": "number",
+            "description": "출루율 표준편차"
+          },
+          {
+            "name": "slg_sd",
+            "type": "number",
+            "description": "장타율 표준편차"
+          },
+          {
+            "name": "entropy",
+            "type": "number",
+            "description": "실력 몫(합 1)의 섀넌 엔트로피(자연로그)"
+          },
+          {
+            "name": "effective_n",
+            "type": "number",
+            "description": "e^엔트로피(유효 선수 수)"
+          },
+          {
+            "name": "solo_cv",
+            "type": "number",
+            "description": "변동계수(표준편차 / 평균)"
+          },
+          {
+            "name": "diff_default",
+            "type": "number",
+            "description": "최선 - 최악(sit-val 기본 주루)"
+          },
+          {
+            "name": "diff_common",
+            "type": "number",
+            "description": "최선 - 최악(KBO 2025 리그 공통 주루)"
+          },
+          {
+            "name": "diff_player",
+            "type": "number",
+            "description": "최선 - 최악(선수별 주루)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kbo-2025-lineup-extremes",
+      "path": "lineup/players/2025/data/kbo-2025-lineup-extremes.csv",
+      "title": "타순 실험: 구단별 최선·최악 타순(전수 계산, sit-val 기본 주루)",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "team",
+            "type": "string",
+            "description": "KBO 구단"
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "계산한 타순 수"
+          },
+          {
+            "name": "base",
+            "type": "number",
+            "description": "타석 순 타순의 9이닝 기대 득점"
+          },
+          {
+            "name": "best",
+            "type": "number",
+            "description": "최선 타순의 9이닝 기대 득점"
+          },
+          {
+            "name": "best_order",
+            "type": "string",
+            "description": "최선 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
+          },
+          {
+            "name": "worst",
+            "type": "number",
+            "description": "최악 타순의 9이닝 기대 득점"
+          },
+          {
+            "name": "worst_order",
+            "type": "string",
+            "description": "최악 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
+          },
+          {
+            "name": "median",
+            "type": "number",
+            "description": "전체 타순 값의 중앙값"
+          },
+          {
+            "name": "app_best",
+            "type": "number",
+            "description": "sit-val v0.1.1 앱 타순 찾기(최선)의 값"
+          },
+          {
+            "name": "app_best_order",
+            "type": "string",
+            "description": "앱 최선 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
+          },
+          {
+            "name": "app_worst",
+            "type": "number",
+            "description": "앱 타순 찾기(최악)의 값"
+          },
+          {
+            "name": "app_worst_order",
+            "type": "string",
+            "description": "앱 최악 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
+          },
+          {
+            "name": "diff",
+            "type": "number",
+            "description": "최선 - 최악(경기당)"
+          },
+          {
+            "name": "diff_season",
+            "type": "number",
+            "description": "최선 - 최악 × 144경기"
+          },
+          {
+            "name": "app_best_gap",
+            "type": "number",
+            "description": "전수 최선 - 앱 최선"
+          },
+          {
+            "name": "app_worst_gap",
+            "type": "number",
+            "description": "앱 최악 - 전수 최악"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kbo-2025-lineup-players",
+      "path": "data/kbo-2025-lineup-players.csv",
+      "title": "타순 실험의 선수: KBO 2025 구단마다 타석이 가장 많은 9명의 타석 결과 확률과 팀 내 순위",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "team",
+            "type": "string",
+            "description": "KBO 구단"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "선수 이름"
+          },
+          {
+            "name": "player_id",
+            "type": "integer",
+            "description": "KBO 선수 번호"
+          },
+          {
+            "name": "pa_rank",
+            "type": "integer",
+            "description": "9명 안에서 타석 수가 많은 순위(같으면 선수 번호가 작은 선수가 앞)"
+          },
+          {
+            "name": "g_rank",
+            "type": "integer",
+            "description": "9명 안에서 출장 경기 수가 많은 순위(같으면 선수 번호가 작은 선수가 앞)"
+          },
+          {
+            "name": "ops_rank",
+            "type": "integer",
+            "description": "9명 안에서 OPS가 높은 순위"
+          },
+          {
+            "name": "obp_rank",
+            "type": "integer",
+            "description": "9명 안에서 출루율이 높은 순위"
+          },
+          {
+            "name": "slg_rank",
+            "type": "integer",
+            "description": "9명 안에서 장타율이 높은 순위"
+          },
+          {
+            "name": "bb",
+            "type": "number",
+            "description": "볼넷 + 몸에 맞는 공 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
+          },
+          {
+            "name": "1B",
+            "type": "number",
+            "description": "1루타 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
+          },
+          {
+            "name": "2B",
+            "type": "number",
+            "description": "2루타 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
+          },
+          {
+            "name": "3B",
+            "type": "number",
+            "description": "3루타 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
+          },
+          {
+            "name": "hr",
+            "type": "number",
+            "description": "홈런 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
+          },
+          {
+            "name": "so",
+            "type": "number",
+            "description": "삼진 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
+          },
+          {
+            "name": "go",
+            "type": "number",
+            "description": "땅볼 아웃(인플레이 아웃의 절반) 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
+          },
+          {
+            "name": "fo",
+            "type": "number",
+            "description": "뜬공 아웃(인플레이 아웃의 절반) 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kbo-2025-lineup-rank",
+      "path": "lineup/players/2025/data/kbo-2025-lineup-rank.csv",
+      "title": "타순 실험: 최선·최악 타순의 자리별 선수와 팀 내 생산성 순위",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "team",
+            "type": "string",
+            "description": "KBO 구단"
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "description": "best(최선) 또는 worst(최악)"
+          },
+          {
+            "name": "slot",
+            "type": "integer",
+            "description": "타순 자리(1~9)"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "선수 이름"
+          },
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "팀 내 생산성 순위(1위가 가장 높음, sit-val 기본 주루)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kbo-2025-lineup-runner",
+      "path": "lineup/players/2025/data/kbo-2025-lineup-runner.csv",
+      "title": "타순 실험(선수별 주루): 리그 공통·선수별 주루의 최선·최악 타순",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "team",
+            "type": "string",
+            "description": "KBO 구단"
+          },
+          {
+            "name": "common_best",
+            "type": "number",
+            "description": "리그 공통 주루 최선 타순의 값"
+          },
+          {
+            "name": "common_best_order",
+            "type": "string",
+            "description": "리그 공통 주루 최선 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
+          },
+          {
+            "name": "common_best_under_player",
+            "type": "number",
+            "description": "그 타순을 선수별 주루로 계산한 값"
+          },
+          {
+            "name": "player_best_sec",
+            "type": "number",
+            "description": "선수별 주루 최선 탐색 시간(초)"
+          },
+          {
+            "name": "player_best",
+            "type": "number",
+            "description": "선수별 주루 최선 타순의 값"
+          },
+          {
+            "name": "player_best_order",
+            "type": "string",
+            "description": "선수별 주루 최선 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
+          },
+          {
+            "name": "player_best_swap_gain",
+            "type": "number",
+            "description": "찾은 최선 타순에서 두 타자를 맞바꿔 얻는 최대 이득(0 이하면 통과)"
+          },
+          {
+            "name": "old_best",
+            "type": "number",
+            "description": "이전 탐색(v0.1.1) 최선의 값"
+          },
+          {
+            "name": "old_best_order",
+            "type": "string",
+            "description": "이전 탐색 최선 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
+          },
+          {
+            "name": "common_worst",
+            "type": "number",
+            "description": "리그 공통 주루 최악 타순의 값"
+          },
+          {
+            "name": "common_worst_order",
+            "type": "string",
+            "description": "리그 공통 주루 최악 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
+          },
+          {
+            "name": "common_worst_under_player",
+            "type": "number",
+            "description": "그 타순을 선수별 주루로 계산한 값"
+          },
+          {
+            "name": "player_worst_sec",
+            "type": "number",
+            "description": "선수별 주루 최악 탐색 시간(초)"
+          },
+          {
+            "name": "player_worst",
+            "type": "number",
+            "description": "선수별 주루 최악 타순의 값"
+          },
+          {
+            "name": "player_worst_order",
+            "type": "string",
+            "description": "선수별 주루 최악 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
+          },
+          {
+            "name": "player_worst_swap_gain",
+            "type": "number",
+            "description": "찾은 최악 타순에서 두 타자를 맞바꿔 더 나빠지는 최대 폭(0 이하면 통과)"
+          },
+          {
+            "name": "old_worst",
+            "type": "number",
+            "description": "이전 탐색 최악의 값"
+          },
+          {
+            "name": "old_worst_order",
+            "type": "string",
+            "description": "이전 탐색 최악 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
+          },
+          {
+            "name": "base_player",
+            "type": "number",
+            "description": "타석 순 타순의 값(선수별 주루)"
+          },
+          {
+            "name": "base_common",
+            "type": "number",
+            "description": "타석 순 타순의 값(리그 공통 주루)"
+          },
+          {
+            "name": "common_diff",
+            "type": "number",
+            "description": "최선 - 최악(리그 공통 주루)"
+          },
+          {
+            "name": "player_diff",
+            "type": "number",
+            "description": "최선 - 최악(선수별 주루)"
+          },
+          {
+            "name": "player_diff_season",
+            "type": "number",
+            "description": "선수별 주루 차이 × 144경기"
+          },
+          {
+            "name": "old_best_gap",
+            "type": "number",
+            "description": "선수별 최선 - 이전 탐색 최선"
+          },
+          {
+            "name": "old_worst_gap",
+            "type": "number",
+            "description": "이전 탐색 최악 - 선수별 최악"
+          },
+          {
+            "name": "common_best_loss",
+            "type": "number",
+            "description": "선수별 최선 - 리그 공통 최선 타순을 선수별 주루로 계산한 값"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kbo-2025-lineup-scale-league-rank",
+      "path": "lineup/players/2025/data/kbo-2025-lineup-scale-league-rank.csv",
+      "title": "타순 실험(리그 환경 기준 생산성 배율, 10개 구단): 구단·배율·타순 자리별 선수와 순위",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "team",
+            "type": "string",
+            "description": "KBO 구단"
+          },
+          {
+            "name": "k",
+            "type": "number",
+            "description": "생산성 배율"
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "description": "best(최선) 또는 worst(최악)"
+          },
+          {
+            "name": "slot",
+            "type": "integer",
+            "description": "타순 자리(1~9)"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "선수 이름"
+          },
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "그 배율에서의 팀 내 생산성 순위"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kbo-2025-lineup-scale-league",
+      "path": "lineup/players/2025/data/kbo-2025-lineup-scale-league.csv",
+      "title": "타순 실험(리그 환경 기준 생산성 배율, 10개 구단): 구단·배율별 최선·최악 타순",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "team",
+            "type": "string",
+            "description": "KBO 구단"
+          },
+          {
+            "name": "k",
+            "type": "number",
+            "description": "생산성 배율(출루 대 아웃의 비에 곱함). 1이 기준"
+          },
+          {
+            "name": "c",
+            "type": "number",
+            "description": "리그 평균 수준으로 맞추려고 출루 대 아웃의 비에 곱한 값"
+          },
+          {
+            "name": "base",
+            "type": "number",
+            "description": "타석 순 타순의 9이닝 기대 득점"
+          },
+          {
+            "name": "best",
+            "type": "number",
+            "description": "최선 타순의 9이닝 기대 득점"
+          },
+          {
+            "name": "worst",
+            "type": "number",
+            "description": "최악 타순의 9이닝 기대 득점"
+          },
+          {
+            "name": "diff",
+            "type": "number",
+            "description": "최선 - 최악"
+          },
+          {
+            "name": "median",
+            "type": "number",
+            "description": "타순 362,880가지 값의 중앙값"
+          },
+          {
+            "name": "best_same",
+            "type": "boolean",
+            "description": "최선 타순이 그 구단 ×1과 같은가"
+          },
+          {
+            "name": "x1_best_loss",
+            "type": "number",
+            "description": "이 배율의 최선 - ×1 최선 타순의 값"
+          },
+          {
+            "name": "worst_same",
+            "type": "boolean",
+            "description": "최악 타순이 그 구단 ×1과 같은가"
+          },
+          {
+            "name": "x1_worst_gap",
+            "type": "number",
+            "description": "×1 최악 타순의 값 - 이 배율의 최악"
+          },
+          {
+            "name": "best_order",
+            "type": "string",
+            "description": "최선 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
+          },
+          {
+            "name": "best_ranks",
+            "type": "string",
+            "description": "최선 같은 타순의 팀 내 생산성 순위(1번부터, \" / \"로 이음)"
+          },
+          {
+            "name": "worst_order",
+            "type": "string",
+            "description": "최악 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
+          },
+          {
+            "name": "worst_ranks",
+            "type": "string",
+            "description": "최악 같은 타순의 팀 내 생산성 순위(1번부터, \" / \"로 이음)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kbo-2025-player-solo-default",
+      "path": "lineup/players/2025/data/kbo-2025-player-solo-default.csv",
+      "title": "선수 실력(sit-val 기본 주루)",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "team",
+            "type": "string",
+            "description": "KBO 구단"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "선수 이름"
+          },
+          {
+            "name": "solo",
+            "type": "number",
+            "description": "그 선수 9명으로만 짠 타선의 9이닝 기대 득점"
+          },
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "팀 내 순위"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kbo-2025-player-solo-re",
+      "path": "lineup/players/2025/data/kbo-2025-player-solo-re.csv",
+      "title": "선수 실력(KBO 2025 리그 공통 주루)",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "team",
+            "type": "string",
+            "description": "KBO 구단"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "선수 이름"
+          },
+          {
+            "name": "player_id",
+            "type": "integer",
+            "description": "KBO 선수 번호"
+          },
+          {
+            "name": "solo",
+            "type": "number",
+            "description": "그 선수 9명으로만 짠 타선의 9이닝 기대 득점"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kbo-2025-runner-players",
+      "path": "lineup/players/2025/data/kbo-2025-runner-players.csv",
+      "title": "선수별 주루값(KBO 2025 문자중계, 리그 값으로 축소 추정)",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "team",
+            "type": "string",
+            "description": "KBO 구단"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "선수 이름"
+          },
+          {
+            "name": "player_id",
+            "type": "number",
+            "description": "KBO 선수 번호"
+          },
+          {
+            "name": "n_s1",
+            "type": "integer",
+            "description": "1루 주자 도루 기회(다음 루가 빈 타석)"
+          },
+          {
+            "name": "n_s2",
+            "type": "integer",
+            "description": "2루 주자 도루 기회"
+          },
+          {
+            "name": "n_1B_r2",
+            "type": "integer",
+            "description": "단타 때 2루 주자였던 횟수"
+          },
+          {
+            "name": "n_1B_r1",
+            "type": "integer",
+            "description": "단타 때 1루 주자였던 횟수(2루가 빈 경우)"
+          },
+          {
+            "name": "n_2B_r1",
+            "type": "integer",
+            "description": "2루타 때 1루 주자였던 횟수"
+          },
+          {
+            "name": "n_fo_r3",
+            "type": "integer",
+            "description": "2사 전 뜬공 아웃 때 3루 주자였던 횟수"
+          },
+          {
+            "name": "c_s_r1_r2_safe",
+            "type": "integer",
+            "description": "횟수: 1루 주자 2루 도루 성공률(타석당)"
+          },
+          {
+            "name": "c_s_r1_r2_out",
+            "type": "integer",
+            "description": "횟수: 1루 주자 2루 도루 실패율"
+          },
+          {
+            "name": "c_s_r2_r3_safe",
+            "type": "integer",
+            "description": "횟수: 2루 주자 3루 도루 성공률"
+          },
+          {
+            "name": "c_s_r2_r3_out",
+            "type": "integer",
+            "description": "횟수: 2루 주자 3루 도루 실패율"
+          },
+          {
+            "name": "c_1B_r2_home_safe",
+            "type": "integer",
+            "description": "횟수: 단타 때 2루 주자 홈인"
+          },
+          {
+            "name": "c_1B_r2_home_out",
+            "type": "integer",
+            "description": "횟수: 단타 때 2루 주자 홈 아웃"
+          },
+          {
+            "name": "c_1B_r2_r3_safe",
+            "type": "integer",
+            "description": "횟수: 단타 때 2루 주자 3루 진루·잔류"
+          },
+          {
+            "name": "c_1B_r1_r3_safe",
+            "type": "integer",
+            "description": "횟수: 단타 때 1루 주자 3루(홈 포함) 진루"
+          },
+          {
+            "name": "c_1B_r1_r3_out",
+            "type": "integer",
+            "description": "횟수: 단타 때 1루 주자 아웃"
+          },
+          {
+            "name": "c_1B_r1_r2_safe",
+            "type": "integer",
+            "description": "횟수: 단타 때 1루 주자 2루"
+          },
+          {
+            "name": "c_2B_r1_home_safe",
+            "type": "integer",
+            "description": "횟수: 2루타 때 1루 주자 홈인"
+          },
+          {
+            "name": "c_2B_r1_home_out",
+            "type": "integer",
+            "description": "횟수: 2루타 때 1루 주자 아웃"
+          },
+          {
+            "name": "c_2B_r1_r3_safe",
+            "type": "integer",
+            "description": "횟수: 2루타 때 1루 주자 그 밖"
+          },
+          {
+            "name": "c_fo_r3_home_safe",
+            "type": "integer",
+            "description": "횟수: 뜬공 때 3루 주자 홈인"
+          },
+          {
+            "name": "c_fo_r3_home_out",
+            "type": "integer",
+            "description": "횟수: 뜬공 때 3루 주자 아웃"
+          },
+          {
+            "name": "c_fo_r3_r3_safe",
+            "type": "integer",
+            "description": "횟수: 뜬공 때 3루 주자 잔류"
+          },
+          {
+            "name": "s_r1_r2_safe",
+            "type": "number",
+            "description": "축소 추정 비율: 1루 주자 2루 도루 성공률(타석당). (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
+          },
+          {
+            "name": "s_r1_r2_out",
+            "type": "number",
+            "description": "축소 추정 비율: 1루 주자 2루 도루 실패율. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
+          },
+          {
+            "name": "s_r2_r3_safe",
+            "type": "number",
+            "description": "축소 추정 비율: 2루 주자 3루 도루 성공률. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
+          },
+          {
+            "name": "s_r2_r3_out",
+            "type": "number",
+            "description": "축소 추정 비율: 2루 주자 3루 도루 실패율. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
+          },
+          {
+            "name": "1B_r2_home_safe",
+            "type": "number",
+            "description": "축소 추정 비율: 단타 때 2루 주자 홈인. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
+          },
+          {
+            "name": "1B_r2_home_out",
+            "type": "number",
+            "description": "축소 추정 비율: 단타 때 2루 주자 홈 아웃. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
+          },
+          {
+            "name": "1B_r2_r3_safe",
+            "type": "number",
+            "description": "축소 추정 비율: 단타 때 2루 주자 3루 진루·잔류. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
+          },
+          {
+            "name": "1B_r1_r3_safe",
+            "type": "number",
+            "description": "축소 추정 비율: 단타 때 1루 주자 3루(홈 포함) 진루. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
+          },
+          {
+            "name": "1B_r1_r3_out",
+            "type": "number",
+            "description": "축소 추정 비율: 단타 때 1루 주자 아웃. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
+          },
+          {
+            "name": "1B_r1_r2_safe",
+            "type": "number",
+            "description": "축소 추정 비율: 단타 때 1루 주자 2루. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
+          },
+          {
+            "name": "2B_r1_home_safe",
+            "type": "number",
+            "description": "축소 추정 비율: 2루타 때 1루 주자 홈인. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
+          },
+          {
+            "name": "2B_r1_home_out",
+            "type": "number",
+            "description": "축소 추정 비율: 2루타 때 1루 주자 아웃. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
+          },
+          {
+            "name": "2B_r1_r3_safe",
+            "type": "number",
+            "description": "축소 추정 비율: 2루타 때 1루 주자 그 밖. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
+          },
+          {
+            "name": "fo_r3_home_safe",
+            "type": "number",
+            "description": "축소 추정 비율: 뜬공 때 3루 주자 홈인. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
+          },
+          {
+            "name": "fo_r3_home_out",
+            "type": "number",
+            "description": "축소 추정 비율: 뜬공 때 3루 주자 아웃. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
+          },
+          {
+            "name": "fo_r3_r3_safe",
+            "type": "number",
+            "description": "축소 추정 비율: 뜬공 때 3루 주자 잔류. (선수 횟수 + K × 리그 비율) / (선수 기회 + K)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kbo-2025-league-average",
+      "path": "data/kbo-2025-league-average.csv",
+      "title": "KBO 2025 리그 평균 타자의 타석 결과 확률",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "bb",
+            "type": "number",
+            "description": "볼넷 + 몸에 맞는 공 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
+          },
+          {
+            "name": "1B",
+            "type": "number",
+            "description": "1루타 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
+          },
+          {
+            "name": "2B",
+            "type": "number",
+            "description": "2루타 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
+          },
+          {
+            "name": "3B",
+            "type": "number",
+            "description": "3루타 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
+          },
+          {
+            "name": "hr",
+            "type": "number",
+            "description": "홈런 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
+          },
+          {
+            "name": "so",
+            "type": "number",
+            "description": "삼진 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
+          },
+          {
+            "name": "go",
+            "type": "number",
+            "description": "땅볼 아웃(인플레이 아웃의 절반) 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
+          },
+          {
+            "name": "fo",
+            "type": "number",
+            "description": "뜬공 아웃(인플레이 아웃의 절반) 확률(희생번트를 뺀 타석당, 소수 일곱째 자리)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mlb-bunt-outcomes-2015-2026",
+      "path": "data/mlb-bunt-outcomes-2015-2026.csv",
+      "title": "MLB 2015~2026 1~8회 무사 1루 번트 타구의 결과 상태 분포(Retrosheet)",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "outs",
+            "type": "integer",
+            "description": "번트 뒤 아웃 수"
+          },
+          {
+            "name": "runner_1b",
+            "type": "integer",
+            "description": "번트 뒤 1루 주자(1 있음)"
+          },
+          {
+            "name": "runner_2b",
+            "type": "integer",
+            "description": "번트 뒤 2루 주자"
+          },
+          {
+            "name": "runner_3b",
+            "type": "integer",
+            "description": "번트 뒤 3루 주자"
+          },
+          {
+            "name": "runs",
+            "type": "integer",
+            "description": "번트 플레이 중 득점"
+          },
+          {
+            "name": "share",
+            "type": "number",
+            "description": "비율"
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "번트 수"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mlb-re24-actual-vs-sitval-2024-2025",
+      "path": "appendix/data/mlb-re24-actual-vs-sitval-2024-2025.csv",
+      "title": "MLB 2024·2025 상태별 실제 기대 득점과 sit-val 값",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "season",
+            "type": "integer",
+            "description": "시즌"
+          },
+          {
+            "name": "outs",
+            "type": "integer",
+            "description": "아웃 수"
+          },
+          {
+            "name": "runner_1b",
+            "type": "integer",
+            "description": "1루 주자"
+          },
+          {
+            "name": "runner_2b",
+            "type": "integer",
+            "description": "2루 주자"
+          },
+          {
+            "name": "runner_3b",
+            "type": "integer",
+            "description": "3루 주자"
+          },
+          {
+            "name": "actual_re",
+            "type": "number",
+            "description": "실제 그 이닝 남은 득점 평균(Retrosheet)"
+          },
+          {
+            "name": "sitval_default",
+            "type": "number",
+            "description": "sit-val(기본 주루) 기대 득점"
+          },
+          {
+            "name": "pa",
+            "type": "integer",
+            "description": "그 상태의 타석 수"
+          }
+        ]
+      }
+    },
+    {
+      "name": "samsung-2025-lineup-scale-league",
+      "path": "lineup/players/2025/data/samsung-2025-lineup-scale-league.csv",
+      "title": "타순 실험(리그 환경 기준 생산성 배율): 삼성 2025. ×1은 리그 평균 수준",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "k",
+            "type": "number",
+            "description": "생산성 배율(출루 대 아웃의 비에 곱함). 1이 기준"
+          },
+          {
+            "name": "base",
+            "type": "number",
+            "description": "타석 순 타순의 9이닝 기대 득점"
+          },
+          {
+            "name": "best",
+            "type": "number",
+            "description": "최선 타순의 9이닝 기대 득점"
+          },
+          {
+            "name": "worst",
+            "type": "number",
+            "description": "최악 타순의 9이닝 기대 득점"
+          },
+          {
+            "name": "diff",
+            "type": "number",
+            "description": "최선 - 최악"
+          },
+          {
+            "name": "median",
+            "type": "number",
+            "description": "타순 362,880가지 값의 중앙값"
+          },
+          {
+            "name": "x1_best_value",
+            "type": "number",
+            "description": "×1의 최선 타순을 이 배율에 쓴 값"
+          },
+          {
+            "name": "x1_best_loss",
+            "type": "number",
+            "description": "이 배율의 최선 - ×1 최선 타순의 값"
+          },
+          {
+            "name": "x1_worst_value",
+            "type": "number",
+            "description": "×1의 최악 타순을 이 배율에 쓴 값"
+          },
+          {
+            "name": "x1_worst_gap",
+            "type": "number",
+            "description": "×1 최악 타순의 값 - 이 배율의 최악"
+          },
+          {
+            "name": "best_order",
+            "type": "string",
+            "description": "최선 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
+          },
+          {
+            "name": "best_ranks",
+            "type": "string",
+            "description": "최선 같은 타순의 팀 내 생산성 순위(1번부터, \" / \"로 이음)"
+          },
+          {
+            "name": "worst_order",
+            "type": "string",
+            "description": "최악 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
+          },
+          {
+            "name": "worst_ranks",
+            "type": "string",
+            "description": "최악 같은 타순의 팀 내 생산성 순위(1번부터, \" / \"로 이음)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "samsung-2025-lineup-scale-players-league",
+      "path": "lineup/players/2025/data/samsung-2025-lineup-scale-players-league.csv",
+      "title": "타순 실험(리그 환경 기준 생산성 배율): 배율별 선수 능력과 순위",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "k",
+            "type": "number",
+            "description": "생산성 배율"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "선수 이름"
+          },
+          {
+            "name": "obp",
+            "type": "number",
+            "description": "이 배율에서의 출루율"
+          },
+          {
+            "name": "slg",
+            "type": "number",
+            "description": "이 배율에서의 장타율"
+          },
+          {
+            "name": "solo",
+            "type": "number",
+            "description": "선수 실력: 그 선수 9명 타선의 9이닝 기대 득점(sit-val 기본 주루)"
+          },
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "팀 내 생산성 순위(1위가 가장 높음)"
+          },
+          {
+            "name": "ops",
+            "type": "number",
+            "description": "이 배율에서의 OPS"
+          }
+        ]
+      }
+    },
+    {
+      "name": "samsung-2025-lineup-scale-players",
+      "path": "lineup/players/2025/data/samsung-2025-lineup-scale-players.csv",
+      "title": "타순 실험(생산성 배율): 배율별 선수 능력과 순위",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "k",
+            "type": "number",
+            "description": "생산성 배율"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "선수 이름"
+          },
+          {
+            "name": "obp",
+            "type": "number",
+            "description": "이 배율에서의 출루율"
+          },
+          {
+            "name": "slg",
+            "type": "number",
+            "description": "이 배율에서의 장타율"
+          },
+          {
+            "name": "solo",
+            "type": "number",
+            "description": "선수 실력: 그 선수 9명 타선의 9이닝 기대 득점(sit-val 기본 주루)"
+          },
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "팀 내 생산성 순위(1위가 가장 높음)"
+          },
+          {
+            "name": "ops",
+            "type": "number",
+            "description": "이 배율에서의 OPS"
+          }
+        ]
+      }
+    },
+    {
+      "name": "samsung-2025-lineup-scale",
+      "path": "lineup/players/2025/data/samsung-2025-lineup-scale.csv",
+      "title": "타순 실험(생산성 배율): 삼성 2025 배율별 최선·최악 타순. ×1은 실제 기록",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "k",
+            "type": "number",
+            "description": "생산성 배율(출루 대 아웃의 비에 곱함). 1이 기준"
+          },
+          {
+            "name": "base",
+            "type": "number",
+            "description": "타석 순 타순의 9이닝 기대 득점"
+          },
+          {
+            "name": "best",
+            "type": "number",
+            "description": "최선 타순의 9이닝 기대 득점"
+          },
+          {
+            "name": "worst",
+            "type": "number",
+            "description": "최악 타순의 9이닝 기대 득점"
+          },
+          {
+            "name": "diff",
+            "type": "number",
+            "description": "최선 - 최악"
+          },
+          {
+            "name": "median",
+            "type": "number",
+            "description": "타순 362,880가지 값의 중앙값"
+          },
+          {
+            "name": "x1_best_value",
+            "type": "number",
+            "description": "×1의 최선 타순을 이 배율에 쓴 값"
+          },
+          {
+            "name": "x1_best_loss",
+            "type": "number",
+            "description": "이 배율의 최선 - ×1 최선 타순의 값"
+          },
+          {
+            "name": "x1_worst_value",
+            "type": "number",
+            "description": "×1의 최악 타순을 이 배율에 쓴 값"
+          },
+          {
+            "name": "x1_worst_gap",
+            "type": "number",
+            "description": "×1 최악 타순의 값 - 이 배율의 최악"
+          },
+          {
+            "name": "best_order",
+            "type": "string",
+            "description": "최선 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
+          },
+          {
+            "name": "best_ranks",
+            "type": "string",
+            "description": "최선 같은 타순의 팀 내 생산성 순위(1번부터, \" / \"로 이음)"
+          },
+          {
+            "name": "worst_order",
+            "type": "string",
+            "description": "최악 타순(1번부터 9번까지 선수 이름을 \" / \"로 이음)"
+          },
+          {
+            "name": "worst_ranks",
+            "type": "string",
+            "description": "최악 같은 타순의 팀 내 생산성 순위(1번부터, \" / \"로 이음)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sensitivity-bunt",
+      "path": "bunt/uncertainty/data/sensitivity-bunt.csv",
+      "title": "민감도: 주루와 땅볼 비중을 바꿨을 때 번트 손익이 바뀌는 OPS",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "variant",
+            "type": "string",
+            "description": "조건"
+          },
+          {
+            "name": "env",
+            "type": "string",
+            "description": "환경 이름: KBO 2025, MLB 2025, 9이닝 1점 ~ 9이닝 10점"
+          },
+          {
+            "name": "breakeven_re",
+            "type": "number",
+            "description": "기대 득점 기준 손익이 바뀌는 OPS"
+          },
+          {
+            "name": "breakeven_score",
+            "type": "number",
+            "description": "득점 확률 기준 손익이 바뀌는 OPS"
+          }
+        ]
+      }
+    },
+    {
+      "name": "uncertainty-bunt-breakeven",
+      "path": "bunt/uncertainty/data/uncertainty-bunt-breakeven.csv",
+      "title": "불확실성: 번트 손익이 바뀌는 OPS의 95% 구간",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "env",
+            "type": "string",
+            "description": "환경 이름: KBO 2025, MLB 2025, 9이닝 1점 ~ 9이닝 10점"
+          },
+          {
+            "name": "measure",
+            "type": "string",
+            "description": "re(기대 득점) 또는 score(득점 확률)"
+          },
+          {
+            "name": "breakeven_ops",
+            "type": "number",
+            "description": "번트 이득이 손해로 바뀌는 OPS(0.05 간격 사이 직선)"
+          },
+          {
+            "name": "lo",
+            "type": "number",
+            "description": "95% 구간 아래"
+          },
+          {
+            "name": "hi",
+            "type": "number",
+            "description": "95% 구간 위"
+          }
+        ]
+      }
+    },
+    {
+      "name": "uncertainty-bunt",
+      "path": "bunt/uncertainty/data/uncertainty-bunt.csv",
+      "title": "불확실성: 번트 손익의 95% 구간(번트 결과 분포 3,671개를 5,000번 다시 뽑음)",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "env",
+            "type": "string",
+            "description": "환경 이름: KBO 2025, MLB 2025, 9이닝 1점 ~ 9이닝 10점"
+          },
+          {
+            "name": "k",
+            "type": "number",
+            "description": "현재 타자: KBO 2025 평균 타자의 볼넷·안타 비율에 곱한 배수"
+          },
+          {
+            "name": "ops",
+            "type": "number",
+            "description": "현재 타자의 OPS"
+          },
+          {
+            "name": "d_re",
+            "type": "number",
+            "description": "기대 득점 변화(실제 분포)"
+          },
+          {
+            "name": "d_re_lo",
+            "type": "number",
+            "description": "95% 구간 아래"
+          },
+          {
+            "name": "d_re_hi",
+            "type": "number",
+            "description": "95% 구간 위"
+          },
+          {
+            "name": "d_score",
+            "type": "number",
+            "description": "득점 확률 변화(실제 분포)"
+          },
+          {
+            "name": "d_score_lo",
+            "type": "number",
+            "description": "95% 구간 아래"
+          },
+          {
+            "name": "d_score_hi",
+            "type": "number",
+            "description": "95% 구간 위"
+          }
+        ]
+      }
+    },
+    {
+      "name": "uncertainty-dispersion-corr",
+      "path": "lineup/players/2025/data/uncertainty-dispersion-corr.csv",
+      "title": "불확실성: 선수 실력 분산 지표와 타순 차이의 상관(구단 10개)",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "x",
+            "type": "string",
+            "description": "분산 지표"
+          },
+          {
+            "name": "y",
+            "type": "string",
+            "description": "타순 차이"
+          },
+          {
+            "name": "method",
+            "type": "string",
+            "description": "pearson 또는 spearman"
+          },
+          {
+            "name": "r",
+            "type": "number",
+            "description": "상관계수"
+          },
+          {
+            "name": "lo",
+            "type": "number",
+            "description": "부트스트랩 95% 구간 아래(구단 복원추출 5,000번)"
+          },
+          {
+            "name": "hi",
+            "type": "number",
+            "description": "95% 구간 위"
+          },
+          {
+            "name": "p",
+            "type": "number",
+            "description": "양측 순열 검정 p값(20,000번)"
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "구단 수"
+          },
+          {
+            "name": "p_holm",
+            "type": "number",
+            "description": "Holm 보정 p값(이 표의 16번 비교)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "uncertainty-lineup-gap",
+      "path": "lineup/players/2025/data/uncertainty-lineup-gap.csv",
+      "title": "불확실성: 최선·최악 타순 차이의 95% 구간(선수 타석 결과를 구단마다 500번 다시 뽑음)",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "team",
+            "type": "string",
+            "description": "KBO 구단"
+          },
+          {
+            "name": "diff",
+            "type": "number",
+            "description": "최선 - 최악(타순 실험)"
+          },
+          {
+            "name": "lo",
+            "type": "number",
+            "description": "95% 구간 아래"
+          },
+          {
+            "name": "hi",
+            "type": "number",
+            "description": "95% 구간 위"
+          },
+          {
+            "name": "share_positive",
+            "type": "number",
+            "description": "다시 뽑은 표본에서 최선 타순이 최악 타순보다 나은 비율"
+          },
+          {
+            "name": "n_boot",
+            "type": "integer",
+            "description": "다시 뽑은 횟수"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kbo-2025-runner-league",
+      "path": "lineup/players/2025/data/kbo-2025-runner-league.json",
+      "title": "KBO 2025 리그 공통 주루값(sit-val RunnerStats 형식)",
+      "format": "json",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "sitval-input-mlb-2024",
+      "path": "data/sitval-input-mlb-2024.json",
+      "title": "MLB 2024 리그 타격 합계와 주루(sit-val 입력 형식)",
+      "format": "json",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "sitval-input-mlb-2025",
+      "path": "data/sitval-input-mlb-2025.json",
+      "title": "MLB 2025 리그 타격 합계와 주루(sit-val 입력 형식)",
+      "format": "json",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "lineup-benchmarks",
+      "path": "lineup/players/2025/data/lineup-benchmarks.csv",
+      "title": "타순 실험(득점 분포): 비교 타순의 9이닝 기대 득점과 전체 분포 안의 위치",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "team",
+            "type": "string",
+            "description": "KBO 구단"
+          },
+          {
+            "name": "scenario",
+            "type": "string",
+            "description": "계산 조건(default-runner: 모든 선수에게 sit-val 기본 주루)"
+          },
+          {
+            "name": "rule",
+            "type": "string",
+            "description": "타순을 정한 규칙(pa: 타석수순, games: 경기수순(출장 경기 내림차순), ops·obp·slg: 그 값 내림차순, best: 최선, worst: 최악, mean: 전체 순열의 평균)"
+          },
+          {
+            "name": "re9",
+            "type": "number",
+            "description": "9이닝 기대 득점"
+          },
+          {
+            "name": "loss",
+            "type": "number",
+            "description": "최선 대비 손실(최선 - 이 타순, 9이닝당 점)"
+          },
+          {
+            "name": "loss_season",
+            "type": "number",
+            "description": "최선 대비 손실 × 144경기"
+          },
+          {
+            "name": "gain_vs_mean",
+            "type": "number",
+            "description": "이 타순 - 전체 평균(9이닝당 점)"
+          },
+          {
+            "name": "percentile",
+            "type": "number",
+            "description": "중간순위 백분위: 100 × (더 낮은 타순 수 + 0.5 × 동률 수) / 362,880"
+          },
+          {
+            "name": "range_position",
+            "type": "number",
+            "description": "범위 내 위치: 100 × (이 타순 - 최악) / (최선 - 최악)"
+          },
+          {
+            "name": "order",
+            "type": "string",
+            "description": "1번부터 9번까지 선수 이름을 \" / \"로 이음(mean은 빈칸)"
+          },
+          {
+            "name": "order_ids",
+            "type": "string",
+            "description": "1번부터 9번까지 선수 ID를 \" / \"로 이음(mean은 빈칸)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lineup-distribution",
+      "path": "lineup/players/2025/data/lineup-distribution.csv",
+      "title": "타순 실험(득점 분포): 구단별 362,880개 타순 값의 분포 요약",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "team",
+            "type": "string",
+            "description": "KBO 구단"
+          },
+          {
+            "name": "scenario",
+            "type": "string",
+            "description": "계산 조건(default-runner: 모든 선수에게 sit-val 기본 주루)"
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "계산한 타순 수"
+          },
+          {
+            "name": "mean",
+            "type": "number",
+            "description": "평균"
+          },
+          {
+            "name": "sd",
+            "type": "number",
+            "description": "모집단 표준편차"
+          },
+          {
+            "name": "skew",
+            "type": "number",
+            "description": "왜도(0이면 좌우 대칭, 양수면 높은 득점 쪽 꼬리가 길다)"
+          },
+          {
+            "name": "kurtosis_excess",
+            "type": "number",
+            "description": "초과 첨도(정규분포는 0)"
+          },
+          {
+            "name": "min",
+            "type": "number",
+            "description": "최악 타순의 값"
+          },
+          {
+            "name": "p1",
+            "type": "number",
+            "description": "1백분위수(오름차순 ceil(pN)번째 값)"
+          },
+          {
+            "name": "p5",
+            "type": "number",
+            "description": "5백분위수(오름차순 ceil(pN)번째 값)"
+          },
+          {
+            "name": "p10",
+            "type": "number",
+            "description": "10백분위수(오름차순 ceil(pN)번째 값)"
+          },
+          {
+            "name": "p50",
+            "type": "number",
+            "description": "50백분위수(오름차순 ceil(pN)번째 값)"
+          },
+          {
+            "name": "p90",
+            "type": "number",
+            "description": "90백분위수(오름차순 ceil(pN)번째 값)"
+          },
+          {
+            "name": "p95",
+            "type": "number",
+            "description": "95백분위수(오름차순 ceil(pN)번째 값)"
+          },
+          {
+            "name": "p99",
+            "type": "number",
+            "description": "99백분위수(오름차순 ceil(pN)번째 값)"
+          },
+          {
+            "name": "max",
+            "type": "number",
+            "description": "최선 타순의 값"
+          },
+          {
+            "name": "range",
+            "type": "number",
+            "description": "최선 - 최악"
+          },
+          {
+            "name": "mid80",
+            "type": "number",
+            "description": "중앙 80% 폭(P90 - P10)"
+          },
+          {
+            "name": "loss_pa",
+            "type": "number",
+            "description": "타석수순의 최선 대비 손실"
+          },
+          {
+            "name": "loss_games",
+            "type": "number",
+            "description": "경기수순의 최선 대비 손실"
+          },
+          {
+            "name": "loss_ops",
+            "type": "number",
+            "description": "OPS순의 최선 대비 손실"
+          },
+          {
+            "name": "loss_mean",
+            "type": "number",
+            "description": "전체 평균의 최선 대비 손실"
+          },
+          {
+            "name": "n_best",
+            "type": "integer",
+            "description": "최선과 동률인 타순 수"
+          },
+          {
+            "name": "n_worst",
+            "type": "integer",
+            "description": "최악과 동률인 타순 수"
+          },
+          {
+            "name": "n_top1",
+            "type": "integer",
+            "description": "상위 1% 집합의 타순 수(경계 동률 포함)"
+          },
+          {
+            "name": "n_bottom1",
+            "type": "integer",
+            "description": "하위 1% 집합의 타순 수(경계 동률 포함)"
+          },
+          {
+            "name": "n_overlap",
+            "type": "integer",
+            "description": "상위·하위 1%에 모두 든 타순 수"
+          },
+          {
+            "name": "near_005",
+            "type": "integer",
+            "description": "최선 대비 손실이 0.005점 이하인 타순 수"
+          },
+          {
+            "name": "near_010",
+            "type": "integer",
+            "description": "최선 대비 손실이 0.010점 이하인 타순 수"
+          },
+          {
+            "name": "near_020",
+            "type": "integer",
+            "description": "최선 대비 손실이 0.020점 이하인 타순 수"
+          },
+          {
+            "name": "near_050",
+            "type": "integer",
+            "description": "최선 대비 손실이 0.050점 이하인 타순 수"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lineup-density",
+      "path": "lineup/players/2025/data/lineup-density.csv",
+      "title": "타순 실험(득점 분포): 9이닝 기대 득점 0.002점 구간별 타순 비율과 정규분포",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "team",
+            "type": "string",
+            "description": "KBO 구단"
+          },
+          {
+            "name": "scenario",
+            "type": "string",
+            "description": "계산 조건(default-runner: 모든 선수에게 sit-val 기본 주루)"
+          },
+          {
+            "name": "re9",
+            "type": "number",
+            "description": "구간 가운데의 9이닝 기대 득점"
+          },
+          {
+            "name": "z",
+            "type": "number",
+            "description": "구간 가운데가 평균에서 표준편차의 몇 배 떨어졌는지"
+          },
+          {
+            "name": "share",
+            "type": "number",
+            "description": "이 구간에 든 타순의 비율(%)"
+          },
+          {
+            "name": "normal",
+            "type": "number",
+            "description": "평균과 표준편차가 같은 정규분포에서 이 구간에 들 비율(%)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lineup-slots",
+      "path": "lineup/players/2025/data/lineup-slots.csv",
+      "title": "타순 실험(득점 분포): 상·하위 타순에서 선수별 자리 비율과 자리 고정 손실",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "team",
+            "type": "string",
+            "description": "KBO 구단"
+          },
+          {
+            "name": "scenario",
+            "type": "string",
+            "description": "계산 조건(default-runner: 모든 선수에게 sit-val 기본 주루)"
+          },
+          {
+            "name": "group",
+            "type": "string",
+            "description": "타순 집합(top1: 상위 1%, bottom1: 하위 1%, within010: 최선에서 0.010점 이내)"
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "집합의 타순 수"
+          },
+          {
+            "name": "player_id",
+            "type": "integer",
+            "description": "KBO 선수 ID"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "선수 이름"
+          },
+          {
+            "name": "pa_rank",
+            "type": "integer",
+            "description": "팀 9명 안의 타석수 순위(타석수순에서 서는 자리)"
+          },
+          {
+            "name": "slot",
+            "type": "integer",
+            "description": "타순 자리(1~9번)"
+          },
+          {
+            "name": "share",
+            "type": "number",
+            "description": "집합에서 이 선수가 이 자리에 선 비율(전체 순열이면 1/9)"
+          },
+          {
+            "name": "fixed_slot_loss",
+            "type": "number",
+            "description": "이 선수를 이 자리에 고정하고 나머지를 가장 좋게 짰을 때의 최선 대비 손실(집합과 무관)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lineup-histogram",
+      "path": "lineup/players/2025/data/lineup-histogram.csv",
+      "title": "타순 실험(득점 분포): 최선 대비 손실 0.002점 구간별 타순 수",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "team",
+            "type": "string",
+            "description": "KBO 구단"
+          },
+          {
+            "name": "scenario",
+            "type": "string",
+            "description": "계산 조건(default-runner: 모든 선수에게 sit-val 기본 주루)"
+          },
+          {
+            "name": "loss_lo",
+            "type": "number",
+            "description": "구간 왼쪽(초과. 첫 구간은 손실 0을 포함)"
+          },
+          {
+            "name": "loss_hi",
+            "type": "number",
+            "description": "구간 오른쪽(이하)"
+          },
+          {
+            "name": "count",
+            "type": "integer",
+            "description": "타순 수"
+          },
+          {
+            "name": "share",
+            "type": "number",
+            "description": "타순 비율(%)"
+          },
+          {
+            "name": "cum_share",
+            "type": "number",
+            "description": "손실이 loss_hi 이하인 타순의 비율(%)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lineup-stability",
+      "path": "lineup/players/2025/data/lineup-stability.csv",
+      "title": "타순 실험(득점 분포): 선수 타석을 다시 뽑았을 때 최선·타석수순·OPS순의 차이",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "team",
+            "type": "string",
+            "description": "KBO 구단"
+          },
+          {
+            "name": "a",
+            "type": "string",
+            "description": "앞 타순(best, ops, games)"
+          },
+          {
+            "name": "b",
+            "type": "string",
+            "description": "뒤 타순(pa, ops, games)"
+          },
+          {
+            "name": "diff",
+            "type": "number",
+            "description": "원래 기록에서 a - b(9이닝당 점)"
+          },
+          {
+            "name": "median",
+            "type": "number",
+            "description": "다시 뽑은 표본에서 a - b의 중앙값"
+          },
+          {
+            "name": "lo",
+            "type": "number",
+            "description": "2.5백분위"
+          },
+          {
+            "name": "hi",
+            "type": "number",
+            "description": "97.5백분위"
+          },
+          {
+            "name": "share_flipped",
+            "type": "number",
+            "description": "차이의 부호가 원래와 반대인 표본의 비율"
+          },
+          {
+            "name": "n_boot",
+            "type": "integer",
+            "description": "다시 뽑은 횟수"
+          }
+        ]
+      }
+    },
+    {
+      "name": "run-manifest",
+      "path": "lineup/players/2025/data/run-manifest.json",
+      "title": "타순 실험(득점 분포): 입력·결과 해시, 엔진 버전, 설정, 검증 결과",
+      "format": "json",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "bunt-safe-rate",
+      "path": "bunt/league/data/bunt-safe-rate.csv",
+      "title": "번트 실험: 번트가 이득이 되는 타자 생존 비율",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "fail_share",
+            "type": "number",
+            "description": "타자가 살지 못한 번트 가운데 번트 실패(1사 1루)의 비율"
+          },
+          {
+            "name": "safe_rate_re",
+            "type": "number",
+            "description": "기대 득점 기준 번트와 강공이 같아지는 타자 생존 비율"
+          },
+          {
+            "name": "safe_rate_score",
+            "type": "number",
+            "description": "득점 확률 기준 번트와 강공이 같아지는 타자 생존 비율"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bunt-runs-extended",
+      "path": "bunt/runs/data/bunt-runs-extended.csv",
+      "title": "번트 실험: 9이닝 1~30점 환경",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "env_runs9",
+            "type": "number",
+            "description": "환경의 9이닝 기대 득점(평균 타자 9명 타선)"
+          },
+          {
+            "name": "env_obp",
+            "type": "number",
+            "description": "그 환경 평균 타자의 출루율"
+          },
+          {
+            "name": "env_ops",
+            "type": "number",
+            "description": "그 환경 평균 타자의 OPS"
+          },
+          {
+            "name": "nofail_d_re",
+            "type": "number",
+            "description": "환경 평균 타자의 기대 득점 변화(번트 실패 제외 - 강공)"
+          },
+          {
+            "name": "nofail_breakeven_re",
+            "type": "number",
+            "description": "기대 득점 기준 번트가 손해로 바뀌는 OPS(번트 실패 제외). 비어 있으면 계산한 OPS 범위에서 손해로 바뀌지 않는다"
+          },
+          {
+            "name": "nofail_d_score",
+            "type": "number",
+            "description": "환경 평균 타자의 득점 확률 변화(번트 실패 제외 - 강공)"
+          },
+          {
+            "name": "nofail_breakeven_score",
+            "type": "number",
+            "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 실패 제외). 비어 있으면 계산한 OPS 범위에서 손해로 바뀌지 않는다"
+          },
+          {
+            "name": "safe_d_re",
+            "type": "number",
+            "description": "환경 평균 타자의 기대 득점 변화(번트 전원 생존 - 강공)"
+          },
+          {
+            "name": "safe_breakeven_re",
+            "type": "number",
+            "description": "기대 득점 기준 번트가 손해로 바뀌는 OPS(번트 전원 생존). 비어 있으면 계산한 OPS 범위에서 손해로 바뀌지 않는다"
+          },
+          {
+            "name": "safe_d_score",
+            "type": "number",
+            "description": "환경 평균 타자의 득점 확률 변화(번트 전원 생존 - 강공)"
+          },
+          {
+            "name": "safe_breakeven_score",
+            "type": "number",
+            "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 전원 생존). 비어 있으면 계산한 OPS 범위에서 손해로 바뀌지 않는다"
+          }
+        ]
+      }
+    },
+    {
+      "name": "slot-importance",
+      "path": "lineup/synthetic/data/slot-importance.csv",
+      "title": "타순 실험(가상 타선): 타순 자리의 중요도",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "ops",
+            "type": "number",
+            "description": "바꾼 타자의 OPS"
+          },
+          {
+            "name": "factor",
+            "type": "number",
+            "description": "리그 평균 타자의 볼넷·안타 비율에 곱한 배수"
+          },
+          {
+            "name": "obp",
+            "type": "number",
+            "description": "바꾼 타자의 출루율"
+          },
+          {
+            "name": "slot",
+            "type": "integer",
+            "description": "바꾼 타순 자리(1~9)"
+          },
+          {
+            "name": "base",
+            "type": "number",
+            "description": "9명이 모두 리그 평균 타자인 타선의 9이닝 기대 득점"
+          },
+          {
+            "name": "runs",
+            "type": "number",
+            "description": "그 자리만 바꾼 타선의 9이닝 기대 득점"
+          },
+          {
+            "name": "delta",
+            "type": "number",
+            "description": "runs - base"
+          },
+          {
+            "name": "delta_144",
+            "type": "number",
+            "description": "delta에 144를 곱한 값"
+          },
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "같은 OPS 안에서 변화 크기의 순위(1이 가장 큼)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "slot-obp-slg",
+      "path": "lineup/synthetic/data/slot-obp-slg.csv",
+      "title": "타순 실험(가상 타선): 타순 자리별 출루율·장타율 중요도",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "step",
+            "type": "string",
+            "description": "올리는 양의 기준: point(.030), sd(KBO 2025 구단별 타석 상위 9명 90명의 표준편차)"
+          },
+          {
+            "name": "stat",
+            "type": "string",
+            "description": "올린 것: obp(출루율만) 또는 slg(장타율만)"
+          },
+          {
+            "name": "amount",
+            "type": "number",
+            "description": "올린 양"
+          },
+          {
+            "name": "obp",
+            "type": "number",
+            "description": "바꾼 타자의 출루율"
+          },
+          {
+            "name": "slg",
+            "type": "number",
+            "description": "바꾼 타자의 장타율"
+          },
+          {
+            "name": "slot",
+            "type": "integer",
+            "description": "타순 자리(1~9)"
+          },
+          {
+            "name": "runs",
+            "type": "number",
+            "description": "9이닝 기대 득점"
+          },
+          {
+            "name": "delta",
+            "type": "number",
+            "description": "9명 모두 리그 평균 타자일 때와의 차이"
+          },
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "같은 step·stat 안에서 delta가 큰 순위(1 = 가장 중요)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "slot-type",
+      "path": "lineup/synthetic/data/slot-type.csv",
+      "title": "타순 실험(가상 타선): 출루형과 장타형의 자리",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "ops",
+            "type": "number",
+            "description": "바꾼 타자의 OPS"
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "onbase(출루형), balanced(균형형), power(장타형)"
+          },
+          {
+            "name": "obp",
+            "type": "number",
+            "description": "바꾼 타자의 출루율"
+          },
+          {
+            "name": "slg",
+            "type": "number",
+            "description": "바꾼 타자의 장타율"
+          },
+          {
+            "name": "bb",
+            "type": "number",
+            "description": "타석당 볼넷 확률"
+          },
+          {
+            "name": "1B",
+            "type": "number",
+            "description": "타석당 1루타 확률"
+          },
+          {
+            "name": "2B",
+            "type": "number",
+            "description": "타석당 2루타 확률"
+          },
+          {
+            "name": "3B",
+            "type": "number",
+            "description": "타석당 3루타 확률"
+          },
+          {
+            "name": "hr",
+            "type": "number",
+            "description": "타석당 홈런 확률"
+          },
+          {
+            "name": "solo",
+            "type": "number",
+            "description": "그 타자 9명으로만 짠 타선의 9이닝 기대 득점"
+          },
+          {
+            "name": "slot",
+            "type": "integer",
+            "description": "바꾼 타순 자리(1~9)"
+          },
+          {
+            "name": "runs",
+            "type": "number",
+            "description": "그 자리만 바꾼 타선의 9이닝 기대 득점"
+          },
+          {
+            "name": "delta",
+            "type": "number",
+            "description": "runs - 9명이 모두 리그 평균 타자인 타선의 값"
+          },
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "같은 OPS·유형 안에서 runs가 높은 순위(1이 가장 높음)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "slot-pair",
+      "path": "lineup/synthetic/data/slot-pair.csv",
+      "title": "타순 실험(가상 타선): 출루형 1명과 장타형 1명의 자리 조합",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "ops",
+            "type": "number",
+            "description": "두 타자의 OPS"
+          },
+          {
+            "name": "onbase_slot",
+            "type": "integer",
+            "description": "출루형의 타순 자리(1~9)"
+          },
+          {
+            "name": "power_slot",
+            "type": "integer",
+            "description": "장타형의 타순 자리(1~9)"
+          },
+          {
+            "name": "gap",
+            "type": "integer",
+            "description": "(장타형 자리 - 출루형 자리)를 9로 나눈 나머지"
+          },
+          {
+            "name": "runs",
+            "type": "number",
+            "description": "두 명을 바꾼 타선의 9이닝 기대 득점"
+          },
+          {
+            "name": "delta",
+            "type": "number",
+            "description": "runs - 9명이 모두 리그 평균 타자인 타선의 값"
+          },
+          {
+            "name": "synergy",
+            "type": "number",
+            "description": "delta - 한 명씩 바꿨을 때 delta의 합"
+          },
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "같은 OPS 안에서 runs가 높은 순위(1이 가장 높음)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "slot-rank",
+      "path": "lineup/synthetic/data/slot-rank.csv",
+      "title": "타순 실험(가상 타선): 뽑은 타선의 자리별 평균 순위",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "sample",
+            "type": "string",
+            "description": "ops(OPS만 다른 타자), mix0.5·mix1·mix2(출루·장타 구성도 다른 타자, 흩어짐 0.5·1·2배), players(실제 선수)"
+          },
+          {
+            "name": "rank_by",
+            "type": "string",
+            "description": "순위 기준: ops(OPS 순), solo(그 타자 9명 타선의 9이닝 기대 득점 순)"
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "description": "best(최선) 또는 worst(최악)"
+          },
+          {
+            "name": "slot",
+            "type": "integer",
+            "description": "타순 자리(1~9)"
+          },
+          {
+            "name": "mean_rank",
+            "type": "number",
+            "description": "그 자리에 선 타자의 타선 내 순위 평균(1 = 가장 잘 치는 타자)"
+          },
+          {
+            "name": "ci95",
+            "type": "number",
+            "description": "평균 순위의 95% 구간 반폭"
+          },
+          {
+            "name": "p_first",
+            "type": "number",
+            "description": "1위 타자가 선 비율(0~1)"
+          },
+          {
+            "name": "p_last",
+            "type": "number",
+            "description": "9위 타자가 선 비율(0~1)"
+          },
+          {
+            "name": "obp",
+            "type": "number",
+            "description": "그 자리에 선 타자의 평균 출루율"
+          },
+          {
+            "name": "slg",
+            "type": "number",
+            "description": "그 자리에 선 타자의 평균 장타율"
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "뽑은 타선 수"
+          },
+          {
+            "name": "best_worst",
+            "type": "number",
+            "description": "최선 - 최악 차이의 평균(9이닝 기대 득점)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "slot-rank-check",
+      "path": "lineup/synthetic/data/slot-rank-check.csv",
+      "title": "타순 실험(가상 타선): 빠른 탐색과 10개 구단 전수 결과의 대조",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "team",
+            "type": "string",
+            "description": "KBO 구단"
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "description": "best(최선) 또는 worst(최악)"
+          },
+          {
+            "name": "search",
+            "type": "number",
+            "description": "빠른 탐색이 찾은 값"
+          },
+          {
+            "name": "exhaustive",
+            "type": "number",
+            "description": "전수 계산의 값"
+          },
+          {
+            "name": "diff",
+            "type": "number",
+            "description": "search - exhaustive"
+          },
+          {
+            "name": "same_order",
+            "type": "boolean",
+            "description": "두 타순이 같은가"
+          },
+          {
+            "name": "evals",
+            "type": "integer",
+            "description": "탐색에서 계산한 타순 수"
+          }
+        ]
+      }
+    },
+    {
+      "name": "runner-rates-mlb",
+      "path": "model/data/runner-rates-mlb.csv",
+      "title": "모델과 검증: MLB 주루값의 sit-val 기본값과 실측값",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "season",
+            "type": "integer",
+            "description": "시즌"
+          },
+          {
+            "name": "item",
+            "type": "string",
+            "description": "sit-val 주루값 항목"
+          },
+          {
+            "name": "sitval_default",
+            "type": "number",
+            "description": "sit-val 기본값"
+          },
+          {
+            "name": "actual",
+            "type": "number",
+            "description": "Retrosheet 타석 기록으로 뽑은 값"
+          }
+        ]
+      }
+    },
+    {
+      "name": "runner-actual-runs",
+      "path": "model/data/runner-actual-runs.csv",
+      "title": "모델과 검증: 주루값을 바꿨을 때의 타석당 득점",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "league",
+            "type": "string",
+            "description": "MLB 또는 KBO"
+          },
+          {
+            "name": "season",
+            "type": "integer",
+            "description": "시즌"
+          },
+          {
+            "name": "runner",
+            "type": "string",
+            "description": "주루값: default(sit-val 기본값), actual(전부 실측), actual_<항목>(그 항목만 실측)"
+          },
+          {
+            "name": "reach_on_error",
+            "type": "string",
+            "description": "실책 출루를 out(아웃) 또는 single(단타)로 넣었는가"
+          },
+          {
+            "name": "model_per_pa",
+            "type": "number",
+            "description": "모델의 타석당 득점"
+          },
+          {
+            "name": "actual_per_pa",
+            "type": "number",
+            "description": "실제 타석당 득점(희생번트 제외 타석)"
+          },
+          {
+            "name": "diff_pct",
+            "type": "number",
+            "description": "(모델 / 실제 - 1) × 100"
+          },
+          {
+            "name": "bunt_gap_model",
+            "type": "number",
+            "description": "모델의 무사 1루 - 1사 2루 기대 득점"
+          },
+          {
+            "name": "bunt_gap_actual",
+            "type": "number",
+            "description": "실제의 같은 차이(KBO는 상황별 기록이 없어 비움)"
+          }
+        ]
+      }
+    }
+  ]
 }

@@ -4,6 +4,11 @@
 
 이 질문에서 출발해 야구의 기대 득점을 계산하는 방법을 조사했고, 다른 사람도 직접 실험할 수 있도록 [sit-val](https://github.com/underhand-lab/sit-val)을 개발했다. 이후 기존에 알려진 야구 전략들을 직접 검증하고, 조건에 따라 결과가 어떻게 달라지는지 확인한 실험들을 이곳에 모았다.
 
+**MLB에서 나온 통념이 KBO와 사회인 야구에서도 통하는가?**
+
+- 특정 사회인 리그를 재현한 것이 아니라, 득점 수준과 타자 구성 등을 바꿔 가며 기존 통념이 어디까지 유지되는지 살펴보았다.
+- 실책과 도루가 많은 환경은 다루지 않았다.
+
 야구 상태 전이를 흡수 마르코프 연쇄로 모델링해 상황별 기대 득점(RE24)을 계산하고, 번트의 손익을 실험한다. 계산 엔진은 [sit-val](https://github.com/underhand-lab/sit-val)의 sit-val-core 패키지다.
 
 ## 웹에서 보기
@@ -100,6 +105,13 @@
 | [lineup/players/2025/data/samsung-2025-lineup-scale-league.csv](lineup/players/2025/data/samsung-2025-lineup-scale-league.csv), [lineup/players/2025/data/samsung-2025-lineup-scale-players-league.csv](lineup/players/2025/data/samsung-2025-lineup-scale-players-league.csv) | 타순 실험(리그 환경 기준 생산성 배율): 같은 표, 리그 평균 수준을 ×1로 | 모델 계산 |
 | [lineup/players/2025/data/kbo-2025-lineup-scale-league.csv](lineup/players/2025/data/kbo-2025-lineup-scale-league.csv), [lineup/players/2025/data/kbo-2025-lineup-scale-league-rank.csv](lineup/players/2025/data/kbo-2025-lineup-scale-league-rank.csv) | 타순 실험(리그 환경 기준 생산성 배율, 10개 구단): 구단·배율별 최선·최악 타순과 자리별 생산성 순위 | 모델 계산 |
 
+### 모델과 검증
+
+| 파일 | 내용 | 출처 |
+| --- | --- | --- |
+| [model/data/runner-rates-mlb.csv](model/data/runner-rates-mlb.csv) | MLB 2024·2025 주루값의 sit-val 기본값과 실측값 | Retrosheet 타석 기록으로 계산 |
+| [model/data/runner-actual-runs.csv](model/data/runner-actual-runs.csv) | 주루값과 실책 출루 처리를 바꿨을 때의 타석당 득점(MLB 2024·2025, KBO 2025) | 모델 계산 |
+
 ### 부록
 
 | 파일 | 내용 | 출처 |
@@ -135,7 +147,7 @@ python3 -m venv analysis/.venv && analysis/.venv/bin/pip install -r analysis/req
   - 타석 수나 기록실의 출루율·장타율이 있어야 하는 `lineup/scripts/dispersion.py`, `lineup/scripts/uncertainty.py`, `lineup/scripts/distribution-stability.py`와 표를 만드는 `analysis/build-kbo-inputs.py`는 `analysis/work/kbo/`의 원본이 있어야 돈다.
   - 주루값을 새로 뽑는 `lineup/scripts/runner-profiles.py`는 문자중계 원본이 있어야 돈다.
   - 나머지 타순·번트 스크립트는 저장소의 표만으로 다시 돌릴 수 있다.
-- 스크립트는 실험 폴더의 `scripts/`(`bunt/scripts/`, `lineup/scripts/`, `appendix/scripts/`)에 두고, 여러 실험이 함께 쓰는 코드는 `analysis/`에 둔다.
+- 스크립트는 실험 폴더의 `scripts/`(`bunt/scripts/`, `lineup/scripts/`, `model/scripts/`, `appendix/scripts/`)에 두고, 여러 실험이 함께 쓰는 코드는 `analysis/`에 둔다.
   - 아래 경로와 명령은 저장소 맨 위에서 실행할 때 기준이다(예: `analysis/.venv/bin/python bunt/scripts/by-ops.py`).
   - 공통 코드: `paths.py`(경로), `kbo.py`(KBO 입력 읽기), `sitval_engine.py`(엔진 호출), `stats.py`(신뢰구간, 순위 상관, 순열 검정, Holm 보정, 다항 재표집. 난수 시드 고정).
   - 번트 실험의 환경, 타자 단계, 번트 결과 분포는 `bunt/scripts/envs.py`에 있다.
@@ -176,6 +188,12 @@ python3 -m venv analysis/.venv && analysis/.venv/bin/pip install -r analysis/req
 | `lineup/scripts/uncertainty.py` | 타순 실험의 신뢰구간, 상관 검정과 비교 횟수 보정(1분 남짓, 난수 시드 고정). 결과를 `lineup/players/2025/data/`에 저장 | `lineup/scripts/extremes.py`와 `lineup/scripts/dispersion.py`의 결과, sit-val, `work/kbo/`의 KBO 기록실 원본(공개하지 않음) |
 | `lineup/scripts/scale.py [league]` | 타순 실험(생산성 배율): 삼성 9명의 생산성 배율별 최선·최악 타순. `league`를 주면 리그 평균 수준을 ×1로 둔다 | `data/`의 선수 능력, sit-val |
 | `lineup/scripts/scale-league.py` | 타순 실험(리그 환경 기준 생산성 배율, 10개 구단): 구단 10개 × 배율 5개의 9! 전수 계산(6코어에서 1시간 남짓) | `data/`의 선수 능력, sit-val |
+
+### 모델과 검증(`model/scripts/`)
+
+| 스크립트 | 하는 일 | 필요한 원본 |
+| --- | --- | --- |
+| `model/scripts/runner-actual.py` | 주루값을 실측으로 바꿨을 때의 타석당 득점. 결과를 `model/data/`에 저장 | Retrosheet 2024·2025, `data/`의 입력, KBO 리그 공통 주루값, sit-val |
 
 ### 부록(`appendix/scripts/`)
 
