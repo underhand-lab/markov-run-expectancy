@@ -48,6 +48,7 @@ jobs:
       - name: 빠른 계산
         run: |
           python bunt/scripts/by-ops.py
+          python bunt/scripts/amateur.py
           python appendix/scripts/bunt-by-batting-average.py
           python lineup/scripts/rank.py
           python bunt/scripts/uncertainty.py

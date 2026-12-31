@@ -83,6 +83,7 @@ OPS순=OPS順=By OPS
 번트 결과 =バントの結果 =Bunt outcomes 
 실제 분포=実際の分布=Actual
 실패 제외=失敗を除外=Failures removed
+전원 생존=全員生存=All safe
 배수=倍数=Multiplier
 배율=倍率=Multiplier
 환경=環境=Environment

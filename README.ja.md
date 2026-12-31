@@ -55,14 +55,16 @@
 
 | ファイル | 内容 | 出典 |
 | --- | --- | --- |
-| [bunt/league/data/bunt-league.csv](bunt/league/data/bunt-league.csv) | 実際のリーグ（KBO 2025、MLB 2025）：打者の生産性（OPS）ごとの強攻とバント（必ず成功、失敗を除外、実際の分布）の期待得点と得点確率 | モデル計算 |
+| [bunt/league/data/bunt-league.csv](bunt/league/data/bunt-league.csv) | 実際のリーグ（KBO 2025、MLB 2025）：打者の生産性（OPS）ごとの強攻とバント（必ず成功、失敗を除外、全員生存、実際の分布）の期待得点と得点確率 | モデル計算 |
 | [bunt/league/data/bunt-league-fine.csv](bunt/league/data/bunt-league-fine.csv) | 実際のリーグ（KBO 2025、MLB 2025）：同じ計算を四球・安打の倍数0\~2、0.05刻みで行った結果（グラフと OPS スライダー） | モデル計算 |
 | [bunt/league/data/bunt-league-env-average.csv](bunt/league/data/bunt-league-env-average.csv) | 実際のリーグ（KBO 2025、MLB 2025）：各環境の平均打者 OPS でのバントの損益（グラフの◆） | モデル計算 |
 | [bunt/league/data/bunt-league-breakeven.csv](bunt/league/data/bunt-league-breakeven.csv) | 実際のリーグ（KBO 2025、MLB 2025）：環境ごとのバントが損に変わる OPS | モデル計算 |
-| [bunt/runs/data/bunt-runs.csv](bunt/runs/data/bunt-runs.csv) | 得点環境（9イニング1\~10点）：打者の生産性（OPS）ごとの強攻とバント（必ず成功、失敗を除外、実際の分布）の期待得点と得点確率 | モデル計算 |
+| [bunt/league/data/bunt-safe-rate.csv](bunt/league/data/bunt-safe-rate.csv) | 実際のリーグ（KBO 2025）の平均打者：バント失敗の割合ごとの、バントが得になる打者の生存の割合 | モデル計算 |
+| [bunt/runs/data/bunt-runs.csv](bunt/runs/data/bunt-runs.csv) | 得点環境（9イニング1\~10点）：打者の生産性（OPS）ごとの強攻とバント（必ず成功、失敗を除外、全員生存、実際の分布）の期待得点と得点確率 | モデル計算 |
 | [bunt/runs/data/bunt-runs-fine.csv](bunt/runs/data/bunt-runs-fine.csv) | 得点環境（9イニング1\~10点）：同じ計算を四球・安打の倍数0\~2、0.05刻みで行った結果（グラフと OPS スライダー） | モデル計算 |
 | [bunt/runs/data/bunt-runs-env-average.csv](bunt/runs/data/bunt-runs-env-average.csv) | 得点環境（9イニング1\~10点）：各環境の平均打者 OPS でのバントの損益（グラフの◆） | モデル計算 |
 | [bunt/runs/data/bunt-runs-breakeven.csv](bunt/runs/data/bunt-runs-breakeven.csv) | 得点環境（9イニング1\~10点）：環境ごとのバントが損に変わる OPS | モデル計算 |
+| [bunt/runs/data/bunt-runs-extended.csv](bunt/runs/data/bunt-runs-extended.csv) | 得点環境（9イニング1\~30点）：環境の平均打者のバント（失敗を除外、全員生存）の損益と損益が変わる OPS | モデル計算 |
 | [bunt/uncertainty/data/uncertainty-bunt.csv](bunt/uncertainty/data/uncertainty-bunt.csv)、[bunt/uncertainty/data/uncertainty-bunt-breakeven.csv](bunt/uncertainty/data/uncertainty-bunt-breakeven.csv)、[bunt/uncertainty/data/sensitivity-bunt.csv](bunt/uncertainty/data/sensitivity-bunt.csv) | バント実験の95%区間（バント結果の分布の再抽出）と、損益が変わる OPS の感度（走塁、ゴロの割合） | モデル計算 |
 
 ### 打順実験
@@ -140,6 +142,7 @@ python3 -m venv analysis/.venv && analysis/.venv/bin/pip install -r analysis/req
 | スクリプト | 処理内容 | 必要な原本 |
 | --- | --- | --- |
 | `bunt/scripts/by-ops.py` | バント実験：実際のリーグと得点環境（9イニング1\~10点）の打者の生産性（OPS）ごとのバント損益。結果を `bunt/league/data/` と `bunt/runs/data/` に保存 | `data/` のリーグ平均の確率・合計とバント結果の分布、sit-val |
+| `bunt/scripts/amateur.py` | バント実験：バントが得になる打者の生存の割合と9イニング1\~30点の環境。結果を `bunt/league/data/` と `bunt/runs/data/` に保存 | `data/` のリーグ平均の確率・合計とバント結果の分布、sit-val |
 | `bunt/scripts/uncertainty.py` | バント実験の95%区間と感度（1分余り、乱数シード固定）。結果を `bunt/uncertainty/data/` に保存 | `data/` のリーグ平均の確率・合計とバント結果の分布、リーグ共通の走塁値、sit-val |
 | `bunt/scripts/mlb-outcomes.py` | バント実験の MLB のバント打球の結果分布 → `data/` | Retrosheet |
 

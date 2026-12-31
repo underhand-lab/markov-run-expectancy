@@ -8,11 +8,13 @@
         "input": "radio",
         "options": [
           "actual",
-          "nofail"
+          "nofail",
+          "safe"
         ],
         "labels": [
           "実際の分布",
-          "失敗を除外"
+          "失敗を除外",
+          "全員生存"
         ],
         "name": "バントの結果 "
       }

@@ -8,11 +8,13 @@
         "input": "radio",
         "options": [
           "actual",
-          "nofail"
+          "nofail",
+          "safe"
         ],
         "labels": [
           "실제 분포",
-          "실패 제외"
+          "실패 제외",
+          "전원 생존"
         ],
         "name": "번트 결과 "
       }

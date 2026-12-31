@@ -55,14 +55,16 @@
 
 | 파일 | 내용 | 출처 |
 | --- | --- | --- |
-| [bunt/league/data/bunt-league.csv](bunt/league/data/bunt-league.csv) | 실제 리그(KBO 2025, MLB 2025): 타자 생산성(OPS)별 강공과 번트(항상 성공, 실패 제외, 실제 분포)의 기대 득점과 득점 확률 | 모델 계산 |
+| [bunt/league/data/bunt-league.csv](bunt/league/data/bunt-league.csv) | 실제 리그(KBO 2025, MLB 2025): 타자 생산성(OPS)별 강공과 번트(항상 성공, 실패 제외, 전원 생존, 실제 분포)의 기대 득점과 득점 확률 | 모델 계산 |
 | [bunt/league/data/bunt-league-fine.csv](bunt/league/data/bunt-league-fine.csv) | 실제 리그(KBO 2025, MLB 2025): 같은 계산을 볼넷·안타 배수 0\~2, 0.05 간격으로 한 결과(그래프와 OPS 슬라이더) | 모델 계산 |
 | [bunt/league/data/bunt-league-env-average.csv](bunt/league/data/bunt-league-env-average.csv) | 실제 리그(KBO 2025, MLB 2025): 각 환경의 평균 타자 OPS에서의 번트 손익(그래프의 ◆) | 모델 계산 |
 | [bunt/league/data/bunt-league-breakeven.csv](bunt/league/data/bunt-league-breakeven.csv) | 실제 리그(KBO 2025, MLB 2025): 환경별로 번트가 손해로 바뀌는 OPS | 모델 계산 |
-| [bunt/runs/data/bunt-runs.csv](bunt/runs/data/bunt-runs.csv) | 득점 환경(9이닝 1\~10점): 타자 생산성(OPS)별 강공과 번트(항상 성공, 실패 제외, 실제 분포)의 기대 득점과 득점 확률 | 모델 계산 |
+| [bunt/league/data/bunt-safe-rate.csv](bunt/league/data/bunt-safe-rate.csv) | 실제 리그(KBO 2025) 평균 타자: 번트 실패 비율별로 번트가 이득이 되는 타자 생존 비율 | 모델 계산 |
+| [bunt/runs/data/bunt-runs.csv](bunt/runs/data/bunt-runs.csv) | 득점 환경(9이닝 1\~10점): 타자 생산성(OPS)별 강공과 번트(항상 성공, 실패 제외, 전원 생존, 실제 분포)의 기대 득점과 득점 확률 | 모델 계산 |
 | [bunt/runs/data/bunt-runs-fine.csv](bunt/runs/data/bunt-runs-fine.csv) | 득점 환경(9이닝 1\~10점): 같은 계산을 볼넷·안타 배수 0\~2, 0.05 간격으로 한 결과(그래프와 OPS 슬라이더) | 모델 계산 |
 | [bunt/runs/data/bunt-runs-env-average.csv](bunt/runs/data/bunt-runs-env-average.csv) | 득점 환경(9이닝 1\~10점): 각 환경의 평균 타자 OPS에서의 번트 손익(그래프의 ◆) | 모델 계산 |
 | [bunt/runs/data/bunt-runs-breakeven.csv](bunt/runs/data/bunt-runs-breakeven.csv) | 득점 환경(9이닝 1\~10점): 환경별로 번트가 손해로 바뀌는 OPS | 모델 계산 |
+| [bunt/runs/data/bunt-runs-extended.csv](bunt/runs/data/bunt-runs-extended.csv) | 득점 환경(9이닝 1\~30점): 환경 평균 타자의 번트(실패 제외, 전원 생존) 손익과 손익이 바뀌는 OPS | 모델 계산 |
 | [bunt/uncertainty/data/uncertainty-bunt.csv](bunt/uncertainty/data/uncertainty-bunt.csv), [bunt/uncertainty/data/uncertainty-bunt-breakeven.csv](bunt/uncertainty/data/uncertainty-bunt-breakeven.csv), [bunt/uncertainty/data/sensitivity-bunt.csv](bunt/uncertainty/data/sensitivity-bunt.csv) | 번트 실험의 95% 구간(번트 결과 분포 재표집)과 손익이 바뀌는 OPS의 민감도(주루, 땅볼 비중) | 모델 계산 |
 
 ### 타순 실험
@@ -140,6 +142,7 @@ python3 -m venv analysis/.venv && analysis/.venv/bin/pip install -r analysis/req
 | 스크립트 | 하는 일 | 필요한 원본 |
 | --- | --- | --- |
 | `bunt/scripts/by-ops.py` | 번트 실험: 실제 리그와 득점 환경(9이닝 1\~10점)의 타자 생산성(OPS)별 번트 손익. 결과를 `bunt/league/data/`와 `bunt/runs/data/`에 저장 | `data/`의 리그 평균 확률·합계와 번트 결과 분포, sit-val |
+| `bunt/scripts/amateur.py` | 번트 실험: 번트가 이득이 되는 타자 생존 비율과 9이닝 1\~30점 환경. 결과를 `bunt/league/data/`와 `bunt/runs/data/`에 저장 | `data/`의 리그 평균 확률·합계와 번트 결과 분포, sit-val |
 | `bunt/scripts/uncertainty.py` | 번트 실험의 95% 구간과 민감도(1분 남짓, 난수 시드 고정). 결과를 `bunt/uncertainty/data/`에 저장 | `data/`의 리그 평균 확률·합계와 번트 결과 분포, 리그 공통 주루값, sit-val |
 | `bunt/scripts/mlb-outcomes.py` | 번트 실험의 MLB 번트 타구 결과 분포 → `data/` | Retrosheet |
 

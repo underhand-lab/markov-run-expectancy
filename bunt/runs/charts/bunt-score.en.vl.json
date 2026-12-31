@@ -8,11 +8,13 @@
         "input": "radio",
         "options": [
           "actual",
-          "nofail"
+          "nofail",
+          "safe"
         ],
         "labels": [
           "Actual",
-          "Failures removed"
+          "Failures removed",
+          "All safe"
         ],
         "name": "Bunt outcomes "
       }
