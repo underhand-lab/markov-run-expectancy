@@ -10,14 +10,16 @@
 - 두 유형 함께: 7명은 리그 평균 타자이고, 같은 OPS의 출루형 1명과 장타형 1명을 서로 다른 두 자리에 넣는 72가지를 모두 계산한다.
   synergy는 두 명을 함께 넣은 변화에서 한 명씩 넣은 변화의 합을 뺀 값이다. gap은 (장타형 자리 - 출루형 자리)를 9로 나눈 나머지로,
   1이면 장타형이 출루형 바로 뒤, 8이면 바로 앞이다.
+- 출루율·장타율 중요도: 리그 평균 타자에서 출루율과 장타율 중 하나만 올린 타자를 한 자리에 넣는다. 올리는 양은
+  .030(point)과, data/의 90명에서 잰 표준편차(sd) 두 가지다.
 - 결과: lineup/synthetic/data/slot-importance.csv(균형형), lineup/synthetic/data/slot-type.csv(출루형·균형형·장타형),
-  lineup/synthetic/data/slot-pair.csv(두 유형 함께)"""
+  lineup/synthetic/data/slot-pair.csv(두 유형 함께), lineup/synthetic/data/slot-obp-slg.csv(출루율·장타율)"""
 import sys
 import pandas as pd
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'analysis'))  # 공통 코드
 from paths import LINEUP_SYNTHETIC, ensure
-from kbo import league
+from kbo import ability, league, players
 import sitval_engine as sv
 
 TARGETS = [0.630, 0.820, 0.920]          # 리그 평균(약 0.724)에서 대략 -1, +1, +2 표준편차
@@ -154,3 +156,28 @@ for t, g in Q.groupby('ops'):
     print('onbase slot best delta', g.groupby('onbase_slot').delta.max().round(4).to_dict())
     w = g.set_index(['onbase_slot','power_slot']).delta
     print('pairs where onbase earlier wins (i<j):', sum(w[i,j] > w[j,i] for i in range(1,10) for j in range(i+1,10)), '/36')
+
+
+# 출루율만, 장타율만 올리기
+def slg(a):
+    return ops(a) - obp(a)
+
+
+regulars = [ability(r) for _, r in players().iterrows()]
+STEPS = {'point': {'obp': 0.030, 'slg': 0.030},
+         'sd': {s: float(pd.Series([f(a) for a in regulars]).std(ddof=0)) for s, f in [('obp', obp), ('slg', slg)]}}
+kinds = [(step, stat, d, shaped(ops(LG) + d, obp(LG) + (d if stat == 'obp' else 0)))     # OPS = 출루율 + 장타율
+         for step, amounts in STEPS.items() for stat, d in amounts.items()]
+teams = [team(f'{step}-{stat}-{s}', s, a) for step, stat, _, a in kinds for s in range(9)]
+values = [r['values'][0] for r in sv.node('lineup-eval.mjs', {'runner': sv.DEFAULT_RUNNER, 'teams': teams})]
+
+rows = []
+for i, (step, stat, d, a) in enumerate(kinds):
+    v = pd.Series(values[9 * i:9 * i + 9])
+    delta = v - base
+    rank = delta.round(10).rank(ascending=False, method='min').astype(int)     # 1 = 가장 많이 느는 자리
+    rows += [{'step': step, 'stat': stat, 'amount': d, 'obp': obp(a), 'slg': slg(a), 'slot': s + 1,
+              'runs': v[s], 'delta': delta[s], 'rank': rank[s]} for s in range(9)]
+B = pd.DataFrame(rows).round(4)
+B.to_csv(LINEUP_SYNTHETIC / 'slot-obp-slg.csv', index=False)
+print(B.pivot_table(index=['step', 'stat'], columns='slot', values='delta').to_string())

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "../data/slot-obp-slg.csv"
+  },
+  "transform": [
+    {
+      "filter": "datum.step == 'point'"
+    },
+    {
+      "calculate": "datum.stat == 'obp' ? '出塁率 +.030' : '長打率 +.030'",
+      "as": "上げた指標"
+    }
+  ],
+  "width": 520,
+  "height": 300,
+  "mark": {
+    "type": "line",
+    "point": true,
+    "strokeWidth": 2,
+    "tooltip": true
+  },
+  "encoding": {
+    "x": {
+      "field": "slot",
+      "type": "ordinal",
+      "title": "打順",
+      "axis": {
+        "labelExpr": "datum.value + '番'",
+        "labelAngle": 0
+      }
+    },
+    "y": {
+      "field": "delta",
+      "type": "quantitative",
+      "title": "9イニング期待得点の変化"
+    },
+    "color": {
+      "field": "上げた指標",
+      "type": "nominal",
+      "title": null,
+      "legend": {
+        "orient": "bottom"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "上げた指標"
+      },
+      {
+        "field": "slot",
+        "title": "打順の位置"
+      },
+      {
+        "field": "delta",
+        "title": "9イニング期待得点の変化",
+        "format": "+.3f"
+      },
+      {
+        "field": "rank",
+        "title": "順位"
+      }
+    ]
+  }
+}

@@ -2947,6 +2947,62 @@
    }
   },
   {
+   "name": "slot-obp-slg",
+   "path": "lineup/synthetic/data/slot-obp-slg.csv",
+   "title": "타순 실험(가상 타선): 타순 자리별 출루율·장타율 중요도",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "step",
+      "type": "string",
+      "description": "올리는 양의 기준: point(.030), sd(KBO 2025 구단별 타석 상위 9명 90명의 표준편차)"
+     },
+     {
+      "name": "stat",
+      "type": "string",
+      "description": "올린 것: obp(출루율만) 또는 slg(장타율만)"
+     },
+     {
+      "name": "amount",
+      "type": "number",
+      "description": "올린 양"
+     },
+     {
+      "name": "obp",
+      "type": "number",
+      "description": "바꾼 타자의 출루율"
+     },
+     {
+      "name": "slg",
+      "type": "number",
+      "description": "바꾼 타자의 장타율"
+     },
+     {
+      "name": "slot",
+      "type": "integer",
+      "description": "타순 자리(1~9)"
+     },
+     {
+      "name": "runs",
+      "type": "number",
+      "description": "9이닝 기대 득점"
+     },
+     {
+      "name": "delta",
+      "type": "number",
+      "description": "9명 모두 리그 평균 타자일 때와의 차이"
+     },
+     {
+      "name": "rank",
+      "type": "integer",
+      "description": "같은 step·stat 안에서 delta가 큰 순위(1 = 가장 중요)"
+     }
+    ]
+   }
+  },
+  {
    "name": "slot-type",
    "path": "lineup/synthetic/data/slot-type.csv",
    "title": "타순 실험(가상 타선): 출루형과 장타형의 자리",

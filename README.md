@@ -32,6 +32,7 @@
       - 삼성 추가 실험: 생산성 배율 [실제 기록 기준](lineup/players/2025/삼성/생산성-배율-실제-기준.md), [리그 환경 기준](lineup/players/2025/삼성/생산성-배율-리그-기준.md)
   - [가상 타선](lineup/synthetic/README.md): 실제 선수의 기록을 쓰지 않는 실험
     - [타순 자리의 중요도](lineup/synthetic/타순-자리-중요도.md): 평균 타선의 한 자리만 바꿨을 때 자리마다 기대 득점이 얼마나 변하는가
+    - [출루율과 장타율의 자리별 중요도](lineup/synthetic/타순-출루율-장타율-중요도.md): 출루율만, 장타율만 올릴 때 중요한 자리가 어떻게 다른가
     - [출루형과 장타형의 자리](lineup/synthetic/타순-출루형-장타형.md): OPS가 같은 두 유형의 타자가 자리마다 어떻게 다른가
     - [타순 자리의 평균 순위](lineup/synthetic/타순-자리-평균-순위.md): 뽑은 타선 5,000개의 최선 타순에서 어느 자리에 좋은 타자가 서는가
 - 부록(2026-12-26까지의 기록을 그대로 옮김)
@@ -87,6 +88,7 @@
 | [lineup/players/2025/data/kbo-2025-runner-players.csv](lineup/players/2025/data/kbo-2025-runner-players.csv) | KBO 2025 선수별 주루 기회·횟수와 축소 추정한 주루값 | 네이버 스포츠 문자중계로 집계 |
 | [lineup/players/2025/data/kbo-2025-lineup-runner.csv](lineup/players/2025/data/kbo-2025-lineup-runner.csv) | 타순 실험(선수별 주루) 결과: 리그 공통·선수별 주루의 최선·최악 타순, 이전 탐색(v0.1.1) 결과, 맞바꾸기 확인 | 모델 계산 |
 | [lineup/synthetic/data/slot-importance.csv](lineup/synthetic/data/slot-importance.csv) | 타순 실험(가상 타선): 타순 자리마다 한 타자를 바꿨을 때의 9이닝 기대 득점 변화 | 모델 계산 |
+| [lineup/synthetic/data/slot-obp-slg.csv](lineup/synthetic/data/slot-obp-slg.csv) | 타순 실험(가상 타선): 자리마다 출루율만, 장타율만 올렸을 때의 9이닝 기대 득점 변화 | 모델 계산 |
 | [lineup/synthetic/data/slot-type.csv](lineup/synthetic/data/slot-type.csv) | 타순 실험(가상 타선): 같은 OPS의 출루형·균형형·장타형 타자를 자리마다 넣은 9이닝 기대 득점 | 모델 계산 |
 | [lineup/synthetic/data/slot-pair.csv](lineup/synthetic/data/slot-pair.csv) | 타순 실험(가상 타선): 출루형 1명과 장타형 1명을 두는 72가지 자리 조합 | 모델 계산 |
 | [lineup/synthetic/data/slot-rank.csv](lineup/synthetic/data/slot-rank.csv), [lineup/synthetic/data/slot-rank-check.csv](lineup/synthetic/data/slot-rank-check.csv) | 타순 실험(가상 타선): 뽑은 타선의 자리별 평균 순위와, 빠른 탐색을 전수 결과와 대조한 표 | 모델 계산 |
@@ -165,7 +167,7 @@ python3 -m venv analysis/.venv && analysis/.venv/bin/pip install -r analysis/req
 | `lineup/scripts/distribution-stability.py` | 타순 실험(득점 분포): 선수 타석을 다시 뽑아 최선·타석수순·경기수순·OPS순을 비교한다(1분 남짓, 난수 시드 고정) | `lineup/scripts/distribution.py` 결과, sit-val, `work/kbo/`의 KBO 기록실 원본(공개하지 않음) |
 | `lineup/scripts/team-pages.py` | 타순 실험: 결과 표에서 구단별 문서와 그래프(`lineup/players/2025/<구단>/`)를 만든다. 계산은 하지 않는다 | `lineup/players/2025/data/`의 표 |
 | `lineup/scripts/rank.py` | 타순 실험: 최선·최악 타순에 팀 내 생산성 순위를 붙이고 자리별 평균을 낸다 | `data/`의 선수 표, 최선·최악 타순과 선수 실력(`lineup/scripts/dispersion.py` 결과), sit-val |
-| `lineup/scripts/slot.py` | 타순 실험(가상 타선): 타순 자리의 중요도 (출루형·장타형 포함) → `lineup/synthetic/data/` | `data/`의 리그 평균 확률, sit-val |
+| `lineup/scripts/slot.py` | 타순 실험(가상 타선): 타순 자리의 중요도 (출루형·장타형, 출루율·장타율 포함) → `lineup/synthetic/data/` | `data/`의 리그 평균 확률과 선수 표, sit-val |
 | `lineup/scripts/slot-rank.py` | 타순 실험(가상 타선): 타선 5,000개의 자리별 평균 순위(6코어에서 3시간쯤, 난수 시드 고정) → `lineup/synthetic/data/` | `data/`의 선수 표, `lineup/scripts/extremes.py` 결과(대조용), sit-val |
 | `lineup/scripts/runner-profiles.py` | 타순 실험(선수별 주루): 문자중계에서 리그·선수별 주루값을 뽑아 `lineup/players/2025/data/`에 저장 | `work/kbo-relay/`의 2025 문자중계(공개하지 않음) |
 | `lineup/scripts/runner.py` | 타순 실험(선수별 주루): 구단별 최선·최악 타순. `SITVAL_CORE`로 sit-val `ccc1384` 이후 번들을 넘긴다 | 위 주루값, sit-val |

@@ -21,6 +21,9 @@ for line in '''
 OPS만 다른 타자=OPS だけが異なる打者=Hitters differing only in OPS
 구성도 다른 타자=構成も異なる打者=Hitters also differing in OBP/SLG mix
 실제 선수=実在の選手=Real players
+올린 것=上げた指標=Raised stat
+출루율 +.030=出塁率 +.030=OBP +.030
+장타율 +.030=長打率 +.030=SLG +.030
 표본=標本=Sample
 바꾼 타자 OPS=入れ替えた打者の OPS=Replacement batter OPS
 평균에서 표준편차의 몇 배=平均から標準偏差の何倍=Standard deviations from mean

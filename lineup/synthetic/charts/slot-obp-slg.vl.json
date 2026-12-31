@@ -1,0 +1,65 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "../data/slot-obp-slg.csv"
+  },
+  "transform": [
+    {
+      "filter": "datum.step == 'point'"
+    },
+    {
+      "calculate": "datum.stat == 'obp' ? '출루율 +.030' : '장타율 +.030'",
+      "as": "올린 것"
+    }
+  ],
+  "width": 520,
+  "height": 300,
+  "mark": {
+    "type": "line",
+    "point": true,
+    "strokeWidth": 2,
+    "tooltip": true
+  },
+  "encoding": {
+    "x": {
+      "field": "slot",
+      "type": "ordinal",
+      "title": "타순",
+      "axis": {
+        "labelExpr": "datum.value + '번'",
+        "labelAngle": 0
+      }
+    },
+    "y": {
+      "field": "delta",
+      "type": "quantitative",
+      "title": "9이닝 기대 득점 변화"
+    },
+    "color": {
+      "field": "올린 것",
+      "type": "nominal",
+      "title": null,
+      "legend": {
+        "orient": "bottom"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "올린 것"
+      },
+      {
+        "field": "slot",
+        "title": "자리"
+      },
+      {
+        "field": "delta",
+        "title": "9이닝 기대 득점 변화",
+        "format": "+.3f"
+      },
+      {
+        "field": "rank",
+        "title": "순위"
+      }
+    ]
+  }
+}
