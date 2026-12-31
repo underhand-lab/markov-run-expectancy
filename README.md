@@ -55,11 +55,11 @@
 
 | 파일 | 내용 | 출처 |
 | --- | --- | --- |
-| [bunt/league/data/bunt-league.csv](bunt/league/data/bunt-league.csv) | 실제 리그(KBO 2025, MLB 2025): 타자 생산성(OPS)별 강공과 번트(항상 성공, 실제 분포)의 기대 득점과 득점 확률 | 모델 계산 |
+| [bunt/league/data/bunt-league.csv](bunt/league/data/bunt-league.csv) | 실제 리그(KBO 2025, MLB 2025): 타자 생산성(OPS)별 강공과 번트(항상 성공, 실패 제외, 실제 분포)의 기대 득점과 득점 확률 | 모델 계산 |
 | [bunt/league/data/bunt-league-fine.csv](bunt/league/data/bunt-league-fine.csv) | 실제 리그(KBO 2025, MLB 2025): 같은 계산을 볼넷·안타 배수 0\~2, 0.05 간격으로 한 결과(그래프와 OPS 슬라이더) | 모델 계산 |
 | [bunt/league/data/bunt-league-env-average.csv](bunt/league/data/bunt-league-env-average.csv) | 실제 리그(KBO 2025, MLB 2025): 각 환경의 평균 타자 OPS에서의 번트 손익(그래프의 ◆) | 모델 계산 |
 | [bunt/league/data/bunt-league-breakeven.csv](bunt/league/data/bunt-league-breakeven.csv) | 실제 리그(KBO 2025, MLB 2025): 환경별로 번트가 손해로 바뀌는 OPS | 모델 계산 |
-| [bunt/runs/data/bunt-runs.csv](bunt/runs/data/bunt-runs.csv) | 득점 환경(9이닝 1\~10점): 타자 생산성(OPS)별 강공과 번트(항상 성공, 실제 분포)의 기대 득점과 득점 확률 | 모델 계산 |
+| [bunt/runs/data/bunt-runs.csv](bunt/runs/data/bunt-runs.csv) | 득점 환경(9이닝 1\~10점): 타자 생산성(OPS)별 강공과 번트(항상 성공, 실패 제외, 실제 분포)의 기대 득점과 득점 확률 | 모델 계산 |
 | [bunt/runs/data/bunt-runs-fine.csv](bunt/runs/data/bunt-runs-fine.csv) | 득점 환경(9이닝 1\~10점): 같은 계산을 볼넷·안타 배수 0\~2, 0.05 간격으로 한 결과(그래프와 OPS 슬라이더) | 모델 계산 |
 | [bunt/runs/data/bunt-runs-env-average.csv](bunt/runs/data/bunt-runs-env-average.csv) | 득점 환경(9이닝 1\~10점): 각 환경의 평균 타자 OPS에서의 번트 손익(그래프의 ◆) | 모델 계산 |
 | [bunt/runs/data/bunt-runs-breakeven.csv](bunt/runs/data/bunt-runs-breakeven.csv) | 득점 환경(9이닝 1\~10점): 환경별로 번트가 손해로 바뀌는 OPS | 모델 계산 |

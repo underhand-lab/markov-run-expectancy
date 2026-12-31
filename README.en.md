@@ -55,7 +55,7 @@ Baseball state transitions are modeled as an absorbing Markov chain to compute e
 
 | File | Contents | Source |
 | --- | --- | --- |
-| [bunt/league/data/bunt-league.csv](bunt/league/data/bunt-league.csv) | Real leagues (KBO 2025, MLB 2025): expected runs and scoring probability of swinging and bunting (always successful, actual outcomes) by batter productivity (OPS) | Model calculation |
+| [bunt/league/data/bunt-league.csv](bunt/league/data/bunt-league.csv) | Real leagues (KBO 2025, MLB 2025): expected runs and scoring probability of swinging and bunting (always successful, failures removed, actual outcomes) by batter productivity (OPS) | Model calculation |
 | [bunt/league/data/bunt-league-fine.csv](bunt/league/data/bunt-league-fine.csv) | Real leagues: the same calculation at walk/hit multipliers 0\~2 in steps of 0.05 (charts and OPS slider) | Model calculation |
 | [bunt/league/data/bunt-league-env-average.csv](bunt/league/data/bunt-league-env-average.csv) | Real leagues: bunt gain or loss at the average batter OPS of each environment (◆ in the charts) | Model calculation |
 | [bunt/league/data/bunt-league-breakeven.csv](bunt/league/data/bunt-league-breakeven.csv) | Real leagues: OPS at which bunting turns into a loss, by environment | Model calculation |

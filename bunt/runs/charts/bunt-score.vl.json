@@ -1,5 +1,23 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "params": [
+    {
+      "name": "outcome",
+      "value": "actual",
+      "bind": {
+        "input": "radio",
+        "options": [
+          "actual",
+          "nofail"
+        ],
+        "labels": [
+          "실제 분포",
+          "실패 제외"
+        ],
+        "name": "번트 결과 "
+      }
+    }
+  ],
   "height": 300,
   "layer": [
     {
@@ -37,7 +55,7 @@
           }
         },
         {
-          "calculate": "datum.actual_d_score * 100",
+          "calculate": "datum[outcome + '_d_score'] * 100",
           "as": "v"
         }
       ],
@@ -153,7 +171,7 @@
           }
         },
         {
-          "calculate": "datum.actual_d_score * 100",
+          "calculate": "datum[outcome + '_d_score'] * 100",
           "as": "v"
         }
       ],
@@ -237,7 +255,7 @@
           }
         },
         {
-          "calculate": "datum.actual_d_score * 100",
+          "calculate": "datum[outcome + '_d_score'] * 100",
           "as": "v"
         }
       ],
@@ -338,7 +356,7 @@
           "filter": "datum.k == 2 && (datum.env == '9이닝 1점' || datum.env == '9이닝 10점')"
         },
         {
-          "calculate": "datum.actual_d_score * 100",
+          "calculate": "datum[outcome + '_d_score'] * 100",
           "as": "v"
         }
       ],

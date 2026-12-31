@@ -23,7 +23,7 @@ ENVS = [('KBO 2025', {'counts': kbo}), ('MLB 2025', {'counts': mlb}),
         ('고득점(9이닝 10점)', {'from': 'KBO 2025', 'target': 10.0}), ('저득점(9이닝 2점)', {'from': 'KBO 2025', 'target': 2.0})]
 TIERS = [0.0, 0.1, 0.2, 0.3, 0.4]
 res = sv.node('bunt.mjs', {'runner': sv.DEFAULT_RUNNER, 'envs': [{'name': n, **e} for n, e in ENVS], 'tiers': TIERS, 'outcomes': outcomes})
-R = pd.DataFrame(res)
+R = pd.DataFrame(res).drop(columns=['nofail_re', 'nofail_score'])   # 부록은 처음 기록의 열만 남긴다
 R['success_d_re'] = R.success_re - R.swing_re
 R['success_d_score'] = R.success_score - R.swing_score
 R['actual_d_re'] = R.actual_re - R.swing_re

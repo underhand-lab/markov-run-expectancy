@@ -1,5 +1,23 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "params": [
+    {
+      "name": "outcome",
+      "value": "actual",
+      "bind": {
+        "input": "radio",
+        "options": [
+          "actual",
+          "nofail"
+        ],
+        "labels": [
+          "Actual",
+          "Failures removed"
+        ],
+        "name": "Bunt outcomes "
+      }
+    }
+  ],
   "height": 300,
   "layer": [
     {
@@ -41,7 +59,7 @@
           }
         },
         {
-          "calculate": "datum.actual_d_score * 100",
+          "calculate": "datum[outcome + '_d_score'] * 100",
           "as": "v"
         }
       ],
@@ -161,7 +179,7 @@
           }
         },
         {
-          "calculate": "datum.actual_d_score * 100",
+          "calculate": "datum[outcome + '_d_score'] * 100",
           "as": "v"
         }
       ],
@@ -249,7 +267,7 @@
           }
         },
         {
-          "calculate": "datum.actual_d_score * 100",
+          "calculate": "datum[outcome + '_d_score'] * 100",
           "as": "v"
         }
       ],
@@ -354,7 +372,7 @@
           "filter": "datum.k == 2 && (datum.env == '1 R/9' || datum.env == '10 R/9')"
         },
         {
-          "calculate": "datum.actual_d_score * 100",
+          "calculate": "datum[outcome + '_d_score'] * 100",
           "as": "v"
         }
       ],

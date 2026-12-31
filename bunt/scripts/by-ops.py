@@ -1,5 +1,6 @@
 """[번트 실험] 환경과 현재 타자의 생산성(OPS)별로 무사 1루 강공과 번트(항상 성공, MLB 실제 번트 타구 결과 분포)의
-기대 득점·득점 확률(1점 이상)을 계산한다. 사용: python bunt/scripts/by-ops.py
+기대 득점·득점 확률(1점 이상)을 계산한다.
+번트 결과에서 실패만 뺀 경우(실패 제외)도 함께 계산한다. 정의는 analysis/sitval/bunt.mjs에 있다. 사용: python bunt/scripts/by-ops.py
 실험은 둘이고 계산은 같다. 환경의 정의는 bunt/scripts/envs.py에 있다.
 - 실제 리그(KBO 2025, MLB 2025) → bunt/league/data/bunt-league*.csv
 - 득점 환경(9이닝 1점~10점, 1점 간격) → bunt/runs/data/bunt-runs*.csv
@@ -21,7 +22,7 @@ from envs import FINE, LEAGUES, OUTCOMES, RUNS, SCALES, breakeven, envs
 from paths import BUNT_LEAGUE, BUNT_RUNS, ensure
 import sitval_engine as sv
 
-VALUES = ['swing_re', 'swing_score', 'actual_d_re', 'actual_d_score', 'success_d_re', 'success_d_score']
+VALUES = ['swing_re', 'swing_score', 'actual_d_re', 'actual_d_score', 'success_d_re', 'success_d_score', 'nofail_d_re', 'nofail_d_score']
 
 
 def run(scales):
@@ -29,6 +30,8 @@ def run(scales):
                                           'scale_base': 'KBO 2025', 'outcomes': OUTCOMES.to_dict('records')}))
     R['success_d_re'] = R.success_re - R.swing_re
     R['success_d_score'] = R.success_score - R.swing_score
+    R['nofail_d_re'] = R.nofail_re - R.swing_re
+    R['nofail_d_score'] = R.nofail_score - R.swing_score
     R['actual_d_re'] = R.actual_re - R.swing_re
     R['actual_d_score'] = R.actual_score - R.swing_score
     return R
@@ -52,10 +55,10 @@ for name, names, out in [('bunt-league', LEAGUES, ensure(BUNT_LEAGUE)), ('bunt-r
     for env, g in R.groupby('env', sort=False):
         f = g.iloc[0]
         print(f'\n## {env}\n\n- 9이닝 기대 득점 {f.env_runs9:.2f}점.\n- 평균 타자 타율 {f.env_avg:.3f}, 출루율 {f.env_obp:.3f}, OPS {f.env_ops:.3f} (볼넷·안타 배수 {f.env_factor:.3f})\n')
-        print('| 현재 타자 OPS | 강공 기대 득점 | 기대 득점 변화: 항상 성공 | 기대 득점 변화: 실제 분포 | 강공 득점 확률 | 득점 확률 변화: 항상 성공 | 득점 확률 변화: 실제 분포 |')
-        print('| --- | --- | --- | --- | --- | --- | --- |')
+        print('| 현재 타자 OPS | 강공 기대 득점 | 기대 득점 변화: 항상 성공 | 기대 득점 변화: 실패 제외 | 기대 득점 변화: 실제 분포 | 강공 득점 확률 | 득점 확률 변화: 항상 성공 | 득점 확률 변화: 실패 제외 | 득점 확률 변화: 실제 분포 |')
+        print('| --- | --- | --- | --- | --- | --- | --- | --- | --- |')
         for _, r in g.iterrows():
-            print(f'| {r.ops:.3f} | {r.swing_re:.3f} | {r.success_d_re:+.3f} | {r.actual_d_re:+.3f} '
-                  f'| {r.swing_score * 100:.1f}% | {r.success_d_score * 100:+.1f}%p | {r.actual_d_score * 100:+.1f}%p |')
+            print(f'| {r.ops:.3f} | {r.swing_re:.3f} | {r.success_d_re:+.3f} | {r.nofail_d_re:+.3f} | {r.actual_d_re:+.3f} '
+                  f'| {r.swing_score * 100:.1f}% | {r.success_d_score * 100:+.1f}%p | {r.nofail_d_score * 100:+.1f}%p | {r.actual_d_score * 100:+.1f}%p |')
     print(f'\n[{name}: 환경 평균 타자 OPS에서의 값]\n{A.round(4).to_string(index=False)}')
     print(f'\n[{name}: 번트가 손해로 바뀌는 OPS]\n{B.round(4).to_string(index=False)}')

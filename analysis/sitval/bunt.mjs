@@ -1,6 +1,8 @@
 // 번트 실험: 환경(리그)과 현재 타자의 타율에 따라 무사 1루 강공과 번트의 기대 득점·득점 확률을 비교한다.
 // 입력 JSON: {runner, envs: [{name, counts}|{name, from, target}], tiers: [타율...] 또는 scales: [배수...] + scale_base: 환경 이름,
 //             outcomes: [{outs, runner_1b, runner_2b, runner_3b, runs, share}]}
+// 번트 결과는 셋이다: success(항상 성공, 1사 2루), nofail(outcomes에서 번트 실패를 빼고 남은 비율을 다시 100%로), actual(outcomes 그대로)
+// 번트 실패: 아웃이 늘었는데 득점도 없고 2·3루 주자도 없는 결과(1루 주자가 진루하지 못했거나 병살)
 // - tiers: 타율별 타자(그 환경 평균의 볼넷률·삼진률·안타 종류 비율을 지키고 타율만 바꿈)
 // - scales: scale_base 환경 평균 타자의 볼넷·안타 비율을 배수만큼 늘리거나 줄인 타자. 모든 환경에서 같은 타자다
 // - counts: 리그 타격 합계(bb, 1B, 2B, 3B, hr, so, go, fo)
@@ -69,17 +71,23 @@ for (const e of inp.envs) {
     const tb = t['1B'] + 2 * t['2B'] + 3 * t['3B'] + 4 * t.hr;
     const { re, score } = solveInning([t, ...Array(8).fill(ability)], runner);
     const swing = index(0, 0, 1, 0, 0), success = index(1, 1, 0, 1, 0);
-    let mixRE = 0, mixScore = 0;
+    let mixRE = 0, mixScore = 0, okRE = 0, okScore = 0, okShare = 0;
     for (const o of inp.outcomes) {
       const s = index(1, o.outs, o.runner_1b, o.runner_2b, o.runner_3b);
-      mixRE += o.share * (o.runs + re[s]);
-      mixScore += o.share * (o.runs > 0 ? 1 : score[s]);
+      const r = o.share * (o.runs + re[s]), p = o.share * (o.runs > 0 ? 1 : score[s]);
+      mixRE += r;
+      mixScore += p;
+      if (o.outs > 0 && !o.runs && !o.runner_2b && !o.runner_3b) continue;
+      okRE += r;
+      okScore += p;
+      okShare += o.share;
     }
     results.push({
       env: e.name, env_runs9: runs9, env_factor: factor, env_avg: envAvg, env_obp: ability.bb + sum(ability, HITS), env_ops: envOps,
       ...key, avg: sum(t, HITS) / (1 - t.bb), obp: t.bb + sum(t, HITS), slg: tb / (1 - t.bb), ops: t.bb + sum(t, HITS) + tb / (1 - t.bb),
       swing_re: re[swing], swing_score: score[swing],
       success_re: re[success], success_score: score[success],
+      nofail_re: okShare ? okRE / okShare : null, nofail_score: okShare ? okScore / okShare : null,
       actual_re: mixRE, actual_score: mixScore,
     });
   }

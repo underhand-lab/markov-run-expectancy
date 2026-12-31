@@ -198,6 +198,16 @@
       "description": "번트가 항상 성공할 때 득점 확률"
      },
      {
+      "name": "nofail_re",
+      "type": "number",
+      "description": "번트 실패를 뺀 실제 번트 분포일 때 기대 득점"
+     },
+     {
+      "name": "nofail_score",
+      "type": "number",
+      "description": "번트 실패를 뺀 실제 번트 분포일 때 득점 확률"
+     },
+     {
       "name": "actual_re",
       "type": "number",
       "description": "번트 결과가 MLB 실제 번트 분포일 때 기대 득점"
@@ -216,6 +226,16 @@
       "name": "success_d_score",
       "type": "number",
       "description": "득점 확률 변화(번트 항상 성공 - 강공)"
+     },
+     {
+      "name": "nofail_d_re",
+      "type": "number",
+      "description": "기대 득점 변화(번트 실패 제외 - 강공)"
+     },
+     {
+      "name": "nofail_d_score",
+      "type": "number",
+      "description": "득점 확률 변화(번트 실패 제외 - 강공)"
      },
      {
       "name": "actual_d_re",
@@ -287,6 +307,16 @@
       "name": "success_d_score",
       "type": "number",
       "description": "득점 확률 변화(번트 항상 성공 - 강공)"
+     },
+     {
+      "name": "nofail_d_re",
+      "type": "number",
+      "description": "기대 득점 변화(번트 실패 제외 - 강공)"
+     },
+     {
+      "name": "nofail_d_score",
+      "type": "number",
+      "description": "득점 확률 변화(번트 실패 제외 - 강공)"
      }
     ]
    }
@@ -338,6 +368,16 @@
       "name": "success_d_score",
       "type": "number",
       "description": "득점 확률 변화(번트 항상 성공 - 강공)"
+     },
+     {
+      "name": "nofail_d_re",
+      "type": "number",
+      "description": "기대 득점 변화(번트 실패 제외 - 강공)"
+     },
+     {
+      "name": "nofail_d_score",
+      "type": "number",
+      "description": "득점 확률 변화(번트 실패 제외 - 강공)"
      }
     ]
    }
@@ -384,6 +424,16 @@
       "name": "success_score",
       "type": "number",
       "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 항상 성공)"
+     },
+     {
+      "name": "nofail_re",
+      "type": "number",
+      "description": "기대 득점 기준 번트가 손해로 바뀌는 OPS(번트 실패 제외)"
+     },
+     {
+      "name": "nofail_score",
+      "type": "number",
+      "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 실패 제외)"
      }
     ]
    }
@@ -472,6 +522,16 @@
       "description": "번트가 항상 성공할 때 득점 확률"
      },
      {
+      "name": "nofail_re",
+      "type": "number",
+      "description": "번트 실패를 뺀 실제 번트 분포일 때 기대 득점"
+     },
+     {
+      "name": "nofail_score",
+      "type": "number",
+      "description": "번트 실패를 뺀 실제 번트 분포일 때 득점 확률"
+     },
+     {
       "name": "actual_re",
       "type": "number",
       "description": "번트 결과가 MLB 실제 번트 분포일 때 기대 득점"
@@ -490,6 +550,16 @@
       "name": "success_d_score",
       "type": "number",
       "description": "득점 확률 변화(번트 항상 성공 - 강공)"
+     },
+     {
+      "name": "nofail_d_re",
+      "type": "number",
+      "description": "기대 득점 변화(번트 실패 제외 - 강공)"
+     },
+     {
+      "name": "nofail_d_score",
+      "type": "number",
+      "description": "득점 확률 변화(번트 실패 제외 - 강공)"
      },
      {
       "name": "actual_d_re",
@@ -561,6 +631,16 @@
       "name": "success_d_score",
       "type": "number",
       "description": "득점 확률 변화(번트 항상 성공 - 강공)"
+     },
+     {
+      "name": "nofail_d_re",
+      "type": "number",
+      "description": "기대 득점 변화(번트 실패 제외 - 강공)"
+     },
+     {
+      "name": "nofail_d_score",
+      "type": "number",
+      "description": "득점 확률 변화(번트 실패 제외 - 강공)"
      }
     ]
    }
@@ -612,6 +692,16 @@
       "name": "success_d_score",
       "type": "number",
       "description": "득점 확률 변화(번트 항상 성공 - 강공)"
+     },
+     {
+      "name": "nofail_d_re",
+      "type": "number",
+      "description": "기대 득점 변화(번트 실패 제외 - 강공)"
+     },
+     {
+      "name": "nofail_d_score",
+      "type": "number",
+      "description": "득점 확률 변화(번트 실패 제외 - 강공)"
      }
     ]
    }
@@ -658,6 +748,16 @@
       "name": "success_score",
       "type": "number",
       "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 항상 성공)"
+     },
+     {
+      "name": "nofail_re",
+      "type": "number",
+      "description": "기대 득점 기준 번트가 손해로 바뀌는 OPS(번트 실패 제외)"
+     },
+     {
+      "name": "nofail_score",
+      "type": "number",
+      "description": "득점 확률 기준 번트가 손해로 바뀌는 OPS(번트 실패 제외)"
      }
     ]
    }

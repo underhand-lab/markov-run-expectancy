@@ -2,6 +2,22 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "params": [
     {
+      "name": "outcome",
+      "value": "actual",
+      "bind": {
+        "input": "radio",
+        "options": [
+          "actual",
+          "nofail"
+        ],
+        "labels": [
+          "Actual",
+          "Failures removed"
+        ],
+        "name": "Bunt outcomes "
+      }
+    },
+    {
       "name": "Multiplier",
       "value": 1,
       "bind": {
@@ -110,7 +126,7 @@
                   }
                 },
                 {
-                  "calculate": "datum.actual_d_re * 1",
+                  "calculate": "datum[outcome + '_d_re'] * 1",
                   "as": "v"
                 }
               ],
@@ -182,7 +198,7 @@
                   }
                 },
                 {
-                  "calculate": "datum.actual_d_re * 1",
+                  "calculate": "datum[outcome + '_d_re'] * 1",
                   "as": "v"
                 }
               ],
@@ -263,7 +279,7 @@
                   }
                 },
                 {
-                  "calculate": "datum.actual_d_re * 1",
+                  "calculate": "datum[outcome + '_d_re'] * 1",
                   "as": "v"
                 }
               ],
@@ -372,7 +388,7 @@
                   }
                 },
                 {
-                  "calculate": "datum.actual_d_score * 100",
+                  "calculate": "datum[outcome + '_d_score'] * 100",
                   "as": "v"
                 }
               ],
@@ -420,7 +436,7 @@
                   }
                 },
                 {
-                  "calculate": "datum.actual_d_score * 100",
+                  "calculate": "datum[outcome + '_d_score'] * 100",
                   "as": "v"
                 }
               ],
@@ -501,7 +517,7 @@
                   }
                 },
                 {
-                  "calculate": "datum.actual_d_score * 100",
+                  "calculate": "datum[outcome + '_d_score'] * 100",
                   "as": "v"
                 }
               ],
@@ -577,7 +593,7 @@
           "as": "Expected runs, swing away"
         },
         {
-          "calculate": "((datum.actual_d_re) > 0 ? '+' : (datum.actual_d_re) < 0 ? '−' : '') + format(abs(datum.actual_d_re), '.3f')",
+          "calculate": "((datum[outcome + '_d_re']) > 0 ? '+' : (datum[outcome + '_d_re']) < 0 ? '−' : '') + format(abs(datum[outcome + '_d_re']), '.3f')",
           "as": "Change in expected runs"
         },
         {
@@ -585,7 +601,7 @@
           "as": "Scoring probability, swing away"
         },
         {
-          "calculate": "((datum.actual_d_score * 100) > 0 ? '+' : (datum.actual_d_score * 100) < 0 ? '−' : '') + format(abs(datum.actual_d_score * 100), '.1f') + '%p'",
+          "calculate": "((datum[outcome + '_d_score'] * 100) > 0 ? '+' : (datum[outcome + '_d_score'] * 100) < 0 ? '−' : '') + format(abs(datum[outcome + '_d_score'] * 100), '.1f') + '%p'",
           "as": "Change in scoring probability"
         },
         {

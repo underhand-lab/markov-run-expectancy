@@ -51,6 +51,9 @@
   - Always succeeds: 1 out, runner on 2nd
   - Actual distribution: outcome states of 3,671 MLB bunted balls with no outs and a runner on 1st, innings 1\~8, 2015\~2026 (1 out, 2nd 63.9%; 1 out, 1st 16.8%; no outs, 1st & 2nd 14.7%; 2 outs, empty 1.9%, and so on; [table](../../data/mlb-bunt-outcomes-2015-2026.csv)).
     - The same distribution is used whatever the batter's productivity.
+  - Failures removed: the actual distribution without failed bunts (1 out, runner on 1st; 2 outs, empty), with the remaining 81.3% rescaled to 100%
+    - 1 out, 2nd 78.5%; batter also safe for no outs, 1st & 2nd 18.1%; and so on. The runner on 1st always advances.
+    - No 95% interval was computed for this case.
 
 ## Summary
 
@@ -65,6 +68,8 @@
   - By scoring probability it pays up to the 3-run environment and loses from the 4-run environment on.
 - A bunt by an OPS .724 batter (KBO 2025 average) lowers expected runs by 0.10\~0.11 in every environment.
   - Scoring probability falls up to the 6-run environment and rises from the 7-run one, but for 6 and 7 runs the [95% interval](../uncertainty/README.md) from the bunt outcome distribution includes 0.
+- With failed bunts removed, the OPS at which bunting turns into a loss is .534 (1 run)\~.695 (10 runs) by expected runs and .628\~1.006 by scoring probability.
+  - The average batter's bunt pays in the 1\~3 run environments by expected runs and in the 1\~9 run environments by scoring probability.
 
 [OPS where bunting breaks even and average batter OPS by scoring environment](charts/bunt-breakeven.en.vl.json)
 
@@ -84,7 +89,7 @@
 | 9 R/9 | 0.979 | -0.281 | -3.9%p |
 | 10 R/9 | 1.021 | -0.319 | -4.3%p |
 
-[Change in expected runs from bunting (actual bunt outcomes)](charts/bunt-re.en.vl.json)
+[Change in expected runs from bunting (choose the bunt outcomes under the chart)](charts/bunt-re.en.vl.json)
 
 - Change in expected runs (actual bunt outcomes)
 
@@ -101,7 +106,22 @@
 | 9 R/9 | +0.399 | +0.145 | -0.112 | -0.374 | -0.640 |
 | 10 R/9 | +0.416 | +0.154 | -0.114 | -0.387 | -0.666 |
 
-[Change in scoring probability from bunting (actual bunt outcomes)](charts/bunt-score.en.vl.json)
+- Change in expected runs (failed bunts removed)
+
+| Environment \\ batter OPS | 0.000 | 0.351 | 0.724 | 1.122 | 1.552 |
+| --- | --- | --- | --- | --- | --- |
+| 1 R/9 | +0.202 | +0.067 | -0.068 | -0.202 | -0.337 |
+| 2 R/9 | +0.267 | +0.107 | -0.052 | -0.211 | -0.371 |
+| 3 R/9 | +0.314 | +0.136 | -0.043 | -0.222 | -0.401 |
+| 4 R/9 | +0.352 | +0.158 | -0.037 | -0.232 | -0.429 |
+| 5 R/9 | +0.386 | +0.177 | -0.032 | -0.243 | -0.455 |
+| 6 R/9 | +0.415 | +0.194 | -0.029 | -0.253 | -0.480 |
+| 7 R/9 | +0.441 | +0.209 | -0.026 | -0.264 | -0.504 |
+| 8 R/9 | +0.465 | +0.223 | -0.024 | -0.273 | -0.527 |
+| 9 R/9 | +0.488 | +0.235 | -0.022 | -0.283 | -0.549 |
+| 10 R/9 | +0.508 | +0.247 | -0.020 | -0.292 | -0.571 |
+
+[Change in scoring probability from bunting (choose the bunt outcomes under the chart)](charts/bunt-score.en.vl.json)
 
 - Change in scoring probability (actual bunt outcomes)
 
@@ -118,159 +138,174 @@
 | 9 R/9 | +16.3%p | +8.7%p | +1.1%p | -6.5%p | -14.1%p |
 | 10 R/9 | +16.4%p | +8.9%p | +1.4%p | -6.1%p | -13.6%p |
 
+- Change in scoring probability (failed bunts removed)
+
+| Environment \\ batter OPS | 0.000 | 0.351 | 0.724 | 1.122 | 1.552 |
+| --- | --- | --- | --- | --- | --- |
+| 1 R/9 | +14.1%p | +6.1%p | -2.0%p | -10.1%p | -18.2%p |
+| 2 R/9 | +16.8%p | +8.5%p | +0.2%p | -8.0%p | -16.3%p |
+| 3 R/9 | +18.2%p | +9.9%p | +1.6%p | -6.6%p | -14.9%p |
+| 4 R/9 | +19.1%p | +10.8%p | +2.6%p | -5.6%p | -13.8%p |
+| 5 R/9 | +19.6%p | +11.5%p | +3.4%p | -4.8%p | -12.9%p |
+| 6 R/9 | +20.0%p | +12.0%p | +3.9%p | -4.1%p | -12.1%p |
+| 7 R/9 | +20.2%p | +12.3%p | +4.4%p | -3.5%p | -11.4%p |
+| 8 R/9 | +20.3%p | +12.5%p | +4.8%p | -3.0%p | -10.7%p |
+| 9 R/9 | +20.3%p | +12.7%p | +5.1%p | -2.5%p | -10.2%p |
+| 10 R/9 | +20.3%p | +12.8%p | +5.4%p | -2.1%p | -9.6%p |
+
 - OPS at which bunting turns from a gain into a loss (linear interpolation between neighboring steps of the 0.05-interval results)
 
-| Environment | Average batter OPS | Expected runs: actual outcomes | Expected runs: always succeeds | Scoring probability: actual outcomes | Scoring probability: always succeeds |
-| --- | --- | --- | --- | --- | --- |
-| 1 R/9 | 0.336 | 0.423 | 0.230 | 0.492 | 0.339 |
-| 2 R/9 | 0.491 | 0.478 | 0.272 | 0.577 | 0.441 |
-| 3 R/9 | 0.602 | 0.505 | 0.290 | 0.628 | 0.504 |
-| 4 R/9 | 0.690 | 0.522 | 0.300 | 0.666 | 0.550 |
-| 5 R/9 | 0.763 | 0.534 | 0.306 | 0.696 | 0.587 |
-| 6 R/9 | 0.827 | 0.543 | 0.310 | 0.721 | 0.618 |
-| 7 R/9 | 0.883 | 0.550 | 0.313 | 0.743 | 0.644 |
-| 8 R/9 | 0.933 | 0.555 | 0.315 | 0.762 | 0.668 |
-| 9 R/9 | 0.979 | 0.559 | 0.317 | 0.779 | 0.690 |
-| 10 R/9 | 1.021 | 0.563 | 0.318 | 0.795 | 0.709 |
+| Environment | Average batter OPS | Expected runs: actual outcomes | Expected runs: failures removed | Expected runs: always succeeds | Scoring probability: actual outcomes | Scoring probability: failures removed | Scoring probability: always succeeds |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 R/9 | 0.336 | 0.423 | 0.533 | 0.230 | 0.492 | 0.628 | 0.339 |
+| 2 R/9 | 0.491 | 0.478 | 0.600 | 0.272 | 0.577 | 0.735 | 0.441 |
+| 3 R/9 | 0.602 | 0.505 | 0.632 | 0.290 | 0.628 | 0.800 | 0.504 |
+| 4 R/9 | 0.690 | 0.522 | 0.652 | 0.300 | 0.666 | 0.848 | 0.550 |
+| 5 R/9 | 0.763 | 0.534 | 0.665 | 0.306 | 0.696 | 0.885 | 0.587 |
+| 6 R/9 | 0.827 | 0.543 | 0.675 | 0.310 | 0.721 | 0.916 | 0.618 |
+| 7 R/9 | 0.883 | 0.550 | 0.682 | 0.313 | 0.743 | 0.943 | 0.644 |
+| 8 R/9 | 0.933 | 0.555 | 0.687 | 0.315 | 0.762 | 0.966 | 0.668 |
+| 9 R/9 | 0.979 | 0.559 | 0.692 | 0.317 | 0.779 | 0.987 | 0.690 |
+| 10 R/9 | 1.021 | 0.563 | 0.695 | 0.318 | 0.795 | 1.006 | 0.709 |
 
 ## Try different OPS values
 
-- See the gain or loss from bunting in the ten environments while changing the current batter's walk/hit multiplier between 0 and 2 in steps of 0.05 (actual bunt outcomes).
+- See the gain or loss from bunting in the ten environments while changing the current batter's walk/hit multiplier between 0 and 2 in steps of 0.05 (choose the bunt outcomes under the chart).
   - The values are read from [data/bunt-runs-fine.csv](data/bunt-runs-fine.csv).
 - Above the dotted line (0) the bunt is better; below it, swinging away.
 - ◆ is the average batter OPS of each environment; the vertical line and large points are the OPS of the multiplier chosen with the slider under the chart.
 
-[Gain or loss from bunting by walk/hit multiplier (actual bunt outcomes)](charts/bunt-ops-slider.en.vl.json)
+[Gain or loss from bunting by walk/hit multiplier (choose the bunt outcomes under the chart)](charts/bunt-ops-slider.en.vl.json)
 
 ## 1 run per 9 innings
 
 - 1.00 expected runs per 9 innings.
 - Average batter AVG 0.117, OBP 0.162, OPS 0.336 (walk/hit multiplier 0.479)
 
-| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: actual outcomes |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0.000 | 0.150 | +0.089 | +0.161 | 10.7% | +7.8%p | +11.2%p |
-| 0.351 | 0.284 | -0.046 | +0.027 | 18.8% | -0.3%p | +3.1%p |
-| 0.724 | 0.419 | -0.180 | -0.108 | 26.9% | -8.3%p | -5.0%p |
-| 1.122 | 0.554 | -0.315 | -0.243 | 35.0% | -16.4%p | -13.0%p |
-| 1.552 | 0.689 | -0.450 | -0.377 | 43.0% | -24.5%p | -21.1%p |
+| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: failures removed | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: failures removed | Change in scoring probability: actual outcomes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.000 | 0.150 | +0.089 | +0.202 | +0.161 | 10.7% | +7.8%p | +14.1%p | +11.2%p |
+| 0.351 | 0.284 | -0.046 | +0.067 | +0.027 | 18.8% | -0.3%p | +6.1%p | +3.1%p |
+| 0.724 | 0.419 | -0.180 | -0.068 | -0.108 | 26.9% | -8.3%p | -2.0%p | -5.0%p |
+| 1.122 | 0.554 | -0.315 | -0.202 | -0.243 | 35.0% | -16.4%p | -10.1%p | -13.0%p |
+| 1.552 | 0.689 | -0.450 | -0.337 | -0.377 | 43.0% | -24.5%p | -18.2%p | -21.1%p |
 
 ## 2 runs per 9 innings
 
 - 2.00 expected runs per 9 innings.
 - Average batter AVG 0.173, OBP 0.234, OPS 0.491 (walk/hit multiplier 0.692)
 
-| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: actual outcomes |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0.000 | 0.251 | +0.124 | +0.214 | 16.4% | +10.3%p | +13.3%p |
-| 0.351 | 0.411 | -0.035 | +0.055 | 24.7% | +2.0%p | +5.1%p |
-| 0.724 | 0.570 | -0.195 | -0.104 | 32.9% | -6.2%p | -3.2%p |
-| 1.122 | 0.730 | -0.354 | -0.264 | 41.2% | -14.5%p | -11.5%p |
-| 1.552 | 0.889 | -0.513 | -0.423 | 49.5% | -22.8%p | -19.8%p |
+| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: failures removed | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: failures removed | Change in scoring probability: actual outcomes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.000 | 0.251 | +0.124 | +0.267 | +0.214 | 16.4% | +10.3%p | +16.8%p | +13.3%p |
+| 0.351 | 0.411 | -0.035 | +0.107 | +0.055 | 24.7% | +2.0%p | +8.5%p | +5.1%p |
+| 0.724 | 0.570 | -0.195 | -0.052 | -0.104 | 32.9% | -6.2%p | +0.2%p | -3.2%p |
+| 1.122 | 0.730 | -0.354 | -0.211 | -0.264 | 41.2% | -14.5%p | -8.0%p | -11.5%p |
+| 1.552 | 0.889 | -0.513 | -0.371 | -0.423 | 49.5% | -22.8%p | -16.3%p | -19.8%p |
 
 ## 3 runs per 9 innings
 
 - 3.00 expected runs per 9 innings.
 - Average batter AVG 0.214, OBP 0.284, OPS 0.602 (walk/hit multiplier 0.840)
 
-| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: actual outcomes |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0.000 | 0.342 | +0.148 | +0.253 | 20.8% | +11.8%p | +14.5%p |
-| 0.351 | 0.520 | -0.030 | +0.075 | 29.0% | +3.5%p | +6.2%p |
-| 0.724 | 0.699 | -0.209 | -0.103 | 37.3% | -4.8%p | -2.1%p |
-| 1.122 | 0.878 | -0.388 | -0.282 | 45.6% | -13.1%p | -10.4%p |
-| 1.552 | 1.058 | -0.568 | -0.462 | 53.9% | -21.4%p | -18.6%p |
+| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: failures removed | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: failures removed | Change in scoring probability: actual outcomes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.000 | 0.342 | +0.148 | +0.314 | +0.253 | 20.8% | +11.8%p | +18.2%p | +14.5%p |
+| 0.351 | 0.520 | -0.030 | +0.136 | +0.075 | 29.0% | +3.5%p | +9.9%p | +6.2%p |
+| 0.724 | 0.699 | -0.209 | -0.043 | -0.103 | 37.3% | -4.8%p | +1.6%p | -2.1%p |
+| 1.122 | 0.878 | -0.388 | -0.222 | -0.282 | 45.6% | -13.1%p | -6.6%p | -10.4%p |
+| 1.552 | 1.058 | -0.568 | -0.401 | -0.462 | 53.9% | -21.4%p | -14.9%p | -18.6%p |
 
 ## 4 runs per 9 innings
 
 - 4.00 expected runs per 9 innings.
 - Average batter AVG 0.246, OBP 0.324, OPS 0.690 (walk/hit multiplier 0.956)
 
-| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: actual outcomes |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0.000 | 0.426 | +0.167 | +0.285 | 24.4% | +12.7%p | +15.2%p |
-| 0.351 | 0.621 | -0.028 | +0.091 | 32.6% | +4.5%p | +7.0%p |
-| 0.724 | 0.817 | -0.223 | -0.104 | 40.8% | -3.8%p | -1.2%p |
-| 1.122 | 1.013 | -0.419 | -0.300 | 49.1% | -12.0%p | -9.5%p |
-| 1.552 | 1.211 | -0.616 | -0.496 | 57.3% | -20.2%p | -17.7%p |
+| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: failures removed | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: failures removed | Change in scoring probability: actual outcomes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.000 | 0.426 | +0.167 | +0.352 | +0.285 | 24.4% | +12.7%p | +19.1%p | +15.2%p |
+| 0.351 | 0.621 | -0.028 | +0.158 | +0.091 | 32.6% | +4.5%p | +10.8%p | +7.0%p |
+| 0.724 | 0.817 | -0.223 | -0.037 | -0.104 | 40.8% | -3.8%p | +2.6%p | -1.2%p |
+| 1.122 | 1.013 | -0.419 | -0.232 | -0.300 | 49.1% | -12.0%p | -5.6%p | -9.5%p |
+| 1.552 | 1.211 | -0.616 | -0.429 | -0.496 | 57.3% | -20.2%p | -13.8%p | -17.7%p |
 
 ## 5 runs per 9 innings
 
 - 5.00 expected runs per 9 innings.
 - Average batter AVG 0.274, OBP 0.356, OPS 0.763 (walk/hit multiplier 1.051)
 
-| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: actual outcomes |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0.000 | 0.507 | +0.183 | +0.313 | 27.6% | +13.3%p | +15.7%p |
-| 0.351 | 0.716 | -0.026 | +0.104 | 35.7% | +5.2%p | +7.5%p |
-| 0.724 | 0.927 | -0.236 | -0.105 | 43.8% | -2.9%p | -0.6%p |
-| 1.122 | 1.140 | -0.448 | -0.316 | 51.9% | -11.1%p | -8.7%p |
-| 1.552 | 1.353 | -0.661 | -0.528 | 60.1% | -19.2%p | -16.8%p |
+| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: failures removed | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: failures removed | Change in scoring probability: actual outcomes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.000 | 0.507 | +0.183 | +0.386 | +0.313 | 27.6% | +13.3%p | +19.6%p | +15.7%p |
+| 0.351 | 0.716 | -0.026 | +0.177 | +0.104 | 35.7% | +5.2%p | +11.5%p | +7.5%p |
+| 0.724 | 0.927 | -0.236 | -0.032 | -0.105 | 43.8% | -2.9%p | +3.4%p | -0.6%p |
+| 1.122 | 1.140 | -0.448 | -0.243 | -0.316 | 51.9% | -11.1%p | -4.8%p | -8.7%p |
+| 1.552 | 1.353 | -0.661 | -0.455 | -0.528 | 60.1% | -19.2%p | -12.9%p | -16.8%p |
 
 ## 6 runs per 9 innings
 
 - 6.00 expected runs per 9 innings.
 - Average batter AVG 0.298, OBP 0.383, OPS 0.827 (walk/hit multiplier 1.132)
 
-| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: actual outcomes |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0.000 | 0.584 | +0.197 | +0.337 | 30.3% | +13.8%p | +16.0%p |
-| 0.351 | 0.807 | -0.025 | +0.116 | 38.4% | +5.8%p | +8.0%p |
-| 0.724 | 1.033 | -0.249 | -0.107 | 46.4% | -2.2%p | -0.1%p |
-| 1.122 | 1.260 | -0.475 | -0.332 | 54.4% | -10.2%p | -8.1%p |
-| 1.552 | 1.489 | -0.703 | -0.558 | 62.4% | -18.3%p | -16.1%p |
+| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: failures removed | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: failures removed | Change in scoring probability: actual outcomes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.000 | 0.584 | +0.197 | +0.415 | +0.337 | 30.3% | +13.8%p | +20.0%p | +16.0%p |
+| 0.351 | 0.807 | -0.025 | +0.194 | +0.116 | 38.4% | +5.8%p | +12.0%p | +8.0%p |
+| 0.724 | 1.033 | -0.249 | -0.029 | -0.107 | 46.4% | -2.2%p | +3.9%p | -0.1%p |
+| 1.122 | 1.260 | -0.475 | -0.253 | -0.332 | 54.4% | -10.2%p | -4.1%p | -8.1%p |
+| 1.552 | 1.489 | -0.703 | -0.480 | -0.558 | 62.4% | -18.3%p | -12.1%p | -16.1%p |
 
 ## 7 runs per 9 innings
 
 - 7.00 expected runs per 9 innings.
 - Average batter AVG 0.320, OBP 0.407, OPS 0.883 (walk/hit multiplier 1.204)
 
-| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: actual outcomes |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0.000 | 0.660 | +0.209 | +0.359 | 32.9% | +14.1%p | +16.2%p |
-| 0.351 | 0.895 | -0.025 | +0.127 | 40.8% | +6.2%p | +8.3%p |
-| 0.724 | 1.134 | -0.261 | -0.108 | 48.6% | -1.6%p | +0.4%p |
-| 1.122 | 1.375 | -0.501 | -0.346 | 56.5% | -9.5%p | -7.5%p |
-| 1.552 | 1.619 | -0.743 | -0.587 | 64.4% | -17.4%p | -15.4%p |
+| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: failures removed | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: failures removed | Change in scoring probability: actual outcomes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.000 | 0.660 | +0.209 | +0.441 | +0.359 | 32.9% | +14.1%p | +20.2%p | +16.2%p |
+| 0.351 | 0.895 | -0.025 | +0.209 | +0.127 | 40.8% | +6.2%p | +12.3%p | +8.3%p |
+| 0.724 | 1.134 | -0.261 | -0.026 | -0.108 | 48.6% | -1.6%p | +4.4%p | +0.4%p |
+| 1.122 | 1.375 | -0.501 | -0.264 | -0.346 | 56.5% | -9.5%p | -3.5%p | -7.5%p |
+| 1.552 | 1.619 | -0.743 | -0.504 | -0.587 | 64.4% | -17.4%p | -11.4%p | -15.4%p |
 
 ## 8 runs per 9 innings
 
 - 8.00 expected runs per 9 innings.
 - Average batter AVG 0.339, OBP 0.429, OPS 0.933 (walk/hit multiplier 1.267)
 
-| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: actual outcomes |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0.000 | 0.733 | +0.220 | +0.380 | 35.1% | +14.4%p | +16.3%p |
-| 0.351 | 0.981 | -0.025 | +0.137 | 42.9% | +6.6%p | +8.5%p |
-| 0.724 | 1.232 | -0.273 | -0.110 | 50.7% | -1.1%p | +0.8%p |
-| 1.122 | 1.487 | -0.525 | -0.360 | 58.4% | -8.9%p | -7.0%p |
-| 1.552 | 1.745 | -0.780 | -0.614 | 66.2% | -16.6%p | -14.7%p |
+| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: failures removed | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: failures removed | Change in scoring probability: actual outcomes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.000 | 0.733 | +0.220 | +0.465 | +0.380 | 35.1% | +14.4%p | +20.3%p | +16.3%p |
+| 0.351 | 0.981 | -0.025 | +0.223 | +0.137 | 42.9% | +6.6%p | +12.5%p | +8.5%p |
+| 0.724 | 1.232 | -0.273 | -0.024 | -0.110 | 50.7% | -1.1%p | +4.8%p | +0.8%p |
+| 1.122 | 1.487 | -0.525 | -0.273 | -0.360 | 58.4% | -8.9%p | -3.0%p | -7.0%p |
+| 1.552 | 1.745 | -0.780 | -0.527 | -0.614 | 66.2% | -16.6%p | -10.7%p | -14.7%p |
 
 ## 9 runs per 9 innings
 
 - 9.00 expected runs per 9 innings.
 - Average batter AVG 0.357, OBP 0.448, OPS 0.979 (walk/hit multiplier 1.324)
 
-| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: actual outcomes |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0.000 | 0.805 | +0.231 | +0.399 | 37.2% | +14.6%p | +16.3%p |
-| 0.351 | 1.064 | -0.025 | +0.145 | 44.9% | +6.9%p | +8.7%p |
-| 0.724 | 1.327 | -0.284 | -0.112 | 52.5% | -0.7%p | +1.1%p |
-| 1.122 | 1.595 | -0.548 | -0.374 | 60.1% | -8.3%p | -6.5%p |
-| 1.552 | 1.868 | -0.817 | -0.640 | 67.8% | -15.9%p | -14.1%p |
+| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: failures removed | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: failures removed | Change in scoring probability: actual outcomes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.000 | 0.805 | +0.231 | +0.488 | +0.399 | 37.2% | +14.6%p | +20.3%p | +16.3%p |
+| 0.351 | 1.064 | -0.025 | +0.235 | +0.145 | 44.9% | +6.9%p | +12.7%p | +8.7%p |
+| 0.724 | 1.327 | -0.284 | -0.022 | -0.112 | 52.5% | -0.7%p | +5.1%p | +1.1%p |
+| 1.122 | 1.595 | -0.548 | -0.283 | -0.374 | 60.1% | -8.3%p | -2.5%p | -6.5%p |
+| 1.552 | 1.868 | -0.817 | -0.549 | -0.640 | 67.8% | -15.9%p | -10.2%p | -14.1%p |
 
 ## 10 runs per 9 innings
 
 - 10.00 expected runs per 9 innings.
 - Average batter AVG 0.373, OBP 0.466, OPS 1.021 (walk/hit multiplier 1.376)
 
-| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: actual outcomes |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0.000 | 0.876 | +0.240 | +0.416 | 39.2% | +14.7%p | +16.4%p |
-| 0.351 | 1.145 | -0.025 | +0.154 | 46.7% | +7.2%p | +8.9%p |
-| 0.724 | 1.421 | -0.295 | -0.114 | 54.2% | -0.3%p | +1.4%p |
-| 1.122 | 1.701 | -0.571 | -0.387 | 61.7% | -7.8%p | -6.1%p |
-| 1.552 | 1.988 | -0.852 | -0.666 | 69.2% | -15.3%p | -13.6%p |
+| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: failures removed | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: failures removed | Change in scoring probability: actual outcomes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.000 | 0.876 | +0.240 | +0.508 | +0.416 | 39.2% | +14.7%p | +20.3%p | +16.4%p |
+| 0.351 | 1.145 | -0.025 | +0.247 | +0.154 | 46.7% | +7.2%p | +12.8%p | +8.9%p |
+| 0.724 | 1.421 | -0.295 | -0.020 | -0.114 | 54.2% | -0.3%p | +5.4%p | +1.4%p |
+| 1.122 | 1.701 | -0.571 | -0.292 | -0.387 | 61.7% | -7.8%p | -2.1%p | -6.1%p |
+| 1.552 | 1.988 | -0.852 | -0.571 | -0.666 | 69.2% | -15.3%p | -9.6%p | -13.6%p |
 
 ## Data
 

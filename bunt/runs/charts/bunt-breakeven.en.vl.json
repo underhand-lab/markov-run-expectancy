@@ -1,5 +1,23 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "params": [
+    {
+      "name": "outcome",
+      "value": "actual",
+      "bind": {
+        "input": "radio",
+        "options": [
+          "actual",
+          "nofail"
+        ],
+        "labels": [
+          "Actual",
+          "Failures removed"
+        ],
+        "name": "Bunt outcomes "
+      }
+    }
+  ],
   "height": 300,
   "data": {
     "url": "../data/bunt-runs-breakeven.csv"
@@ -10,11 +28,11 @@
       "as": "env"
     },
     {
-      "calculate": "datum.actual_re",
+      "calculate": "datum[outcome + '_re']",
       "as": "Bunt break-even OPS (expected runs)"
     },
     {
-      "calculate": "datum.actual_score",
+      "calculate": "datum[outcome + '_score']",
       "as": "Bunt break-even OPS (scoring probability)"
     },
     {

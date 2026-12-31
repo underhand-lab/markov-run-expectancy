@@ -40,6 +40,9 @@
   - Always succeeds: 1 out, runner on 2nd
   - Actual distribution: outcome states of 3,671 MLB bunted balls with no outs and a runner on 1st, innings 1\~8, 2015\~2026 (1 out, 2nd 63.9%; 1 out, 1st 16.8%; no outs, 1st & 2nd 14.7%; 2 outs, empty 1.9%, and so on; [table](../../data/mlb-bunt-outcomes-2015-2026.csv)).
     - The same distribution is used whatever the batter's productivity.
+  - Failures removed: the actual distribution without failed bunts (1 out, runner on 1st; 2 outs, empty), with the remaining 81.3% rescaled to 100%
+    - 1 out, 2nd 78.5%; batter also safe for no outs, 1st & 2nd 18.1%; and so on. The runner on 1st always advances.
+    - No 95% interval was computed for this case.
 
 ## Summary
 
@@ -48,8 +51,11 @@
 - The two leagues give similar results.
   - The OPS at which bunting turns into a loss is .528 for KBO and .519 for MLB by expected runs, and .680 for KBO and .651 for MLB by scoring probability.
   - In both leagues the average batter should swing away by either measure.
+- With failed bunts removed, the OPS at which bunting turns into a loss rises.
+  - It is .658 for KBO and .646 for MLB by expected runs, and .866 for KBO and .827 for MLB by scoring probability.
+  - For the average batter, bunting still loses 0.035 expected runs, but raises the scoring probability by 3.0%p (KBO) and 2.3%p (MLB).
 
-[Change in expected runs from bunting (actual bunt outcomes)](charts/bunt-re.en.vl.json)
+[Change in expected runs from bunting (choose the bunt outcomes under the chart)](charts/bunt-re.en.vl.json)
 
 - Change in expected runs (actual bunt outcomes)
 
@@ -58,7 +64,14 @@
 | KBO 2025 | +0.298 | +0.097 | -0.104 | -0.307 | -0.511 |
 | MLB 2025 | +0.282 | +0.089 | -0.105 | -0.300 | -0.495 |
 
-[Change in scoring probability from bunting (actual bunt outcomes)](charts/bunt-score.en.vl.json)
+- Change in expected runs (failed bunts removed)
+
+| Environment \\ batter OPS | 0.000 | 0.351 | 0.724 | 1.122 | 1.552 |
+| --- | --- | --- | --- | --- | --- |
+| KBO 2025 | +0.368 | +0.167 | -0.035 | -0.237 | -0.441 |
+| MLB 2025 | +0.348 | +0.155 | -0.039 | -0.234 | -0.429 |
+
+[Change in scoring probability from bunting (choose the bunt outcomes under the chart)](charts/bunt-score.en.vl.json)
 
 - Change in scoring probability (actual bunt outcomes)
 
@@ -67,47 +80,54 @@
 | KBO 2025 | +15.4%p | +7.3%p | -0.9%p | -9.1%p | -17.3%p |
 | MLB 2025 | +14.4%p | +6.5%p | -1.5%p | -9.5%p | -17.4%p |
 
+- Change in scoring probability (failed bunts removed)
+
+| Environment \\ batter OPS | 0.000 | 0.351 | 0.724 | 1.122 | 1.552 |
+| --- | --- | --- | --- | --- | --- |
+| KBO 2025 | +19.4%p | +11.2%p | +3.0%p | -5.2%p | -13.4%p |
+| MLB 2025 | +18.1%p | +10.1%p | +2.1%p | -5.8%p | -13.8%p |
+
 - OPS at which bunting turns from a gain into a loss (linear interpolation between neighboring steps of the 0.05-interval results)
 
-| Environment | Average batter OPS | Expected runs: actual outcomes | Expected runs: always succeeds | Scoring probability: actual outcomes | Scoring probability: always succeeds |
-| --- | --- | --- | --- | --- | --- |
-| KBO 2025 | 0.724 | 0.528 | 0.303 | 0.680 | 0.567 |
-| MLB 2025 | 0.715 | 0.519 | 0.293 | 0.651 | 0.531 |
+| Environment | Average batter OPS | Expected runs: actual outcomes | Expected runs: failures removed | Expected runs: always succeeds | Scoring probability: actual outcomes | Scoring probability: failures removed | Scoring probability: always succeeds |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| KBO 2025 | 0.724 | 0.528 | 0.658 | 0.303 | 0.680 | 0.866 | 0.567 |
+| MLB 2025 | 0.715 | 0.519 | 0.646 | 0.293 | 0.651 | 0.827 | 0.531 |
 
 ## Try different OPS values
 
-- See the gain or loss from bunting in both leagues while changing the current batter's walk/hit multiplier between 0 and 2 in steps of 0.05 (actual bunt outcomes).
+- See the gain or loss from bunting in both leagues while changing the current batter's walk/hit multiplier between 0 and 2 in steps of 0.05 (choose the bunt outcomes under the chart).
   - The values are read from [data/bunt-league-fine.csv](data/bunt-league-fine.csv).
 - Above the dotted line (0) the bunt is better; below it, swinging away.
 - ◆ is the average batter OPS of each environment; the vertical line and large points are the OPS of the multiplier chosen with the slider under the chart.
 
-[Gain or loss from bunting by walk/hit multiplier (actual bunt outcomes)](charts/bunt-ops-slider.en.vl.json)
+[Gain or loss from bunting by walk/hit multiplier (choose the bunt outcomes under the chart)](charts/bunt-ops-slider.en.vl.json)
 
 ## KBO 2025
 
 - 4.44 expected runs per 9 innings.
 - Average batter AVG 0.259, OBP 0.339, OPS 0.724 (walk/hit multiplier 1.000)
 
-| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: actual outcomes |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0.000 | 0.462 | +0.174 | +0.298 | 25.9% | +13.0%p | +15.4%p |
-| 0.351 | 0.664 | -0.027 | +0.097 | 34.0% | +4.8%p | +7.3%p |
-| 0.724 | 0.867 | -0.229 | -0.104 | 42.2% | -3.4%p | -0.9%p |
-| 1.122 | 1.070 | -0.432 | -0.307 | 50.4% | -11.6%p | -9.1%p |
-| 1.552 | 1.275 | -0.636 | -0.511 | 58.6% | -19.8%p | -17.3%p |
+| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: failures removed | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: failures removed | Change in scoring probability: actual outcomes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.000 | 0.462 | +0.174 | +0.368 | +0.298 | 25.9% | +13.0%p | +19.4%p | +15.4%p |
+| 0.351 | 0.664 | -0.027 | +0.167 | +0.097 | 34.0% | +4.8%p | +11.2%p | +7.3%p |
+| 0.724 | 0.867 | -0.229 | -0.035 | -0.104 | 42.2% | -3.4%p | +3.0%p | -0.9%p |
+| 1.122 | 1.070 | -0.432 | -0.237 | -0.307 | 50.4% | -11.6%p | -5.2%p | -9.1%p |
+| 1.552 | 1.275 | -0.636 | -0.441 | -0.511 | 58.6% | -19.8%p | -13.4%p | -17.3%p |
 
 ## MLB 2025
 
 - 4.25 expected runs per 9 innings.
 - Average batter AVG 0.243, OBP 0.315, OPS 0.715 (walk/hit multiplier 1.000)
 
-| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: actual outcomes |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0.000 | 0.454 | +0.163 | +0.282 | 25.1% | +11.9%p | +14.4%p |
-| 0.351 | 0.648 | -0.031 | +0.089 | 33.0% | +3.9%p | +6.5%p |
-| 0.724 | 0.843 | -0.225 | -0.105 | 41.0% | -4.1%p | -1.5%p |
-| 1.122 | 1.038 | -0.420 | -0.300 | 49.0% | -12.0%p | -9.5%p |
-| 1.552 | 1.234 | -0.616 | -0.495 | 56.9% | -20.0%p | -17.4%p |
+| Batter OPS | Expected runs, swinging | Change in expected runs: always succeeds | Change in expected runs: failures removed | Change in expected runs: actual outcomes | Scoring probability, swinging | Change in scoring probability: always succeeds | Change in scoring probability: failures removed | Change in scoring probability: actual outcomes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.000 | 0.454 | +0.163 | +0.348 | +0.282 | 25.1% | +11.9%p | +18.1%p | +14.4%p |
+| 0.351 | 0.648 | -0.031 | +0.155 | +0.089 | 33.0% | +3.9%p | +10.1%p | +6.5%p |
+| 0.724 | 0.843 | -0.225 | -0.039 | -0.105 | 41.0% | -4.1%p | +2.1%p | -1.5%p |
+| 1.122 | 1.038 | -0.420 | -0.234 | -0.300 | 49.0% | -12.0%p | -5.8%p | -9.5%p |
+| 1.552 | 1.234 | -0.616 | -0.429 | -0.495 | 56.9% | -20.0%p | -13.8%p | -17.4%p |
 
 ## Data
 

@@ -55,11 +55,11 @@
 
 | ファイル | 内容 | 出典 |
 | --- | --- | --- |
-| [bunt/league/data/bunt-league.csv](bunt/league/data/bunt-league.csv) | 実際のリーグ（KBO 2025、MLB 2025）：打者の生産性（OPS）ごとの強攻とバント（必ず成功、実際の分布）の期待得点と得点確率 | モデル計算 |
+| [bunt/league/data/bunt-league.csv](bunt/league/data/bunt-league.csv) | 実際のリーグ（KBO 2025、MLB 2025）：打者の生産性（OPS）ごとの強攻とバント（必ず成功、失敗を除外、実際の分布）の期待得点と得点確率 | モデル計算 |
 | [bunt/league/data/bunt-league-fine.csv](bunt/league/data/bunt-league-fine.csv) | 実際のリーグ（KBO 2025、MLB 2025）：同じ計算を四球・安打の倍数0\~2、0.05刻みで行った結果（グラフと OPS スライダー） | モデル計算 |
 | [bunt/league/data/bunt-league-env-average.csv](bunt/league/data/bunt-league-env-average.csv) | 実際のリーグ（KBO 2025、MLB 2025）：各環境の平均打者 OPS でのバントの損益（グラフの◆） | モデル計算 |
 | [bunt/league/data/bunt-league-breakeven.csv](bunt/league/data/bunt-league-breakeven.csv) | 実際のリーグ（KBO 2025、MLB 2025）：環境ごとのバントが損に変わる OPS | モデル計算 |
-| [bunt/runs/data/bunt-runs.csv](bunt/runs/data/bunt-runs.csv) | 得点環境（9イニング1\~10点）：打者の生産性（OPS）ごとの強攻とバント（必ず成功、実際の分布）の期待得点と得点確率 | モデル計算 |
+| [bunt/runs/data/bunt-runs.csv](bunt/runs/data/bunt-runs.csv) | 得点環境（9イニング1\~10点）：打者の生産性（OPS）ごとの強攻とバント（必ず成功、失敗を除外、実際の分布）の期待得点と得点確率 | モデル計算 |
 | [bunt/runs/data/bunt-runs-fine.csv](bunt/runs/data/bunt-runs-fine.csv) | 得点環境（9イニング1\~10点）：同じ計算を四球・安打の倍数0\~2、0.05刻みで行った結果（グラフと OPS スライダー） | モデル計算 |
 | [bunt/runs/data/bunt-runs-env-average.csv](bunt/runs/data/bunt-runs-env-average.csv) | 得点環境（9イニング1\~10点）：各環境の平均打者 OPS でのバントの損益（グラフの◆） | モデル計算 |
 | [bunt/runs/data/bunt-runs-breakeven.csv](bunt/runs/data/bunt-runs-breakeven.csv) | 得点環境（9イニング1\~10点）：環境ごとのバントが損に変わる OPS | モデル計算 |

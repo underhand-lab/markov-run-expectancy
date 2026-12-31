@@ -80,6 +80,9 @@ OPS순=OPS順=By OPS
 득점 확률 변화=得点確率の変化=Change in scoring probability
 번트 - 강공(점)=バント − 強攻（点）=Bunt − swing (runs)
 번트 - 강공(%p)=バント − 強攻（%p）=Bunt − swing (pp)
+번트 결과 =バントの結果 =Bunt outcomes 
+실제 분포=実際の分布=Actual
+실패 제외=失敗を除外=Failures removed
 배수=倍数=Multiplier
 배율=倍率=Multiplier
 환경=環境=Environment

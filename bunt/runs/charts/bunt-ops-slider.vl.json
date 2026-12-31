@@ -2,6 +2,22 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "params": [
     {
+      "name": "outcome",
+      "value": "actual",
+      "bind": {
+        "input": "radio",
+        "options": [
+          "actual",
+          "nofail"
+        ],
+        "labels": [
+          "실제 분포",
+          "실패 제외"
+        ],
+        "name": "번트 결과 "
+      }
+    },
+    {
       "name": "배수",
       "value": 1,
       "bind": {
@@ -110,7 +126,7 @@
                   }
                 },
                 {
-                  "calculate": "datum.actual_d_re * 1",
+                  "calculate": "datum[outcome + '_d_re'] * 1",
                   "as": "v"
                 }
               ],
@@ -226,7 +242,7 @@
                   }
                 },
                 {
-                  "calculate": "datum.actual_d_re * 1",
+                  "calculate": "datum[outcome + '_d_re'] * 1",
                   "as": "v"
                 }
               ],
@@ -327,7 +343,7 @@
                   }
                 },
                 {
-                  "calculate": "datum.actual_d_re * 1",
+                  "calculate": "datum[outcome + '_d_re'] * 1",
                   "as": "v"
                 }
               ],
@@ -456,7 +472,7 @@
                   }
                 },
                 {
-                  "calculate": "datum.actual_d_score * 100",
+                  "calculate": "datum[outcome + '_d_score'] * 100",
                   "as": "v"
                 }
               ],
@@ -524,7 +540,7 @@
                   }
                 },
                 {
-                  "calculate": "datum.actual_d_score * 100",
+                  "calculate": "datum[outcome + '_d_score'] * 100",
                   "as": "v"
                 }
               ],
@@ -625,7 +641,7 @@
                   }
                 },
                 {
-                  "calculate": "datum.actual_d_score * 100",
+                  "calculate": "datum[outcome + '_d_score'] * 100",
                   "as": "v"
                 }
               ],
@@ -721,7 +737,7 @@
           "as": "강공 기대 득점"
         },
         {
-          "calculate": "((datum.actual_d_re) > 0 ? '+' : (datum.actual_d_re) < 0 ? '−' : '') + format(abs(datum.actual_d_re), '.3f')",
+          "calculate": "((datum[outcome + '_d_re']) > 0 ? '+' : (datum[outcome + '_d_re']) < 0 ? '−' : '') + format(abs(datum[outcome + '_d_re']), '.3f')",
           "as": "기대 득점 변화"
         },
         {
@@ -729,7 +745,7 @@
           "as": "강공 득점 확률"
         },
         {
-          "calculate": "((datum.actual_d_score * 100) > 0 ? '+' : (datum.actual_d_score * 100) < 0 ? '−' : '') + format(abs(datum.actual_d_score * 100), '.1f') + '%p'",
+          "calculate": "((datum[outcome + '_d_score'] * 100) > 0 ? '+' : (datum[outcome + '_d_score'] * 100) < 0 ? '−' : '') + format(abs(datum[outcome + '_d_score'] * 100), '.1f') + '%p'",
           "as": "득점 확률 변화"
         },
         {
