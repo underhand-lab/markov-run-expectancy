@@ -3237,6 +3237,230 @@
       }
     },
     {
+      "name": "amateur-env",
+      "path": "lineup/synthetic/data/amateur-env.csv",
+      "title": "타순 실험(사회인형 타선): 환경별 타선의 평균",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "target",
+            "type": "integer",
+            "description": "뽑은 순서의 9이닝 기대 득점 목표"
+          },
+          {
+            "name": "spread",
+            "type": "integer",
+            "description": "타자 사이 OPS 흩어짐(KBO 2025의 배수)"
+          },
+          {
+            "name": "composition",
+            "type": "string",
+            "description": "balanced(OPS만 다름) 또는 mix(출루·장타 구성도 다름)"
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "뽑은 타선 수"
+          },
+          {
+            "name": "best_runs",
+            "type": "number",
+            "description": "최선 타순의 9이닝 기대 득점 평균"
+          },
+          {
+            "name": "team_ops",
+            "type": "number",
+            "description": "타자 9명의 평균 OPS"
+          },
+          {
+            "name": "top_ops",
+            "type": "number",
+            "description": "팀 1위 타자의 OPS"
+          },
+          {
+            "name": "top_obp",
+            "type": "number",
+            "description": "팀 1위 타자의 출루율"
+          },
+          {
+            "name": "weak_ops",
+            "type": "number",
+            "description": "OPS가 가장 낮은 타자의 OPS"
+          },
+          {
+            "name": "max_obp",
+            "type": "number",
+            "description": "타선 1,000개에서 가장 높은 출루율"
+          }
+        ]
+      }
+    },
+    {
+      "name": "amateur-slot",
+      "path": "lineup/synthetic/data/amateur-slot.csv",
+      "title": "타순 실험(사회인형 타선): 자리별 최고·최저 타자의 비율과 최고 타자 고정 손실",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "target",
+            "type": "integer",
+            "description": "뽑은 순서의 9이닝 기대 득점 목표"
+          },
+          {
+            "name": "spread",
+            "type": "integer",
+            "description": "타자 사이 OPS 흩어짐(KBO 2025의 배수)"
+          },
+          {
+            "name": "composition",
+            "type": "string",
+            "description": "balanced(OPS만 다름) 또는 mix(출루·장타 구성도 다름)"
+          },
+          {
+            "name": "slot",
+            "type": "integer",
+            "description": "타순 자리(1~9)"
+          },
+          {
+            "name": "mean_rank",
+            "type": "number",
+            "description": "최선 타순에서 그 자리에 선 타자의 타선 내 순위 평균"
+          },
+          {
+            "name": "p_top",
+            "type": "number",
+            "description": "팀 1위 타자가 선 비율(0~1)"
+          },
+          {
+            "name": "p_last",
+            "type": "number",
+            "description": "9위 타자가 선 비율(0~1)"
+          },
+          {
+            "name": "top_loss",
+            "type": "number",
+            "description": "팀 1위 타자를 그 자리에 고정한 손실의 평균(9이닝 기대 득점)"
+          },
+          {
+            "name": "top_loss_p90",
+            "type": "number",
+            "description": "같은 손실의 90번째 백분위수"
+          }
+        ]
+      }
+    },
+    {
+      "name": "amateur-ace",
+      "path": "lineup/synthetic/data/amateur-ace.csv",
+      "title": "타순 실험(사회인형 타선): 나머지가 같은 타선에서 에이스·약한 타자의 자리별 득점",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "target",
+            "type": "integer",
+            "description": "뽑은 순서의 9이닝 기대 득점 목표"
+          },
+          {
+            "name": "spread",
+            "type": "integer",
+            "description": "타자 사이 OPS 흩어짐(KBO 2025의 배수)"
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "description": "ace, ace_obp(출루형), ace_slg(장타형), two_aces(에이스 2명), weak(약한 타자)"
+          },
+          {
+            "name": "slot",
+            "type": "integer",
+            "description": "타순 자리(1~9)"
+          },
+          {
+            "name": "slot2",
+            "type": "integer",
+            "description": "두 번째 에이스의 자리(two_aces만)"
+          },
+          {
+            "name": "player_ops",
+            "type": "number",
+            "description": "에이스 또는 약한 타자의 OPS"
+          },
+          {
+            "name": "player_obp",
+            "type": "number",
+            "description": "에이스 또는 약한 타자의 출루율"
+          },
+          {
+            "name": "other_ops",
+            "type": "number",
+            "description": "나머지 타자의 OPS"
+          },
+          {
+            "name": "runs",
+            "type": "number",
+            "description": "9이닝 기대 득점"
+          },
+          {
+            "name": "loss",
+            "type": "number",
+            "description": "같은 타선에서 가장 좋은 배치와의 차이"
+          }
+        ]
+      }
+    },
+    {
+      "name": "amateur-check",
+      "path": "lineup/synthetic/data/amateur-check.csv",
+      "title": "타순 실험(사회인형 타선): 탐색 결과와 전수 계산의 대조",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "target",
+            "type": "integer",
+            "description": "뽑은 순서의 9이닝 기대 득점 목표"
+          },
+          {
+            "name": "spread",
+            "type": "integer",
+            "description": "타자 사이 OPS 흩어짐(KBO 2025의 배수)"
+          },
+          {
+            "name": "composition",
+            "type": "string",
+            "description": "balanced(OPS만 다름) 또는 mix(출루·장타 구성도 다름)"
+          },
+          {
+            "name": "search",
+            "type": "number",
+            "description": "탐색으로 찾은 최선 타순의 득점"
+          },
+          {
+            "name": "exhaustive",
+            "type": "number",
+            "description": "9! 전수 계산의 최선 득점"
+          },
+          {
+            "name": "diff",
+            "type": "number",
+            "description": "전수 - 탐색"
+          },
+          {
+            "name": "fixed_diff_max",
+            "type": "number",
+            "description": "최고 타자를 고정한 값의 전수 - 탐색 중 가장 큰 값"
+          }
+        ]
+      }
+    },
+    {
       "name": "bunt-runs-extended",
       "path": "bunt/runs/data/bunt-runs-extended.csv",
       "title": "번트 실험: 9이닝 1~30점 환경",

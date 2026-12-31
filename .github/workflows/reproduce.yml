@@ -2,7 +2,7 @@
 # 무엇을 얼마나 허용하는지는 analysis/check-reproduce.py 맨 위에 있다.
 # - push: 빠른 계산(번트, 번트 불확실성, 선수 순위)만. 10분 안팎
 # - 수동 실행(Actions → 재현 검사 → Run workflow)에서 full을 켜면 타순 전수 탐색까지(2시간 안팎)
-# 공개하지 않는 KBO 기록실·문자중계 원본이 필요한 스크립트(lineup/scripts/의 dispersion, uncertainty, distribution-stability, runner-profiles), Retrosheet 원본이 필요한 스크립트와 아직 릴리스 전 sit-val 번들이 필요한 lineup/scripts/runner.py는 돌리지 않는다. 한 시간 넘게 걸리는 lineup/scripts/slot-rank.py도 돌리지 않는다.
+# 공개하지 않는 KBO 기록실·문자중계 원본이 필요한 스크립트(lineup/scripts/의 dispersion, uncertainty, distribution-stability, runner-profiles), Retrosheet 원본이 필요한 스크립트와 아직 릴리스 전 sit-val 번들이 필요한 lineup/scripts/runner.py는 돌리지 않는다. 한 시간 넘게 걸리는 lineup/scripts/slot-rank.py와 lineup/scripts/amateur-order.py도 돌리지 않는다.
 name: 재현 검사
 
 on:

@@ -44,6 +44,7 @@ Baseball state transitions are modeled as an absorbing Markov chain to compute e
     - [Importance of OBP and SLG by slot](lineup/synthetic/타순-출루율-장타율-중요도.en.md): how the important slots differ when only OBP or only SLG is raised
     - [Slots for on-base and power hitters](lineup/synthetic/타순-출루형-장타형.en.md): how two hitter types with the same OPS differ by slot
     - [Average rank by batting order slot](lineup/synthetic/타순-자리-평균-순위.en.md): which slots get the better hitters in the best orders of 5,000 drawn lineups
+    - [Amateur-style lineups](lineup/synthetic/사회인형-타순.en.md): where should a team with one or two aces bat them?
 - Appendix (records up to 2026-12-26, moved unchanged)
   - [Model and hypothesis](appendix/모델과-가설.md), [Validating the model](appendix/모델-검증.md)
   - [Bunt experiment: first experiment](appendix/번트-실험-초기.md), [data check](appendix/번트-실험-초기-데이터-검증.md)
@@ -110,6 +111,7 @@ Baseball state transitions are modeled as an absorbing Markov chain to compute e
 | [lineup/players/2025/data/samsung-2025-lineup-scale-league.csv](lineup/players/2025/data/samsung-2025-lineup-scale-league.csv), [lineup/players/2025/data/samsung-2025-lineup-scale-players-league.csv](lineup/players/2025/data/samsung-2025-lineup-scale-players-league.csv) | Productivity multipliers on the league-environment baseline: the same tables with the league average as ×1 | Model calculation |
 | [lineup/players/2025/data/kbo-2025-lineup-scale-league.csv](lineup/players/2025/data/kbo-2025-lineup-scale-league.csv), [lineup/players/2025/data/kbo-2025-lineup-scale-league-rank.csv](lineup/players/2025/data/kbo-2025-lineup-scale-league-rank.csv) | Productivity multipliers on the league-environment baseline, 10 teams: best and worst lineups and productivity rank by slot for each team and multiplier | Model calculation |
 | [lineup/players/2025/data/kbo-2025-lineup-innings.csv](lineup/players/2025/data/kbo-2025-lineup-innings.csv), [lineup/players/2025/data/kbo-2025-lineup-innings-rank.csv](lineup/players/2025/data/kbo-2025-lineup-innings-rank.csv), [lineup/players/2025/data/kbo-2025-lineup-innings-ace.csv](lineup/players/2025/data/kbo-2025-lineup-innings-ace.csv), [lineup/synthetic/data/slot-innings.csv](lineup/synthetic/data/slot-innings.csv) | Short games: best and worst orders, players by slot and the loss with the best batter fixed, by game length, and slot changes in synthetic lineups | Model calculation |
+| [lineup/synthetic/data/amateur-env.csv](lineup/synthetic/data/amateur-env.csv), [lineup/synthetic/data/amateur-slot.csv](lineup/synthetic/data/amateur-slot.csv), [lineup/synthetic/data/amateur-ace.csv](lineup/synthetic/data/amateur-ace.csv), [lineup/synthetic/data/amateur-check.csv](lineup/synthetic/data/amateur-check.csv) | Amateur-style lineups: environments, slot of the best hitter and loss when fixed, ace-only lineups, exhaustive check | Model calculation |
 
 ### Model and validation
 
@@ -190,6 +192,7 @@ python3 -m venv analysis/.venv && analysis/.venv/bin/pip install -r analysis/req
 | `lineup/scripts/rank.py` | Attaches team productivity ranks to best and worst lineups and averages by slot | Player table in `data/`, best and worst lineups and player skill (results of `lineup/scripts/dispersion.py`), sit-val |
 | `lineup/scripts/slot.py` | Synthetic lineups: importance of each batting order slot (including on-base and power types, and OBP and SLG) → `lineup/synthetic/data/` | League-average rates and player table in `data/`, sit-val |
 | `lineup/scripts/slot-rank.py` | Synthetic lineups: average rank by slot over 5,000 lineups (about 3 hours on 6 cores, fixed seed) → `lineup/synthetic/data/` | Player table in `data/`, results of `lineup/scripts/extremes.py` (for the check), sit-val |
+| `lineup/scripts/amateur-order.py` | Amateur-style lineups: best order and slot of the best hitter in 12 environments (2\~3 hours on 6 cores, fixed seed) → `lineup/synthetic/data/` | Player table in `data/`, sit-val |
 | `lineup/scripts/runner-profiles.py` | Player-specific baserunning: extracts league and player values from play-by-play text into `lineup/players/2025/data/` | 2025 play-by-play text in `work/kbo-relay/` (not published) |
 | `lineup/scripts/runner.py` | Player-specific baserunning: best and worst lineups by team. Pass a sit-val bundle from `ccc1384` or later in `SITVAL_CORE` | The baserunning values above, sit-val |
 | `lineup/scripts/dispersion.py` | Compares the spread of player skill by team with the best − worst gap | The two lineup results above, sit-val, KBO record room originals in `work/kbo/` (not published) |

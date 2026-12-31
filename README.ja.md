@@ -44,6 +44,7 @@
     - [出塁率と長打率の位置別重要度](lineup/synthetic/타순-출루율-장타율-중요도.ja.md)：出塁率だけ、長打率だけを上げるとき重要な位置がどう違うか
     - [出塁型と長打型の位置](lineup/synthetic/타순-출루형-장타형.ja.md)：OPS が同じ2つのタイプの打者が位置ごとにどう違うか
     - [打順の位置の平均順位](lineup/synthetic/타순-자리-평균-순위.ja.md)：抽出した打線5,000の最善打順で、どの位置に良い打者が立つか
+    - [草野球型の打線](lineup/synthetic/사회인형-타순.ja.md)：エースが1人か2人いるチームは何番に置くべきか
 - 付録（2026-12-26までの記録をそのまま移したもの）
   - [モデルと仮説](appendix/모델과-가설.md)、[モデルの検証](appendix/모델-검증.md)
   - [バント実験：初期の実験](appendix/번트-실험-초기.md)、[データの検証](appendix/번트-실험-초기-데이터-검증.md)
@@ -110,6 +111,7 @@
 | [lineup/players/2025/data/samsung-2025-lineup-scale-league.csv](lineup/players/2025/data/samsung-2025-lineup-scale-league.csv)、[lineup/players/2025/data/samsung-2025-lineup-scale-players-league.csv](lineup/players/2025/data/samsung-2025-lineup-scale-players-league.csv) | 打順実験（リーグ環境基準の生産性倍率）：同じ表で、リーグ平均の水準を×1としたもの | モデル計算 |
 | [lineup/players/2025/data/kbo-2025-lineup-scale-league.csv](lineup/players/2025/data/kbo-2025-lineup-scale-league.csv)、[lineup/players/2025/data/kbo-2025-lineup-scale-league-rank.csv](lineup/players/2025/data/kbo-2025-lineup-scale-league-rank.csv) | 打順実験（リーグ環境基準の生産性倍率、10球団）：球団・倍率ごとの最善・最悪打順と位置ごとの生産性順位 | モデル計算 |
 | [lineup/players/2025/data/kbo-2025-lineup-innings.csv](lineup/players/2025/data/kbo-2025-lineup-innings.csv)、[lineup/players/2025/data/kbo-2025-lineup-innings-rank.csv](lineup/players/2025/data/kbo-2025-lineup-innings-rank.csv)、[lineup/players/2025/data/kbo-2025-lineup-innings-ace.csv](lineup/players/2025/data/kbo-2025-lineup-innings-ace.csv)、[lineup/synthetic/data/slot-innings.csv](lineup/synthetic/data/slot-innings.csv) | 打順実験（短い試合）：イニング数別の最善・最悪打順、位置別の選手、1位打者の固定損失、仮想打線の位置別の変化 | モデル計算 |
+| [lineup/synthetic/data/amateur-env.csv](lineup/synthetic/data/amateur-env.csv)、[lineup/synthetic/data/amateur-slot.csv](lineup/synthetic/data/amateur-slot.csv)、[lineup/synthetic/data/amateur-ace.csv](lineup/synthetic/data/amateur-ace.csv)、[lineup/synthetic/data/amateur-check.csv](lineup/synthetic/data/amateur-check.csv) | 打順実験（草野球型の打線）：環境、最高打者の位置と固定損失、エースだけが違う打線、全通り照合 | モデル計算 |
 
 ### モデルと検証
 
@@ -190,6 +192,7 @@ python3 -m venv analysis/.venv && analysis/.venv/bin/pip install -r analysis/req
 | `lineup/scripts/rank.py` | 打順実験：最善・最悪打順にチーム内生産性順位を付け、位置ごとの平均を出す | `data/` の選手の表、最善・最悪打順と選手の実力（`lineup/scripts/dispersion.py` の結果）、sit-val |
 | `lineup/scripts/slot.py` | 打順実験（仮想打線）：打順の位置の重要度（出塁型・長打型、出塁率・長打率を含む） → `lineup/synthetic/data/` | `data/` のリーグ平均の確率と選手の表、sit-val |
 | `lineup/scripts/slot-rank.py` | 打順実験（仮想打線）：打線5,000の位置別平均順位（6コアで約3時間、乱数シード固定） → `lineup/synthetic/data/` | `data/` の選手の表、`lineup/scripts/extremes.py` の結果（照合用）、sit-val |
+| `lineup/scripts/amateur-order.py` | 打順実験（草野球型の打線）：12環境の最善打順と最高打者の位置（6コアで2\~3時間、乱数シード固定） → `lineup/synthetic/data/` | `data/` の選手の表、sit-val |
 | `lineup/scripts/runner-profiles.py` | 打順実験（選手別の走塁）：文字速報からリーグ・選手別の走塁値を抽出して `lineup/players/2025/data/` に保存 | `work/kbo-relay/` の2025年の文字速報（非公開） |
 | `lineup/scripts/runner.py` | 打順実験（選手別の走塁）：球団別の最善・最悪打順。`SITVAL_CORE` で sit-val `ccc1384` 以降のバンドルを渡す | 上記の走塁値、sit-val |
 | `lineup/scripts/dispersion.py` | 打順実験：球団別の選手の実力の分散と最善・最悪の差の比較 | 上記2つの打順の結果、sit-val、`work/kbo/` の KBO 記録室の原本（非公開） |
