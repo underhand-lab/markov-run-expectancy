@@ -1,6 +1,6 @@
 """한국어 그래프(.vl.json)에서 일본어판(.ja.vl.json)과 영어판(.en.vl.json)을 만든다. 표(CSV)는 그대로 읽고, 그래프 안에서 이름을 바꾼다.
 사용: python analysis/translate-charts.py  (그래프를 고쳤으면 다시 돌린 뒤 team-pages.py를 돌린다)
-- 구단별 그래프(lineup/2025/<구단>/charts/)는 여기서 만들지 않는다. team-pages.py가 lineup/scripts/team-charts/의 틀에서 만든다.
+- 구단별 그래프(lineup/players/2025/<구단>/charts/)는 여기서 만들지 않는다. team-pages.py가 lineup/scripts/team-charts/의 틀에서 만든다.
 - 그래프에 새 한글 문구를 더하면 아래 PHRASES에도 더한다. 빠진 문구가 있으면 실패한다."""
 import json
 import re
@@ -123,7 +123,7 @@ def lookup(field, table):
 
 
 def columns(path, url):
-    base = ROOT / 'lineup/2025/KIA/charts' if path.parent.name == 'team-charts' else path.parent
+    base = ROOT / 'lineup/players/2025/KIA/charts' if path.parent.name == 'team-charts' else path.parent
     return (base / url).read_text(encoding='utf-8').split('\n', 1)[0].split(',')
 
 
@@ -151,7 +151,7 @@ def walk(node, path, lang):
     return out
 
 
-charts = [p for d in ('bunt/*/charts', 'lineup/2025/charts', 'lineup/scripts/team-charts')
+charts = [p for d in ('bunt/*/charts', 'lineup/players/2025/charts', 'lineup/scripts/team-charts')
           for p in sorted(ROOT.glob(f'{d}/*.vl.json')) if not p.name.endswith(tuple(f'.{x}.vl.json' for x in LANGS))]
 for path in charts:
     for lang in LANGS:

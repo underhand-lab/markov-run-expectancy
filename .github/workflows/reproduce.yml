@@ -61,5 +61,5 @@ jobs:
           path: |
             data/
             bunt/*/data/
-            lineup/*/data/
+            lineup/players/*/data/
             appendix/data/

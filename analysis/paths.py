@@ -16,7 +16,7 @@ KBO_TEAM_RAW_2025 = WORK / 'kbo' / 'kbo-team-batting-2025.csv'
 BUNT_LEAGUE = REPO / 'bunt' / 'league' / 'data'
 BUNT_RUNS = REPO / 'bunt' / 'runs' / 'data'
 BUNT_UNCERTAINTY = REPO / 'bunt' / 'uncertainty' / 'data'
-LINEUP = REPO / 'lineup' / '2025' / 'data'                    # 타순 실험은 연도별로 한 폴더
+LINEUP = REPO / 'lineup' / 'players' / '2025' / 'data'                    # 타순 실험은 연도별로 한 폴더
 APPENDIX = REPO / 'appendix' / 'data'
 RESULTS = [BUNT_LEAGUE, BUNT_RUNS, BUNT_UNCERTAINTY, LINEUP, APPENDIX]
 

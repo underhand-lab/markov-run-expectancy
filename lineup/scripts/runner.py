@@ -1,11 +1,11 @@
 """[타순 실험: 선수별 주루] KBO 2025 10개 구단 타자 9명(lineup/scripts/extremes.py와 같은 선수)의 최선·최악 타순을
 KBO 2025 리그 공통 주루와 선수별 주루로 다시 찾는다.
 사용: SITVAL_CORE=<sit-val ccc1384 이후 sit-val-core 번들> python lineup/scripts/runner.py  (먼저 python lineup/scripts/runner-profiles.py)
-- 주루값: lineup/2025/data/kbo-2025-runner-league.json(리그 공통), lineup/2025/data/kbo-2025-runner-players.csv(선수별, 리그 값으로 축소 추정).
+- 주루값: lineup/players/2025/data/kbo-2025-runner-league.json(리그 공통), lineup/players/2025/data/kbo-2025-runner-players.csv(선수별, 리그 값으로 축소 추정).
   선수 번호(player_id)로 잇고, 주루 기록이 없는 선수는 리그 값을 쓴다. 폭투와 병살 가능 땅볼은 모두 리그 값이다.
 - 탐색: 선수별 주루를 넣은 정확 탐색은 sit-val ccc1384의 optimizeLineup이다(아직 릴리스 전이라 SITVAL_CORE로 번들을 넘긴다).
   찾은 타순에서 두 타자를 맞바꾼 36가지로 더 나은(나쁜) 타순이 없는지도 확인한다. 이전 탐색(v0.1.1)의 결과도 함께 낸다.
-- 결과: lineup/2025/data/kbo-2025-lineup-runner.csv. 시즌 환산은 144경기다."""
+- 결과: lineup/players/2025/data/kbo-2025-lineup-runner.csv. 시즌 환산은 144경기다."""
 import json
 import pandas as pd
 import sys

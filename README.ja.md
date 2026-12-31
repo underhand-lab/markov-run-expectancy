@@ -20,11 +20,14 @@
   - [得点環境（9イニング1\~10点）](bunt/runs/README.md)：9イニングの期待得点を1点から10点まで変えた10の環境で行った同じ計算
   - [不確実性と感度](bunt/uncertainty/README.md)：バント結果の分布の再抽出による95%区間、走塁とゴロの割合に対する感度
 - 打順実験
-  - [一般環境](lineup/일반-환경.md)（要約）：KBO 2025 の10球団の最善・最悪打順、全打順の得点分布、打席数順の位置、選手別の走塁、実力の分散、標本誤差
-  - [生産性倍率](lineup/생산성-배율.md)（要約）：チーム打線の水準をリーグ平均の×0.25\~×4に変えたとき、最善・最悪打順が変わるか
-  - [方法](lineup/방법.md)：設定、用語、走塁値の抽出、検証、限界
-  - KBO 2025 球団別：[KIA](lineup/2025/KIA/README.md)、[KT](lineup/2025/KT/README.md)、[LG](lineup/2025/LG/README.md)、[NC](lineup/2025/NC/README.md)、[SSG](lineup/2025/SSG/README.md)、[斗山](lineup/2025/두산/README.md)、[ロッテ](lineup/2025/롯데/README.md)、[サムスン](lineup/2025/삼성/README.md)、[キウム](lineup/2025/키움/README.md)、[ハンファ](lineup/2025/한화/README.md)
-    - サムスンの追加実験：生産性倍率の[実際の記録基準](lineup/2025/삼성/생산성-배율-실제-기준.md)、[リーグ環境基準](lineup/2025/삼성/생산성-배율-리그-기준.md)
+  - [共通の方法](lineup/방법.md)：モデル、探索、計算条件、用語
+  - 実際の選手
+    - [一般環境](lineup/players/일반-환경.md)（要約）：KBO 2025 の10球団の最善・最悪打順、全打順の得点分布、打席数順の位置、選手別の走塁、実力の分散、標本誤差
+    - [生産性倍率](lineup/players/생산성-배율.md)（要約）：チーム打線の水準をリーグ平均の×0.25\~×4に変えたとき、最善・最悪打順が変わるか
+    - [方法](lineup/players/방법.md)：設定、用語、走塁値の抽出、検証、限界
+    - KBO 2025 球団別：[KIA](lineup/players/2025/KIA/README.md)、[KT](lineup/players/2025/KT/README.md)、[LG](lineup/players/2025/LG/README.md)、[NC](lineup/players/2025/NC/README.md)、[SSG](lineup/players/2025/SSG/README.md)、[斗山](lineup/players/2025/두산/README.md)、[ロッテ](lineup/players/2025/롯데/README.md)、[サムスン](lineup/players/2025/삼성/README.md)、[キウム](lineup/players/2025/키움/README.md)、[ハンファ](lineup/players/2025/한화/README.md)
+      - サムスンの追加実験：生産性倍率の[実際の記録基準](lineup/players/2025/삼성/생산성-배율-실제-기준.md)、[リーグ環境基準](lineup/players/2025/삼성/생산성-배율-리그-기준.md)
+  - [仮想打線](lineup/synthetic/README.md)：実際の選手の記録を使わない実験（まだない）
 - 付録（2026-12-26までの記録をそのまま移したもの）
   - [モデルと仮説](appendix/모델과-가설.md)、[モデルの検証](appendix/모델-검증.md)
   - [バント実験：初期の実験](appendix/번트-실험-초기.md)、[データの検証](appendix/번트-실험-초기-데이터-검증.md)
@@ -36,7 +39,7 @@
 
 - 複数の実験で共通して使う入力は [data](data/) に置く。
 - 実験結果の表とグラフは、その実験フォルダーの `data/` と `charts/` に置く。
-  - 打順実験は年度ごとにまとめ、10球団をまとめた表を `lineup/2025/data/` に、球団別の文書とグラフを `lineup/2025/<球団>/` に置く。
+  - 打順実験は年度ごとにまとめ、10球団をまとめた表を `lineup/players/2025/data/` に、球団別の文書とグラフを `lineup/players/2025/<球団>/` に置く。
 - すべての表の列の説明は [datapackage.json](datapackage.json) にある（[Frictionless Data Package](https://specs.frictionlessdata.io/data-package/) 形式）。
 
 ### 複数の実験で共通して使う入力
@@ -66,21 +69,21 @@
 
 | ファイル | 内容 | 出典 |
 | --- | --- | --- |
-| [lineup/2025/data/kbo-2025-lineup-extremes.csv](lineup/2025/data/kbo-2025-lineup-extremes.csv) | 打順実験の結果：球団別の最善・最悪打順と9イニング期待得点、sit-val アプリの打順探索（v0.1.1）の結果 | モデル計算 |
-| [lineup/2025/data/kbo-2025-lineup-rank.csv](lineup/2025/data/kbo-2025-lineup-rank.csv)、[lineup/2025/data/kbo-2025-player-solo-default.csv](lineup/2025/data/kbo-2025-player-solo-default.csv) | 打順実験：最善・最悪打順の各位置の選手とチーム内生産性順位、選手の実力（sit-val の標準走塁） | モデル計算 |
-| [lineup/2025/data/lineup-benchmarks.csv](lineup/2025/data/lineup-benchmarks.csv)、[lineup/2025/data/lineup-distribution.csv](lineup/2025/data/lineup-distribution.csv)、[lineup/2025/data/lineup-histogram.csv](lineup/2025/data/lineup-histogram.csv)、[lineup/2025/data/lineup-density.csv](lineup/2025/data/lineup-density.csv) | 打順実験（得点分布）：比較打順（打席数順、試合数順、OPS 順など）の位置、球団別の分布と正規分布 | モデル計算 |
-| [lineup/2025/data/lineup-slots.csv](lineup/2025/data/lineup-slots.csv) | 打順実験（得点分布）：上位・下位の打順における選手ごとの位置の割合と、位置固定の損失 | モデル計算 |
-| [lineup/2025/data/lineup-stability.csv](lineup/2025/data/lineup-stability.csv) | 打順実験（得点分布）：選手の打席を再抽出して比べた最善・打席数順・試合数順・OPS 順の差 | モデル計算 |
-| [lineup/2025/data/run-manifest.json](lineup/2025/data/run-manifest.json) | 打順実験（得点分布）：入力と結果のハッシュ、エンジンのバージョン、設定、検証値 | モデル計算 |
-| [lineup/2025/data/kbo-2025-runner-league.json](lineup/2025/data/kbo-2025-runner-league.json) | KBO 2025 のリーグ共通の走塁値（sit-val の RunnerStats の項目） | NAVER スポーツの文字速報から集計 |
-| [lineup/2025/data/kbo-2025-runner-players.csv](lineup/2025/data/kbo-2025-runner-players.csv) | KBO 2025 の選手別の走塁機会と回数、縮小推定した走塁値 | NAVER スポーツの文字速報から集計 |
-| [lineup/2025/data/kbo-2025-lineup-runner.csv](lineup/2025/data/kbo-2025-lineup-runner.csv) | 打順実験（選手別の走塁）の結果：リーグ共通・選手別の走塁での最善・最悪打順、以前の探索（v0.1.1）の結果、入れ替え確認 | モデル計算 |
-| [lineup/2025/data/kbo-2025-lineup-dispersion.csv](lineup/2025/data/kbo-2025-lineup-dispersion.csv) | 打順実験：球団別の選手の実力の分散（実力・出塁率・長打率の標準偏差、実力エントロピー、有効選手数）と最善・最悪の差 | モデル計算 |
-| [lineup/2025/data/kbo-2025-player-solo-re.csv](lineup/2025/data/kbo-2025-player-solo-re.csv) | 打順実験の選手の実力：その選手9人の打線の9イニング期待得点 | モデル計算 |
-| [lineup/2025/data/uncertainty-lineup-gap.csv](lineup/2025/data/uncertainty-lineup-gap.csv)、[lineup/2025/data/uncertainty-dispersion-corr.csv](lineup/2025/data/uncertainty-dispersion-corr.csv) | 打順実験の最善 − 最悪の差の95%区間（選手の打席の再抽出）、実力の分散との相関の区間、p値、Holm 補正 | モデル計算 |
-| [lineup/2025/data/samsung-2025-lineup-scale.csv](lineup/2025/data/samsung-2025-lineup-scale.csv)、[lineup/2025/data/samsung-2025-lineup-scale-players.csv](lineup/2025/data/samsung-2025-lineup-scale-players.csv) | 打順実験（生産性倍率）：倍率ごとの最善・最悪打順と選手の順位 | モデル計算 |
-| [lineup/2025/data/samsung-2025-lineup-scale-league.csv](lineup/2025/data/samsung-2025-lineup-scale-league.csv)、[lineup/2025/data/samsung-2025-lineup-scale-players-league.csv](lineup/2025/data/samsung-2025-lineup-scale-players-league.csv) | 打順実験（リーグ環境基準の生産性倍率）：同じ表で、リーグ平均の水準を×1としたもの | モデル計算 |
-| [lineup/2025/data/kbo-2025-lineup-scale-league.csv](lineup/2025/data/kbo-2025-lineup-scale-league.csv)、[lineup/2025/data/kbo-2025-lineup-scale-league-rank.csv](lineup/2025/data/kbo-2025-lineup-scale-league-rank.csv) | 打順実験（リーグ環境基準の生産性倍率、10球団）：球団・倍率ごとの最善・最悪打順と位置ごとの生産性順位 | モデル計算 |
+| [lineup/players/2025/data/kbo-2025-lineup-extremes.csv](lineup/players/2025/data/kbo-2025-lineup-extremes.csv) | 打順実験の結果：球団別の最善・最悪打順と9イニング期待得点、sit-val アプリの打順探索（v0.1.1）の結果 | モデル計算 |
+| [lineup/players/2025/data/kbo-2025-lineup-rank.csv](lineup/players/2025/data/kbo-2025-lineup-rank.csv)、[lineup/players/2025/data/kbo-2025-player-solo-default.csv](lineup/players/2025/data/kbo-2025-player-solo-default.csv) | 打順実験：最善・最悪打順の各位置の選手とチーム内生産性順位、選手の実力（sit-val の標準走塁） | モデル計算 |
+| [lineup/players/2025/data/lineup-benchmarks.csv](lineup/players/2025/data/lineup-benchmarks.csv)、[lineup/players/2025/data/lineup-distribution.csv](lineup/players/2025/data/lineup-distribution.csv)、[lineup/players/2025/data/lineup-histogram.csv](lineup/players/2025/data/lineup-histogram.csv)、[lineup/players/2025/data/lineup-density.csv](lineup/players/2025/data/lineup-density.csv) | 打順実験（得点分布）：比較打順（打席数順、試合数順、OPS 順など）の位置、球団別の分布と正規分布 | モデル計算 |
+| [lineup/players/2025/data/lineup-slots.csv](lineup/players/2025/data/lineup-slots.csv) | 打順実験（得点分布）：上位・下位の打順における選手ごとの位置の割合と、位置固定の損失 | モデル計算 |
+| [lineup/players/2025/data/lineup-stability.csv](lineup/players/2025/data/lineup-stability.csv) | 打順実験（得点分布）：選手の打席を再抽出して比べた最善・打席数順・試合数順・OPS 順の差 | モデル計算 |
+| [lineup/players/2025/data/run-manifest.json](lineup/players/2025/data/run-manifest.json) | 打順実験（得点分布）：入力と結果のハッシュ、エンジンのバージョン、設定、検証値 | モデル計算 |
+| [lineup/players/2025/data/kbo-2025-runner-league.json](lineup/players/2025/data/kbo-2025-runner-league.json) | KBO 2025 のリーグ共通の走塁値（sit-val の RunnerStats の項目） | NAVER スポーツの文字速報から集計 |
+| [lineup/players/2025/data/kbo-2025-runner-players.csv](lineup/players/2025/data/kbo-2025-runner-players.csv) | KBO 2025 の選手別の走塁機会と回数、縮小推定した走塁値 | NAVER スポーツの文字速報から集計 |
+| [lineup/players/2025/data/kbo-2025-lineup-runner.csv](lineup/players/2025/data/kbo-2025-lineup-runner.csv) | 打順実験（選手別の走塁）の結果：リーグ共通・選手別の走塁での最善・最悪打順、以前の探索（v0.1.1）の結果、入れ替え確認 | モデル計算 |
+| [lineup/players/2025/data/kbo-2025-lineup-dispersion.csv](lineup/players/2025/data/kbo-2025-lineup-dispersion.csv) | 打順実験：球団別の選手の実力の分散（実力・出塁率・長打率の標準偏差、実力エントロピー、有効選手数）と最善・最悪の差 | モデル計算 |
+| [lineup/players/2025/data/kbo-2025-player-solo-re.csv](lineup/players/2025/data/kbo-2025-player-solo-re.csv) | 打順実験の選手の実力：その選手9人の打線の9イニング期待得点 | モデル計算 |
+| [lineup/players/2025/data/uncertainty-lineup-gap.csv](lineup/players/2025/data/uncertainty-lineup-gap.csv)、[lineup/players/2025/data/uncertainty-dispersion-corr.csv](lineup/players/2025/data/uncertainty-dispersion-corr.csv) | 打順実験の最善 − 最悪の差の95%区間（選手の打席の再抽出）、実力の分散との相関の区間、p値、Holm 補正 | モデル計算 |
+| [lineup/players/2025/data/samsung-2025-lineup-scale.csv](lineup/players/2025/data/samsung-2025-lineup-scale.csv)、[lineup/players/2025/data/samsung-2025-lineup-scale-players.csv](lineup/players/2025/data/samsung-2025-lineup-scale-players.csv) | 打順実験（生産性倍率）：倍率ごとの最善・最悪打順と選手の順位 | モデル計算 |
+| [lineup/players/2025/data/samsung-2025-lineup-scale-league.csv](lineup/players/2025/data/samsung-2025-lineup-scale-league.csv)、[lineup/players/2025/data/samsung-2025-lineup-scale-players-league.csv](lineup/players/2025/data/samsung-2025-lineup-scale-players-league.csv) | 打順実験（リーグ環境基準の生産性倍率）：同じ表で、リーグ平均の水準を×1としたもの | モデル計算 |
+| [lineup/players/2025/data/kbo-2025-lineup-scale-league.csv](lineup/players/2025/data/kbo-2025-lineup-scale-league.csv)、[lineup/players/2025/data/kbo-2025-lineup-scale-league-rank.csv](lineup/players/2025/data/kbo-2025-lineup-scale-league-rank.csv) | 打順実験（リーグ環境基準の生産性倍率、10球団）：球団・倍率ごとの最善・最悪打順と位置ごとの生産性順位 | モデル計算 |
 
 ### 付録
 
@@ -144,15 +147,15 @@ python3 -m venv analysis/.venv && analysis/.venv/bin/pip install -r analysis/req
 
 | スクリプト | 処理内容 | 必要な原本 |
 | --- | --- | --- |
-| `lineup/scripts/extremes.py` | 打順実験：球団ごとの 9! 通りの打順の全数計算（1球団あたり約2分）。結果を `lineup/2025/data/` に保存 | `data/` の選手の表、sit-val |
-| `lineup/scripts/distribution.py [--reuse]` | 打順実験（得点分布）：球団ごとの 9! 通りの値をすべて残し、分布と選手ごとの位置を出す（6コアで5\~20分）。順列ごとの値は `work/lineup-distribution/` に、残りは `lineup/2025/data/` に保存。`--reuse` は保存済みの順列ごとの値を再利用する | `data/` の選手の表、`lineup/scripts/extremes.py` の結果（照合用）、sit-val |
+| `lineup/scripts/extremes.py` | 打順実験：球団ごとの 9! 通りの打順の全数計算（1球団あたり約2分）。結果を `lineup/players/2025/data/` に保存 | `data/` の選手の表、sit-val |
+| `lineup/scripts/distribution.py [--reuse]` | 打順実験（得点分布）：球団ごとの 9! 通りの値をすべて残し、分布と選手ごとの位置を出す（6コアで5\~20分）。順列ごとの値は `work/lineup-distribution/` に、残りは `lineup/players/2025/data/` に保存。`--reuse` は保存済みの順列ごとの値を再利用する | `data/` の選手の表、`lineup/scripts/extremes.py` の結果（照合用）、sit-val |
 | `lineup/scripts/distribution-stability.py` | 打順実験（得点分布）：選手の打席を再抽出して最善・打席数順・試合数順・OPS 順を比較する（1分余り、乱数シード固定） | `lineup/scripts/distribution.py` の結果、sit-val、`work/kbo/` の KBO 記録室の原本（非公開） |
-| `lineup/scripts/team-pages.py` | 打順実験：結果の表から球団別の文書とグラフ（`lineup/2025/<球団>/`）を作る。計算はしない | `lineup/2025/data/` の表 |
+| `lineup/scripts/team-pages.py` | 打順実験：結果の表から球団別の文書とグラフ（`lineup/players/2025/<球団>/`）を作る。計算はしない | `lineup/players/2025/data/` の表 |
 | `lineup/scripts/rank.py` | 打順実験：最善・最悪打順にチーム内生産性順位を付け、位置ごとの平均を出す | `data/` の選手の表、最善・最悪打順と選手の実力（`lineup/scripts/dispersion.py` の結果）、sit-val |
-| `lineup/scripts/runner-profiles.py` | 打順実験（選手別の走塁）：文字速報からリーグ・選手別の走塁値を抽出して `lineup/2025/data/` に保存 | `work/kbo-relay/` の2025年の文字速報（非公開） |
+| `lineup/scripts/runner-profiles.py` | 打順実験（選手別の走塁）：文字速報からリーグ・選手別の走塁値を抽出して `lineup/players/2025/data/` に保存 | `work/kbo-relay/` の2025年の文字速報（非公開） |
 | `lineup/scripts/runner.py` | 打順実験（選手別の走塁）：球団別の最善・最悪打順。`SITVAL_CORE` で sit-val `ccc1384` 以降のバンドルを渡す | 上記の走塁値、sit-val |
 | `lineup/scripts/dispersion.py` | 打順実験：球団別の選手の実力の分散と最善・最悪の差の比較 | 上記2つの打順の結果、sit-val、`work/kbo/` の KBO 記録室の原本（非公開） |
-| `lineup/scripts/uncertainty.py` | 打順実験の信頼区間、相関の検定と多重比較の補正（1分余り、乱数シード固定）。結果を `lineup/2025/data/` に保存 | `lineup/scripts/extremes.py` と `lineup/scripts/dispersion.py` の結果、sit-val、`work/kbo/` の KBO 記録室の原本（非公開） |
+| `lineup/scripts/uncertainty.py` | 打順実験の信頼区間、相関の検定と多重比較の補正（1分余り、乱数シード固定）。結果を `lineup/players/2025/data/` に保存 | `lineup/scripts/extremes.py` と `lineup/scripts/dispersion.py` の結果、sit-val、`work/kbo/` の KBO 記録室の原本（非公開） |
 | `lineup/scripts/scale.py [league]` | 打順実験（生産性倍率）：サムスンの9人の生産性倍率ごとの最善・最悪打順。`league` を指定するとリーグ平均の水準を×1とする | `data/` の選手の能力、sit-val |
 | `lineup/scripts/scale-league.py` | 打順実験（リーグ環境基準の生産性倍率、10球団）：10球団 × 5倍率の 9! 通りの全数計算（6コアで1時間余り） | `data/` の選手の能力、sit-val |
 

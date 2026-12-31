@@ -5,8 +5,8 @@
 - 엔트로피: 9명의 실력을 합이 1인 몫으로 바꾼 분포의 섀넌 엔트로피(자연로그). 모두 같으면 ln 9다.
   유효 선수 수 = e^엔트로피(모두 같으면 9). 작을수록 실력이 몇 명에게 쏠려 있다.
 - 비공개 입력: KBO 기록실 원본(work/kbo/)을 읽으므로 저장소만으로는 다시 돌릴 수 없다. 출루율·장타율의 표준편차가 기록실 값이다.
-- 입력: lineup/2025/data/kbo-2025-runner-league.json, lineup/2025/data/kbo-2025-lineup-extremes.csv, lineup/2025/data/kbo-2025-lineup-runner.csv
-- 결과: lineup/2025/data/kbo-2025-lineup-dispersion.csv(구단별), lineup/2025/data/kbo-2025-player-solo-re.csv(선수별 실력)"""
+- 입력: lineup/players/2025/data/kbo-2025-runner-league.json, lineup/players/2025/data/kbo-2025-lineup-extremes.csv, lineup/players/2025/data/kbo-2025-lineup-runner.csv
+- 결과: lineup/players/2025/data/kbo-2025-lineup-dispersion.csv(구단별), lineup/players/2025/data/kbo-2025-player-solo-re.csv(선수별 실력)"""
 import json
 import numpy as np
 import pandas as pd

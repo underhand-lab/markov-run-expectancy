@@ -5,7 +5,7 @@
 - 비교 타순: 타석수순(pa), 출장 경기가 많은 순서인 경기수순(games), OPS·OBP·SLG 내림차순(ops, obp, slg), 최선·최악(best, worst), 전체 평균(mean). 동률은 선수 ID 오름차순이다.
   - 순서는 선수 표의 팀 내 순위 열을 그대로 쓴다(analysis/build-kbo-inputs.py가 원본 기록으로 매긴 순위).
 - 분위수는 오름차순 ceil(pN)번째 값이고, 값의 차이가 1e-9점 이하이면 동률로 본다.
-- 결과(lineup/2025/data/)
+- 결과(lineup/players/2025/data/)
   - lineup-benchmarks.csv, lineup-distribution.csv, lineup-slots.csv, lineup-histogram.csv(손실), lineup-density.csv(기대 득점과 정규분포), run-manifest.json
   - 순열별 값 전체는 커서 저장소에 넣지 않고 work/lineup-distribution/lineup-runs.parquet에 둔다(해시는 run-manifest.json)."""
 from concurrent.futures import ThreadPoolExecutor

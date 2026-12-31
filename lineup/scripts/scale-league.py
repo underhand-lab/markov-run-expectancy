@@ -3,8 +3,8 @@
 - 기준(×1): 구단마다 9명 모두의 출루 odds에 같은 값 c를 곱해, 타석 순 타순의 9이닝 기대 득점을
   KBO 2025 리그 평균 타자 9명 타선과 같게 맞춘다. ×k는 그 위에 출루 odds를 다시 k배 한다.
 - 배율, 주루(sit-val 기본값), 생산성 순위의 정의는 lineup/scripts/scale.py와 같다. 탐색은 362,880가지 전수 계산이다.
-- 결과: lineup/2025/data/kbo-2025-lineup-scale-league.csv(구단·배율별 최선·최악 타순과 ×1 타순의 값),
-  lineup/2025/data/kbo-2025-lineup-scale-league-rank.csv(구단·배율·타순 자리별 선수와 순위)"""
+- 결과: lineup/players/2025/data/kbo-2025-lineup-scale-league.csv(구단·배율별 최선·최악 타순과 ×1 타순의 값),
+  lineup/players/2025/data/kbo-2025-lineup-scale-league-rank.csv(구단·배율·타순 자리별 선수와 순위)"""
 from concurrent.futures import ThreadPoolExecutor
 import pandas as pd
 import sys

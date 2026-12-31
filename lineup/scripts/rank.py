@@ -2,7 +2,7 @@
 사용: python lineup/scripts/rank.py (먼저 lineup/scripts/extremes.py)
 - 생산성: 그 선수 9명으로만 짠 타선의 9이닝 기대 득점(선수 실력). 주루는 타순 실험과 같은 sit-val 기본값이다.
   순위는 팀 9명 안에서 높은 순서로 1~9위다.
-- 결과: lineup/2025/data/kbo-2025-lineup-rank.csv(구단·타순 자리별 선수와 순위), lineup/2025/data/kbo-2025-player-solo-default.csv(선수 실력)"""
+- 결과: lineup/players/2025/data/kbo-2025-lineup-rank.csv(구단·타순 자리별 선수와 순위), lineup/players/2025/data/kbo-2025-player-solo-default.csv(선수 실력)"""
 import pandas as pd
 import sys
 from pathlib import Path

@@ -1,9 +1,9 @@
-"""[타순 실험] 연도별 표(lineup/2025/data/)에서 구단별 문서와 그래프를 만든다. 계산은 하지 않는다.
+"""[타순 실험] 연도별 표(lineup/players/2025/data/)에서 구단별 문서와 그래프를 만든다. 계산은 하지 않는다.
 사용: python lineup/scripts/team-pages.py  (타순 실험 표를 다시 만들었으면 이어서 돌린다)
-- 결과: lineup/2025/<구단>/README.md와 번역본 README.ja.md·README.en.md, lineup/2025/<구단>/charts/*.vl.json(번역본은 *.ja.vl.json·*.en.vl.json). 덮어쓰므로 손으로 고치지 않는다.
+- 결과: lineup/players/2025/<구단>/README.md와 번역본 README.ja.md·README.en.md, lineup/players/2025/<구단>/charts/*.vl.json(번역본은 *.ja.vl.json·*.en.vl.json). 덮어쓰므로 손으로 고치지 않는다.
   그래프 틀은 lineup/scripts/team-charts/에 있고 {{team}}이 구단 이름으로 바뀐다.
   번역한 틀(*.ja.vl.json, *.en.vl.json)은 analysis/translate-charts.py가 만든다.
-- 구단 비교와 해석은 lineup/일반-환경.md와 lineup/생산성-배율.md에 손으로 쓴다."""
+- 구단 비교와 해석은 lineup/players/일반-환경.md와 lineup/players/생산성-배율.md에 손으로 쓴다."""
 import pandas as pd
 import sys
 from pathlib import Path
@@ -54,7 +54,7 @@ def page(t):
 
 - KBO 2025 {t}에서 타석이 가장 많은 9명으로 타순만 바꿔 9이닝 기대 득점을 계산한 결과다(모델 기준).
   - 구단 비교는 [일반 환경](../../일반-환경.md)과 [생산성 배율](../../생산성-배율.md)에, 설정과 용어는 [방법](../../방법.md)에 있다.
-- 이 문서의 수치와 그래프는 `lineup/scripts/team-pages.py`가 결과 표(`lineup/2025/data/`)에서 만든다.
+- 이 문서의 수치와 그래프는 `lineup/scripts/team-pages.py`가 결과 표(`lineup/players/2025/data/`)에서 만든다.
 
 ## 요약
 
@@ -242,7 +242,7 @@ STRINGS = {'ja': {
     'season': '{runs:.3f}点（144試合換算 {total:.1f}点）', 'count': '{n:,.0f}通り（{pct:.3f}%）', 'points': '{:.3f}点',
     'intro': ['- KBO 2025 の{T}で打席数上位9人の打順だけを変えて、9イニングの期待得点を計算した結果である（モデル上の値）。',
               '  - 球団間の比較は[一般環境](../../일반-환경.md)と[生産性倍率](../../생산성-배율.md)に、設定と用語は[方法](../../방법.md)にある。',
-              '- この文書の数値とグラフは、`lineup/scripts/team-pages.py` が結果の表（`lineup/2025/data/`）から作る。'],
+              '- この文書の数値とグラフは、`lineup/scripts/team-pages.py` が結果の表（`lineup/players/2025/data/`）から作る。'],
     'h': ['要約', '選手', '最善・最悪打順', '得点分布', '選手ごとの位置', '選手別の走塁値', '標本誤差', '生産性倍率'],
     'summary_head': ['項目', '値', '10球団中の順位（大きい順）'],
     'summary': ['最善 − 最悪（9イニングあたり）', '打席数順の最善との差', '打席数順の百分位', '試合数順の最善との差', '試合数順の百分位', '最善との差が0.010点以内の打順', '選手の実力の標準偏差'],
@@ -274,7 +274,7 @@ STRINGS = {'ja': {
     'season': '{runs:.3f} runs ({total:.1f} over 144 games)', 'count': '{n:,.0f} ({pct:.3f}%)', 'points': '{:.3f} runs',
     'intro': ['- Expected runs per 9 innings when only the batting order of the nine {T} hitters with the most plate appearances in KBO 2025 is changed (model values).',
               '  - For comparisons between teams see [General environment](../../일반-환경.md) and [Productivity multipliers](../../생산성-배율.md); for settings and terms see [Method](../../방법.md).',
-              '- `lineup/scripts/team-pages.py` builds the numbers and charts on this page from the result tables (`lineup/2025/data/`).'],
+              '- `lineup/scripts/team-pages.py` builds the numbers and charts on this page from the result tables (`lineup/players/2025/data/`).'],
     'h': ['Summary', 'Players', 'Best and worst lineups', 'Run distribution', 'Slots by player', 'Baserunning values by player', 'Sampling error', 'Productivity multipliers'],
     'summary_head': ['Item', 'Value', 'Rank among 10 teams (largest first)'],
     'summary': ['Best − worst (per 9 innings)', 'Loss of the PA order vs. best', 'Percentile of the PA order', 'Loss of the games order vs. best', 'Percentile of the games order', 'Lineups within 0.010 runs of best', 'SD of player skill'],

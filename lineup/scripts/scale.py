@@ -6,7 +6,7 @@
 - 배율: 출루 대 아웃의 비(출루 odds = 출루 / 아웃)에 곱한다. 볼넷·안타를 그대로 곱하면 ×4에서 출루율이 1을 넘기 때문이다.
   출루 안의 볼넷·1루타·2루타·3루타·홈런 비율과 아웃 안의 삼진·땅볼·뜬공 비율은 그대로 둔다. ×1은 실제 기록이다.
 - 주루는 타순 실험과 같은 sit-val 기본값. 생산성 순위는 그 배율에서 '그 선수 9명으로만 짠 타선'의 9이닝 기대 득점 순위다.
-- 결과: lineup/2025/data/samsung-2025-lineup-scale.csv(배율별 최선·최악 타순), lineup/2025/data/samsung-2025-lineup-scale-players.csv(배율별 선수 능력과 순위).
+- 결과: lineup/players/2025/data/samsung-2025-lineup-scale.csv(배율별 최선·최악 타순), lineup/players/2025/data/samsung-2025-lineup-scale-players.csv(배율별 선수 능력과 순위).
   league 기준은 파일 이름 끝에 -league가 붙는다."""
 import sys
 import pandas as pd

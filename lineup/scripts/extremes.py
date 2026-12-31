@@ -4,7 +4,7 @@
 - 입력: data/kbo-2025-lineup-players.csv(고른 9명의 타석 결과 확률과 순위). KBO 기록실 원본에서 analysis/build-kbo-inputs.py로 만들며, 원본은 공개하지 않는다.
 - 능력: 몸에 맞는 공은 볼넷에 합치고 희생번트는 타석에서 뺀다. 인플레이 아웃은 땅볼·뜬공 반씩(KBO 기록에 구분이 없다).
 - 주루: 모두 sit-val 기본값(선수별 주루 없음). 기준 타순은 타석이 많은 순서다(실제 타순이 아니다).
-- 결과: lineup/2025/data/kbo-2025-lineup-extremes.csv. 시즌 환산은 144경기 × 9이닝 기대 득점 차이다. 구단마다 약 1분 걸린다."""
+- 결과: lineup/players/2025/data/kbo-2025-lineup-extremes.csv. 시즌 환산은 144경기 × 9이닝 기대 득점 차이다. 구단마다 약 1분 걸린다."""
 import pandas as pd
 import sys
 from pathlib import Path

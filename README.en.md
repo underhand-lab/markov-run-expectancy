@@ -20,11 +20,14 @@ Baseball state transitions are modeled as an absorbing Markov chain to compute e
   - [Scoring environments (1\~10 runs per 9 innings)](bunt/runs/README.md): the same calculation in ten environments with expected runs per 9 innings from 1 to 10
   - [Uncertainty and sensitivity](bunt/uncertainty/README.md): 95% intervals from resampling the bunt outcome distribution, sensitivity to baserunning and ground-ball share
 - Lineup experiment
-  - [General environment](lineup/일반-환경.md) (summary): best and worst lineups of the 10 KBO 2025 teams, run distribution over all lineups, position of the PA order, player-specific baserunning, spread of skill, sampling error
-  - [Productivity multipliers](lineup/생산성-배율.md) (summary): whether the best and worst lineups change when the level of the team lineup is changed to ×0.25\~×4 of the league average
-  - [Method](lineup/방법.md): settings, terms, extracting baserunning values, verification, limitations
-  - KBO 2025 by team: [KIA](lineup/2025/KIA/README.md), [KT](lineup/2025/KT/README.md), [LG](lineup/2025/LG/README.md), [NC](lineup/2025/NC/README.md), [SSG](lineup/2025/SSG/README.md), [Doosan](lineup/2025/두산/README.md), [Lotte](lineup/2025/롯데/README.md), [Samsung](lineup/2025/삼성/README.md), [Kiwoom](lineup/2025/키움/README.md), [Hanwha](lineup/2025/한화/README.md)
-    - Additional Samsung experiments: productivity multipliers on the [actual-record baseline](lineup/2025/삼성/생산성-배율-실제-기준.md) and the [league-environment baseline](lineup/2025/삼성/생산성-배율-리그-기준.md)
+  - [Common method](lineup/방법.md): model, search, calculation conditions, terms
+  - Real players
+    - [General environment](lineup/players/일반-환경.md) (summary): best and worst lineups of the 10 KBO 2025 teams, run distribution over all lineups, position of the PA order, player-specific baserunning, spread of skill, sampling error
+    - [Productivity multipliers](lineup/players/생산성-배율.md) (summary): whether the best and worst lineups change when the level of the team lineup is changed to ×0.25\~×4 of the league average
+    - [Method](lineup/players/방법.md): settings, terms, extracting baserunning values, verification, limitations
+    - KBO 2025 by team: [KIA](lineup/players/2025/KIA/README.md), [KT](lineup/players/2025/KT/README.md), [LG](lineup/players/2025/LG/README.md), [NC](lineup/players/2025/NC/README.md), [SSG](lineup/players/2025/SSG/README.md), [Doosan](lineup/players/2025/두산/README.md), [Lotte](lineup/players/2025/롯데/README.md), [Samsung](lineup/players/2025/삼성/README.md), [Kiwoom](lineup/players/2025/키움/README.md), [Hanwha](lineup/players/2025/한화/README.md)
+      - Additional Samsung experiments: productivity multipliers on the [actual-record baseline](lineup/players/2025/삼성/생산성-배율-실제-기준.md) and the [league-environment baseline](lineup/players/2025/삼성/생산성-배율-리그-기준.md)
+  - [Synthetic lineups](lineup/synthetic/README.md): experiments that do not use real player records (none yet)
 - Appendix (records up to 2026-12-26, moved unchanged)
   - [Model and hypothesis](appendix/모델과-가설.md), [Validating the model](appendix/모델-검증.md)
   - [Bunt experiment: first experiment](appendix/번트-실험-초기.md), [data check](appendix/번트-실험-초기-데이터-검증.md)
@@ -36,7 +39,7 @@ Baseball state transitions are modeled as an absorbing Markov chain to compute e
 
 - Inputs shared by several experiments are in [data](data/).
 - Result tables and charts of an experiment are in `data/` and `charts/` of its folder.
-  - The lineup experiment is grouped by year: tables covering all 10 teams are in `lineup/2025/data/`, and team pages and charts in `lineup/2025/<team>/`.
+  - The lineup experiment is grouped by year: tables covering all 10 teams are in `lineup/players/2025/data/`, and team pages and charts in `lineup/players/2025/<team>/`.
 - Column descriptions of all tables are in [datapackage.json](datapackage.json) ([Frictionless Data Package](https://specs.frictionlessdata.io/data-package/) format).
 
 ### Inputs shared by several experiments
@@ -66,21 +69,21 @@ Baseball state transitions are modeled as an absorbing Markov chain to compute e
 
 | File | Contents | Source |
 | --- | --- | --- |
-| [lineup/2025/data/kbo-2025-lineup-extremes.csv](lineup/2025/data/kbo-2025-lineup-extremes.csv) | Lineup experiment results: best and worst lineups and expected runs per 9 by team, and results of the sit-val app order search (v0.1.1) | Model calculation |
-| [lineup/2025/data/kbo-2025-lineup-rank.csv](lineup/2025/data/kbo-2025-lineup-rank.csv), [lineup/2025/data/kbo-2025-player-solo-default.csv](lineup/2025/data/kbo-2025-player-solo-default.csv) | Player by slot and team productivity rank in best and worst lineups, and player skill (sit-val default baserunning) | Model calculation |
-| [lineup/2025/data/lineup-benchmarks.csv](lineup/2025/data/lineup-benchmarks.csv), [lineup/2025/data/lineup-distribution.csv](lineup/2025/data/lineup-distribution.csv), [lineup/2025/data/lineup-histogram.csv](lineup/2025/data/lineup-histogram.csv), [lineup/2025/data/lineup-density.csv](lineup/2025/data/lineup-density.csv) | Run distribution: where comparison lineups (PA, games, OPS order and so on) stand, and team distributions with normal distributions | Model calculation |
-| [lineup/2025/data/lineup-slots.csv](lineup/2025/data/lineup-slots.csv) | Run distribution: share of slots by player in top and bottom lineups, and fixed-slot loss | Model calculation |
-| [lineup/2025/data/lineup-stability.csv](lineup/2025/data/lineup-stability.csv) | Run distribution: differences between the best, PA, games and OPS orders with resampled plate appearances | Model calculation |
-| [lineup/2025/data/run-manifest.json](lineup/2025/data/run-manifest.json) | Run distribution: input and result hashes, engine version, settings and verification values | Model calculation |
-| [lineup/2025/data/kbo-2025-runner-league.json](lineup/2025/data/kbo-2025-runner-league.json) | KBO 2025 league-wide baserunning values (sit-val RunnerStats items) | Aggregated from NAVER Sports play-by-play text |
-| [lineup/2025/data/kbo-2025-runner-players.csv](lineup/2025/data/kbo-2025-runner-players.csv) | KBO 2025 baserunning opportunities and counts by player, and shrunk baserunning values | Aggregated from NAVER Sports play-by-play text |
-| [lineup/2025/data/kbo-2025-lineup-runner.csv](lineup/2025/data/kbo-2025-lineup-runner.csv) | Player-specific baserunning results: best and worst lineups with league and player baserunning, earlier search (v0.1.1) results, swap check | Model calculation |
-| [lineup/2025/data/kbo-2025-lineup-dispersion.csv](lineup/2025/data/kbo-2025-lineup-dispersion.csv) | Spread of player skill by team (SD of skill, OBP and SLG; skill entropy and effective number of players) and best − worst gap | Model calculation |
-| [lineup/2025/data/kbo-2025-player-solo-re.csv](lineup/2025/data/kbo-2025-player-solo-re.csv) | Player skill in the lineup experiment: expected runs per 9 of a lineup of nine copies of the player | Model calculation |
-| [lineup/2025/data/uncertainty-lineup-gap.csv](lineup/2025/data/uncertainty-lineup-gap.csv), [lineup/2025/data/uncertainty-dispersion-corr.csv](lineup/2025/data/uncertainty-dispersion-corr.csv) | 95% intervals of best − worst (resampled plate appearances), and intervals, p-values and Holm correction of correlations with spread | Model calculation |
-| [lineup/2025/data/samsung-2025-lineup-scale.csv](lineup/2025/data/samsung-2025-lineup-scale.csv), [lineup/2025/data/samsung-2025-lineup-scale-players.csv](lineup/2025/data/samsung-2025-lineup-scale-players.csv) | Productivity multipliers: best and worst lineups and player ranks by multiplier | Model calculation |
-| [lineup/2025/data/samsung-2025-lineup-scale-league.csv](lineup/2025/data/samsung-2025-lineup-scale-league.csv), [lineup/2025/data/samsung-2025-lineup-scale-players-league.csv](lineup/2025/data/samsung-2025-lineup-scale-players-league.csv) | Productivity multipliers on the league-environment baseline: the same tables with the league average as ×1 | Model calculation |
-| [lineup/2025/data/kbo-2025-lineup-scale-league.csv](lineup/2025/data/kbo-2025-lineup-scale-league.csv), [lineup/2025/data/kbo-2025-lineup-scale-league-rank.csv](lineup/2025/data/kbo-2025-lineup-scale-league-rank.csv) | Productivity multipliers on the league-environment baseline, 10 teams: best and worst lineups and productivity rank by slot for each team and multiplier | Model calculation |
+| [lineup/players/2025/data/kbo-2025-lineup-extremes.csv](lineup/players/2025/data/kbo-2025-lineup-extremes.csv) | Lineup experiment results: best and worst lineups and expected runs per 9 by team, and results of the sit-val app order search (v0.1.1) | Model calculation |
+| [lineup/players/2025/data/kbo-2025-lineup-rank.csv](lineup/players/2025/data/kbo-2025-lineup-rank.csv), [lineup/players/2025/data/kbo-2025-player-solo-default.csv](lineup/players/2025/data/kbo-2025-player-solo-default.csv) | Player by slot and team productivity rank in best and worst lineups, and player skill (sit-val default baserunning) | Model calculation |
+| [lineup/players/2025/data/lineup-benchmarks.csv](lineup/players/2025/data/lineup-benchmarks.csv), [lineup/players/2025/data/lineup-distribution.csv](lineup/players/2025/data/lineup-distribution.csv), [lineup/players/2025/data/lineup-histogram.csv](lineup/players/2025/data/lineup-histogram.csv), [lineup/players/2025/data/lineup-density.csv](lineup/players/2025/data/lineup-density.csv) | Run distribution: where comparison lineups (PA, games, OPS order and so on) stand, and team distributions with normal distributions | Model calculation |
+| [lineup/players/2025/data/lineup-slots.csv](lineup/players/2025/data/lineup-slots.csv) | Run distribution: share of slots by player in top and bottom lineups, and fixed-slot loss | Model calculation |
+| [lineup/players/2025/data/lineup-stability.csv](lineup/players/2025/data/lineup-stability.csv) | Run distribution: differences between the best, PA, games and OPS orders with resampled plate appearances | Model calculation |
+| [lineup/players/2025/data/run-manifest.json](lineup/players/2025/data/run-manifest.json) | Run distribution: input and result hashes, engine version, settings and verification values | Model calculation |
+| [lineup/players/2025/data/kbo-2025-runner-league.json](lineup/players/2025/data/kbo-2025-runner-league.json) | KBO 2025 league-wide baserunning values (sit-val RunnerStats items) | Aggregated from NAVER Sports play-by-play text |
+| [lineup/players/2025/data/kbo-2025-runner-players.csv](lineup/players/2025/data/kbo-2025-runner-players.csv) | KBO 2025 baserunning opportunities and counts by player, and shrunk baserunning values | Aggregated from NAVER Sports play-by-play text |
+| [lineup/players/2025/data/kbo-2025-lineup-runner.csv](lineup/players/2025/data/kbo-2025-lineup-runner.csv) | Player-specific baserunning results: best and worst lineups with league and player baserunning, earlier search (v0.1.1) results, swap check | Model calculation |
+| [lineup/players/2025/data/kbo-2025-lineup-dispersion.csv](lineup/players/2025/data/kbo-2025-lineup-dispersion.csv) | Spread of player skill by team (SD of skill, OBP and SLG; skill entropy and effective number of players) and best − worst gap | Model calculation |
+| [lineup/players/2025/data/kbo-2025-player-solo-re.csv](lineup/players/2025/data/kbo-2025-player-solo-re.csv) | Player skill in the lineup experiment: expected runs per 9 of a lineup of nine copies of the player | Model calculation |
+| [lineup/players/2025/data/uncertainty-lineup-gap.csv](lineup/players/2025/data/uncertainty-lineup-gap.csv), [lineup/players/2025/data/uncertainty-dispersion-corr.csv](lineup/players/2025/data/uncertainty-dispersion-corr.csv) | 95% intervals of best − worst (resampled plate appearances), and intervals, p-values and Holm correction of correlations with spread | Model calculation |
+| [lineup/players/2025/data/samsung-2025-lineup-scale.csv](lineup/players/2025/data/samsung-2025-lineup-scale.csv), [lineup/players/2025/data/samsung-2025-lineup-scale-players.csv](lineup/players/2025/data/samsung-2025-lineup-scale-players.csv) | Productivity multipliers: best and worst lineups and player ranks by multiplier | Model calculation |
+| [lineup/players/2025/data/samsung-2025-lineup-scale-league.csv](lineup/players/2025/data/samsung-2025-lineup-scale-league.csv), [lineup/players/2025/data/samsung-2025-lineup-scale-players-league.csv](lineup/players/2025/data/samsung-2025-lineup-scale-players-league.csv) | Productivity multipliers on the league-environment baseline: the same tables with the league average as ×1 | Model calculation |
+| [lineup/players/2025/data/kbo-2025-lineup-scale-league.csv](lineup/players/2025/data/kbo-2025-lineup-scale-league.csv), [lineup/players/2025/data/kbo-2025-lineup-scale-league-rank.csv](lineup/players/2025/data/kbo-2025-lineup-scale-league-rank.csv) | Productivity multipliers on the league-environment baseline, 10 teams: best and worst lineups and productivity rank by slot for each team and multiplier | Model calculation |
 
 ### Appendix
 
@@ -144,15 +147,15 @@ python3 -m venv analysis/.venv && analysis/.venv/bin/pip install -r analysis/req
 
 | Script | What it does | Originals needed |
 | --- | --- | --- |
-| `lineup/scripts/extremes.py` | Lineup experiment: exhaustive 9! orders per team (about 2 minutes per team). Saves to `lineup/2025/data/` | Player table in `data/`, sit-val |
-| `lineup/scripts/distribution.py [--reuse]` | Run distribution: keeps all 9! values per team and produces the distribution and slots by player (5\~20 minutes on 6 cores). Per-permutation values go to `work/lineup-distribution/`, the rest to `lineup/2025/data/`. `--reuse` reuses the saved per-permutation values | Player table in `data/`, results of `lineup/scripts/extremes.py` (for checking), sit-val |
+| `lineup/scripts/extremes.py` | Lineup experiment: exhaustive 9! orders per team (about 2 minutes per team). Saves to `lineup/players/2025/data/` | Player table in `data/`, sit-val |
+| `lineup/scripts/distribution.py [--reuse]` | Run distribution: keeps all 9! values per team and produces the distribution and slots by player (5\~20 minutes on 6 cores). Per-permutation values go to `work/lineup-distribution/`, the rest to `lineup/players/2025/data/`. `--reuse` reuses the saved per-permutation values | Player table in `data/`, results of `lineup/scripts/extremes.py` (for checking), sit-val |
 | `lineup/scripts/distribution-stability.py` | Run distribution: resamples players' plate appearances and compares the best, PA, games and OPS orders (a little over a minute, fixed seed) | Results of `lineup/scripts/distribution.py`, sit-val, KBO record room originals in `work/kbo/` (not published) |
-| `lineup/scripts/team-pages.py` | Builds the team pages and charts (`lineup/2025/<team>/`) from the result tables. Does no calculation | Tables in `lineup/2025/data/` |
+| `lineup/scripts/team-pages.py` | Builds the team pages and charts (`lineup/players/2025/<team>/`) from the result tables. Does no calculation | Tables in `lineup/players/2025/data/` |
 | `lineup/scripts/rank.py` | Attaches team productivity ranks to best and worst lineups and averages by slot | Player table in `data/`, best and worst lineups and player skill (results of `lineup/scripts/dispersion.py`), sit-val |
-| `lineup/scripts/runner-profiles.py` | Player-specific baserunning: extracts league and player values from play-by-play text into `lineup/2025/data/` | 2025 play-by-play text in `work/kbo-relay/` (not published) |
+| `lineup/scripts/runner-profiles.py` | Player-specific baserunning: extracts league and player values from play-by-play text into `lineup/players/2025/data/` | 2025 play-by-play text in `work/kbo-relay/` (not published) |
 | `lineup/scripts/runner.py` | Player-specific baserunning: best and worst lineups by team. Pass a sit-val bundle from `ccc1384` or later in `SITVAL_CORE` | The baserunning values above, sit-val |
 | `lineup/scripts/dispersion.py` | Compares the spread of player skill by team with the best − worst gap | The two lineup results above, sit-val, KBO record room originals in `work/kbo/` (not published) |
-| `lineup/scripts/uncertainty.py` | Confidence intervals, correlation tests and multiple-comparison correction (a little over a minute, fixed seed). Saves to `lineup/2025/data/` | Results of `lineup/scripts/extremes.py` and `lineup/scripts/dispersion.py`, sit-val, KBO record room originals in `work/kbo/` (not published) |
+| `lineup/scripts/uncertainty.py` | Confidence intervals, correlation tests and multiple-comparison correction (a little over a minute, fixed seed). Saves to `lineup/players/2025/data/` | Results of `lineup/scripts/extremes.py` and `lineup/scripts/dispersion.py`, sit-val, KBO record room originals in `work/kbo/` (not published) |
 | `lineup/scripts/scale.py [league]` | Productivity multipliers: best and worst lineups of the nine Samsung players by multiplier. With `league`, the league average is ×1 | Player abilities in `data/`, sit-val |
 | `lineup/scripts/scale-league.py` | Productivity multipliers on the league-environment baseline, 10 teams: exhaustive 9! for 10 teams × 5 multipliers (a little over an hour on 6 cores) | Player abilities in `data/`, sit-val |
 

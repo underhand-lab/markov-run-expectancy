@@ -24,6 +24,8 @@ nav:
   folders:                   # README 없는 폴더의 표시 이름
     bunt: 번트 실험
     lineup: 타순 실험
+    players: 실제 선수
+    synthetic: 가상 타선
     appendix: 부록
     "2025": KBO 2025 구단별
-  order: [bunt, lineup, appendix, league, runs, uncertainty]  # 폴더 순서. 적지 않은 폴더는 뒤에 이름순
+  order: [bunt, lineup, appendix, league, runs, uncertainty, players, synthetic]  # 폴더 순서. 적지 않은 폴더는 뒤에 이름순

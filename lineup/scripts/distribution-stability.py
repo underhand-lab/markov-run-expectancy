@@ -4,7 +4,7 @@
   다시 뽑은 능력으로 최선 타순을 새로 찾지는 않는다.
 - 우열이 뒤집힌 비율: 차이의 부호가 원래 기록에서의 부호와 반대인 표본의 비율.
 - 비공개 입력: 선수별 타석 수가 있어야 해서 KBO 기록실 원본(work/kbo/)을 읽는다. 저장소만으로는 다시 돌릴 수 없다.
-- 난수 시드 20261227. 결과: lineup/2025/data/lineup-stability.csv"""
+- 난수 시드 20261227. 결과: lineup/players/2025/data/lineup-stability.csv"""
 import numpy as np
 import pandas as pd
 import sys

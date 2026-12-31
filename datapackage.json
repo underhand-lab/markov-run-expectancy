@@ -664,7 +664,7 @@
   },
   {
    "name": "kbo-2025-lineup-dispersion",
-   "path": "lineup/2025/data/kbo-2025-lineup-dispersion.csv",
+   "path": "lineup/players/2025/data/kbo-2025-lineup-dispersion.csv",
    "title": "타순 실험: 구단별 선수 실력 분산과 최선 - 최악 차이",
    "format": "csv",
    "encoding": "utf-8",
@@ -740,7 +740,7 @@
   },
   {
    "name": "kbo-2025-lineup-extremes",
-   "path": "lineup/2025/data/kbo-2025-lineup-extremes.csv",
+   "path": "lineup/players/2025/data/kbo-2025-lineup-extremes.csv",
    "title": "타순 실험: 구단별 최선·최악 타순(전수 계산, sit-val 기본 주루)",
    "format": "csv",
    "encoding": "utf-8",
@@ -922,7 +922,7 @@
   },
   {
    "name": "kbo-2025-lineup-rank",
-   "path": "lineup/2025/data/kbo-2025-lineup-rank.csv",
+   "path": "lineup/players/2025/data/kbo-2025-lineup-rank.csv",
    "title": "타순 실험: 최선·최악 타순의 자리별 선수와 팀 내 생산성 순위",
    "format": "csv",
    "encoding": "utf-8",
@@ -958,7 +958,7 @@
   },
   {
    "name": "kbo-2025-lineup-runner",
-   "path": "lineup/2025/data/kbo-2025-lineup-runner.csv",
+   "path": "lineup/players/2025/data/kbo-2025-lineup-runner.csv",
    "title": "타순 실험(선수별 주루): 리그 공통·선수별 주루의 최선·최악 타순",
    "format": "csv",
    "encoding": "utf-8",
@@ -1104,7 +1104,7 @@
   },
   {
    "name": "kbo-2025-lineup-scale-league-rank",
-   "path": "lineup/2025/data/kbo-2025-lineup-scale-league-rank.csv",
+   "path": "lineup/players/2025/data/kbo-2025-lineup-scale-league-rank.csv",
    "title": "타순 실험(리그 환경 기준 생산성 배율, 10개 구단): 구단·배율·타순 자리별 선수와 순위",
    "format": "csv",
    "encoding": "utf-8",
@@ -1145,7 +1145,7 @@
   },
   {
    "name": "kbo-2025-lineup-scale-league",
-   "path": "lineup/2025/data/kbo-2025-lineup-scale-league.csv",
+   "path": "lineup/players/2025/data/kbo-2025-lineup-scale-league.csv",
    "title": "타순 실험(리그 환경 기준 생산성 배율, 10개 구단): 구단·배율별 최선·최악 타순",
    "format": "csv",
    "encoding": "utf-8",
@@ -1236,7 +1236,7 @@
   },
   {
    "name": "kbo-2025-player-solo-default",
-   "path": "lineup/2025/data/kbo-2025-player-solo-default.csv",
+   "path": "lineup/players/2025/data/kbo-2025-player-solo-default.csv",
    "title": "선수 실력(sit-val 기본 주루)",
    "format": "csv",
    "encoding": "utf-8",
@@ -1267,7 +1267,7 @@
   },
   {
    "name": "kbo-2025-player-solo-re",
-   "path": "lineup/2025/data/kbo-2025-player-solo-re.csv",
+   "path": "lineup/players/2025/data/kbo-2025-player-solo-re.csv",
    "title": "선수 실력(KBO 2025 리그 공통 주루)",
    "format": "csv",
    "encoding": "utf-8",
@@ -1298,7 +1298,7 @@
   },
   {
    "name": "kbo-2025-runner-players",
-   "path": "lineup/2025/data/kbo-2025-runner-players.csv",
+   "path": "lineup/players/2025/data/kbo-2025-runner-players.csv",
    "title": "선수별 주루값(KBO 2025 문자중계, 리그 값으로 축소 추정)",
    "format": "csv",
    "encoding": "utf-8",
@@ -1662,7 +1662,7 @@
   },
   {
    "name": "samsung-2025-lineup-scale-league",
-   "path": "lineup/2025/data/samsung-2025-lineup-scale-league.csv",
+   "path": "lineup/players/2025/data/samsung-2025-lineup-scale-league.csv",
    "title": "타순 실험(리그 환경 기준 생산성 배율): 삼성 2025. ×1은 리그 평균 수준",
    "format": "csv",
    "encoding": "utf-8",
@@ -1743,7 +1743,7 @@
   },
   {
    "name": "samsung-2025-lineup-scale-players-league",
-   "path": "lineup/2025/data/samsung-2025-lineup-scale-players-league.csv",
+   "path": "lineup/players/2025/data/samsung-2025-lineup-scale-players-league.csv",
    "title": "타순 실험(리그 환경 기준 생산성 배율): 배율별 선수 능력과 순위",
    "format": "csv",
    "encoding": "utf-8",
@@ -1789,7 +1789,7 @@
   },
   {
    "name": "samsung-2025-lineup-scale-players",
-   "path": "lineup/2025/data/samsung-2025-lineup-scale-players.csv",
+   "path": "lineup/players/2025/data/samsung-2025-lineup-scale-players.csv",
    "title": "타순 실험(생산성 배율): 배율별 선수 능력과 순위",
    "format": "csv",
    "encoding": "utf-8",
@@ -1835,7 +1835,7 @@
   },
   {
    "name": "samsung-2025-lineup-scale",
-   "path": "lineup/2025/data/samsung-2025-lineup-scale.csv",
+   "path": "lineup/players/2025/data/samsung-2025-lineup-scale.csv",
    "title": "타순 실험(생산성 배율): 삼성 2025 배율별 최선·최악 타순. ×1은 실제 기록",
    "format": "csv",
    "encoding": "utf-8",
@@ -2039,7 +2039,7 @@
   },
   {
    "name": "uncertainty-dispersion-corr",
-   "path": "lineup/2025/data/uncertainty-dispersion-corr.csv",
+   "path": "lineup/players/2025/data/uncertainty-dispersion-corr.csv",
    "title": "불확실성: 선수 실력 분산 지표와 타순 차이의 상관(구단 10개)",
    "format": "csv",
    "encoding": "utf-8",
@@ -2095,7 +2095,7 @@
   },
   {
    "name": "uncertainty-lineup-gap",
-   "path": "lineup/2025/data/uncertainty-lineup-gap.csv",
+   "path": "lineup/players/2025/data/uncertainty-lineup-gap.csv",
    "title": "불확실성: 최선·최악 타순 차이의 95% 구간(선수 타석 결과를 구단마다 500번 다시 뽑음)",
    "format": "csv",
    "encoding": "utf-8",
@@ -2136,7 +2136,7 @@
   },
   {
    "name": "kbo-2025-runner-league",
-   "path": "lineup/2025/data/kbo-2025-runner-league.json",
+   "path": "lineup/players/2025/data/kbo-2025-runner-league.json",
    "title": "KBO 2025 리그 공통 주루값(sit-val RunnerStats 형식)",
    "format": "json",
    "encoding": "utf-8"
@@ -2157,7 +2157,7 @@
   },
   {
    "name": "lineup-benchmarks",
-   "path": "lineup/2025/data/lineup-benchmarks.csv",
+   "path": "lineup/players/2025/data/lineup-benchmarks.csv",
    "title": "타순 실험(득점 분포): 비교 타순의 9이닝 기대 득점과 전체 분포 안의 위치",
    "format": "csv",
    "encoding": "utf-8",
@@ -2223,7 +2223,7 @@
   },
   {
    "name": "lineup-distribution",
-   "path": "lineup/2025/data/lineup-distribution.csv",
+   "path": "lineup/players/2025/data/lineup-distribution.csv",
    "title": "타순 실험(득점 분포): 구단별 362,880개 타순 값의 분포 요약",
    "format": "csv",
    "encoding": "utf-8",
@@ -2389,7 +2389,7 @@
   },
   {
    "name": "lineup-density",
-   "path": "lineup/2025/data/lineup-density.csv",
+   "path": "lineup/players/2025/data/lineup-density.csv",
    "title": "타순 실험(득점 분포): 9이닝 기대 득점 0.002점 구간별 타순 비율과 정규분포",
    "format": "csv",
    "encoding": "utf-8",
@@ -2430,7 +2430,7 @@
   },
   {
    "name": "lineup-slots",
-   "path": "lineup/2025/data/lineup-slots.csv",
+   "path": "lineup/players/2025/data/lineup-slots.csv",
    "title": "타순 실험(득점 분포): 상·하위 타순에서 선수별 자리 비율과 자리 고정 손실",
    "format": "csv",
    "encoding": "utf-8",
@@ -2491,7 +2491,7 @@
   },
   {
    "name": "lineup-histogram",
-   "path": "lineup/2025/data/lineup-histogram.csv",
+   "path": "lineup/players/2025/data/lineup-histogram.csv",
    "title": "타순 실험(득점 분포): 최선 대비 손실 0.002점 구간별 타순 수",
    "format": "csv",
    "encoding": "utf-8",
@@ -2537,7 +2537,7 @@
   },
   {
    "name": "lineup-stability",
-   "path": "lineup/2025/data/lineup-stability.csv",
+   "path": "lineup/players/2025/data/lineup-stability.csv",
    "title": "타순 실험(득점 분포): 선수 타석을 다시 뽑았을 때 최선·타석수순·OPS순의 차이",
    "format": "csv",
    "encoding": "utf-8",
@@ -2593,7 +2593,7 @@
   },
   {
    "name": "run-manifest",
-   "path": "lineup/2025/data/run-manifest.json",
+   "path": "lineup/players/2025/data/run-manifest.json",
    "title": "타순 실험(득점 분포): 입력·결과 해시, 엔진 버전, 설정, 검증 결과",
    "format": "json",
    "encoding": "utf-8"

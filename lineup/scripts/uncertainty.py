@@ -3,10 +3,10 @@
 
 1. 타순 차이의 신뢰구간: 선수마다 2025 타석 수만큼 타석 결과를 다항 분포로 다시 뽑아(구단마다 500번), 타순 실험에서 찾은
    최선·최악 타순의 차이를 다시 계산한다. 다시 뽑은 능력으로 타순을 새로 찾지는 않으므로, 그 표본의 최선 - 최악보다 작거나 같은 값이다.
-   → lineup/2025/data/uncertainty-lineup-gap.csv
+   → lineup/players/2025/data/uncertainty-lineup-gap.csv
 2. 선수 실력 분산과 타순 차이의 상관: 구단 10개를 복원추출한 부트스트랩 구간(5,000번)과 순열 검정 p값(20,000번).
    비교는 분산 지표 4개 × 차이 2개 × 상관 2종 = 16번이고, Holm 보정 p값을 함께 낸다.
-   → lineup/2025/data/uncertainty-dispersion-corr.csv
+   → lineup/players/2025/data/uncertainty-dispersion-corr.csv
 - 비공개 입력: KBO 기록실 원본(work/kbo/)을 읽으므로 저장소만으로는 다시 돌릴 수 없다. 선수별 타석 수와 출루율·장타율이 있어야 한다."""
 import numpy as np
 import pandas as pd
