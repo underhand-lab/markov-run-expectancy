@@ -1,0 +1,63 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "../data/slot-importance.csv"
+  },
+  "transform": [
+    {
+      "calculate": "'OPS ' + format(datum.ops, '.3f')",
+      "as": "level"
+    }
+  ],
+  "width": 520,
+  "height": 300,
+  "mark": {
+    "type": "line",
+    "point": true,
+    "strokeWidth": 2,
+    "tooltip": true
+  },
+  "encoding": {
+    "x": {
+      "field": "slot",
+      "type": "ordinal",
+      "title": "타순",
+      "axis": {
+        "labelExpr": "datum.value + '번'",
+        "labelAngle": 0
+      }
+    },
+    "y": {
+      "field": "delta",
+      "type": "quantitative",
+      "title": "9이닝 기대 득점 변화"
+    },
+    "color": {
+      "field": "level",
+      "type": "nominal",
+      "title": "바꾼 타자 OPS",
+      "legend": {
+        "orient": "bottom"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "level",
+        "title": "바꾼 타자 OPS"
+      },
+      {
+        "field": "slot",
+        "title": "자리"
+      },
+      {
+        "field": "delta",
+        "title": "9이닝 기대 득점 변화",
+        "format": "+.3f"
+      },
+      {
+        "field": "rank",
+        "title": "순위"
+      }
+    ]
+  }
+}

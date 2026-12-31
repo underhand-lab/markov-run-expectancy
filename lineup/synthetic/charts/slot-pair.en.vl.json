@@ -1,0 +1,81 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "../data/slot-pair.csv"
+  },
+  "transform": [
+    {
+      "calculate": "'OPS ' + format(datum.ops, '.3f')",
+      "as": "level"
+    }
+  ],
+  "facet": {
+    "field": "level",
+    "type": "nominal",
+    "title": null
+  },
+  "columns": 2,
+  "resolve": {
+    "scale": {
+      "color": "independent"
+    }
+  },
+  "spec": {
+    "width": 270,
+    "height": 270,
+    "mark": {
+      "type": "rect",
+      "tooltip": true
+    },
+    "encoding": {
+      "x": {
+        "field": "power_slot",
+        "type": "ordinal",
+        "title": "Power hitter slot",
+        "axis": {
+          "labelExpr": "datum.value + ''",
+          "labelAngle": 0
+        }
+      },
+      "y": {
+        "field": "onbase_slot",
+        "type": "ordinal",
+        "title": "On-base hitter slot",
+        "axis": {
+          "labelExpr": "datum.value + ''"
+        }
+      },
+      "color": {
+        "field": "delta",
+        "type": "quantitative",
+        "title": "Change in expected runs per 9 innings",
+        "scale": {
+          "scheme": "blues"
+        }
+      },
+      "tooltip": [
+        {
+          "field": "level",
+          "title": "Replacement batter OPS"
+        },
+        {
+          "field": "onbase_slot",
+          "title": "On-base hitter slot"
+        },
+        {
+          "field": "power_slot",
+          "title": "Power hitter slot"
+        },
+        {
+          "field": "delta",
+          "title": "Change in expected runs per 9 innings",
+          "format": "+.3f"
+        },
+        {
+          "field": "rank",
+          "title": "Rank"
+        }
+      ]
+    }
+  }
+}

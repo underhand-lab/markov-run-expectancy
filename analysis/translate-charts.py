@@ -14,6 +14,15 @@ PHRASES = {lang: {} for lang in LANGS}  # 한글=일본어=영어
 for line in '''
 0.002점 구간별 타순 비율(%)=0.002点区間ごとの打順の割合（%）=Lineups per 0.002-run bin (%)
 9이닝 기대 득점=9イニング期待得点=Expected runs per 9 innings
+9이닝 기대 득점 변화=9イニング期待得点の変化=Change in expected runs per 9 innings
+장타형 - 출루형(점)=長打型 − 出塁型（点）=Power − on-base (runs)
+출루형 자리=出塁型の位置=On-base hitter slot
+장타형 자리=長打型の位置=Power hitter slot
+OPS만 다른 타자=OPS だけが異なる打者=Hitters differing only in OPS
+비율도 다른 타자=比率も異なる打者=Hitters also differing in ratio
+실제 선수=実在の選手=Real players
+표본=標本=Sample
+바꾼 타자 OPS=入れ替えた打者の OPS=Replacement batter OPS
 평균에서 표준편차의 몇 배=平均から標準偏差の何倍=Standard deviations from mean
 실제 비율(%)=実際の割合（%）=Actual share (%)
 정규분포(%)=正規分布（%）=Normal (%)
@@ -155,7 +164,8 @@ def walk(node, path, lang):
     return out
 
 
-charts = [p for d in ('bunt/*/charts', 'lineup/players/2025/charts', 'lineup/scripts/team-charts')
+charts = [p for d in ('bunt/*/charts', 'lineup/players/2025/charts', 'lineup/scripts/team-charts',
+                              'lineup/synthetic/charts')
           for p in sorted(ROOT.glob(f'{d}/*.vl.json')) if not p.name.endswith(tuple(f'.{x}.vl.json' for x in LANGS))]
 for path in charts:
     for lang in LANGS:

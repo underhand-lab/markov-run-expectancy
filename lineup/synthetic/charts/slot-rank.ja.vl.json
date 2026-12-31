@@ -1,0 +1,68 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "../data/slot-rank.csv"
+  },
+  "transform": [
+    {
+      "filter": "datum.kind == 'best' && datum.rank_by == 'solo' && (datum.sample == 'ops' || datum.sample == 'mix1' || datum.sample == 'players')"
+    },
+    {
+      "calculate": "datum.sample == 'ops' ? 'OPS だけが異なる打者' : datum.sample == 'mix1' ? '比率も異なる打者' : '実在の選手'",
+      "as": "標本"
+    }
+  ],
+  "width": 520,
+  "height": 300,
+  "mark": {
+    "type": "line",
+    "point": true,
+    "strokeWidth": 2,
+    "tooltip": true
+  },
+  "encoding": {
+    "x": {
+      "field": "slot",
+      "type": "ordinal",
+      "title": "打順",
+      "axis": {
+        "labelExpr": "datum.value + '番'",
+        "labelAngle": 0
+      }
+    },
+    "y": {
+      "field": "mean_rank",
+      "type": "quantitative",
+      "title": "平均順位",
+      "scale": {
+        "domain": [
+          1,
+          9
+        ],
+        "reverse": true
+      }
+    },
+    "color": {
+      "field": "標本",
+      "type": "nominal",
+      "title": null,
+      "legend": {
+        "orient": "bottom"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "標本"
+      },
+      {
+        "field": "slot",
+        "title": "打順の位置"
+      },
+      {
+        "field": "mean_rank",
+        "title": "平均順位",
+        "format": ".2f"
+      }
+    ]
+  }
+}

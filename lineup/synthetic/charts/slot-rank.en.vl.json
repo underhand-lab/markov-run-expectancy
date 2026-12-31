@@ -1,0 +1,68 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "../data/slot-rank.csv"
+  },
+  "transform": [
+    {
+      "filter": "datum.kind == 'best' && datum.rank_by == 'solo' && (datum.sample == 'ops' || datum.sample == 'mix1' || datum.sample == 'players')"
+    },
+    {
+      "calculate": "datum.sample == 'ops' ? 'Hitters differing only in OPS' : datum.sample == 'mix1' ? 'Hitters also differing in ratio' : 'Real players'",
+      "as": "Sample"
+    }
+  ],
+  "width": 520,
+  "height": 300,
+  "mark": {
+    "type": "line",
+    "point": true,
+    "strokeWidth": 2,
+    "tooltip": true
+  },
+  "encoding": {
+    "x": {
+      "field": "slot",
+      "type": "ordinal",
+      "title": "Batting order",
+      "axis": {
+        "labelExpr": "datum.value + ''",
+        "labelAngle": 0
+      }
+    },
+    "y": {
+      "field": "mean_rank",
+      "type": "quantitative",
+      "title": "Mean rank",
+      "scale": {
+        "domain": [
+          1,
+          9
+        ],
+        "reverse": true
+      }
+    },
+    "color": {
+      "field": "Sample",
+      "type": "nominal",
+      "title": null,
+      "legend": {
+        "orient": "bottom"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "Sample"
+      },
+      {
+        "field": "slot",
+        "title": "Slot"
+      },
+      {
+        "field": "mean_rank",
+        "title": "Mean rank",
+        "format": ".2f"
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "../data/slot-type.csv"
+  },
+  "transform": [
+    {
+      "pivot": "type",
+      "value": "delta",
+      "groupby": [
+        "ops",
+        "slot"
+      ]
+    },
+    {
+      "calculate": "datum.power - datum.onbase",
+      "as": "gap"
+    },
+    {
+      "calculate": "'OPS ' + format(datum.ops, '.3f')",
+      "as": "level"
+    }
+  ],
+  "width": 520,
+  "height": 300,
+  "mark": {
+    "type": "line",
+    "point": true,
+    "strokeWidth": 2,
+    "tooltip": true
+  },
+  "encoding": {
+    "x": {
+      "field": "slot",
+      "type": "ordinal",
+      "title": "打順",
+      "axis": {
+        "labelExpr": "datum.value + '番'",
+        "labelAngle": 0
+      }
+    },
+    "y": {
+      "field": "gap",
+      "type": "quantitative",
+      "title": "長打型 − 出塁型（点）",
+      "scale": {
+        "zero": false
+      }
+    },
+    "color": {
+      "field": "level",
+      "type": "nominal",
+      "title": "入れ替えた打者の OPS",
+      "legend": {
+        "orient": "bottom"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "level",
+        "title": "入れ替えた打者の OPS"
+      },
+      {
+        "field": "slot",
+        "title": "打順の位置"
+      },
+      {
+        "field": "gap",
+        "title": "長打型 − 出塁型（点）",
+        "format": "+.3f"
+      }
+    ]
+  }
+}

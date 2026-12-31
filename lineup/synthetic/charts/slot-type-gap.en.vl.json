@@ -1,0 +1,74 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "../data/slot-type.csv"
+  },
+  "transform": [
+    {
+      "pivot": "type",
+      "value": "delta",
+      "groupby": [
+        "ops",
+        "slot"
+      ]
+    },
+    {
+      "calculate": "datum.power - datum.onbase",
+      "as": "gap"
+    },
+    {
+      "calculate": "'OPS ' + format(datum.ops, '.3f')",
+      "as": "level"
+    }
+  ],
+  "width": 520,
+  "height": 300,
+  "mark": {
+    "type": "line",
+    "point": true,
+    "strokeWidth": 2,
+    "tooltip": true
+  },
+  "encoding": {
+    "x": {
+      "field": "slot",
+      "type": "ordinal",
+      "title": "Batting order",
+      "axis": {
+        "labelExpr": "datum.value + ''",
+        "labelAngle": 0
+      }
+    },
+    "y": {
+      "field": "gap",
+      "type": "quantitative",
+      "title": "Power − on-base (runs)",
+      "scale": {
+        "zero": false
+      }
+    },
+    "color": {
+      "field": "level",
+      "type": "nominal",
+      "title": "Replacement batter OPS",
+      "legend": {
+        "orient": "bottom"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "level",
+        "title": "Replacement batter OPS"
+      },
+      {
+        "field": "slot",
+        "title": "Slot"
+      },
+      {
+        "field": "gap",
+        "title": "Power − on-base (runs)",
+        "format": "+.3f"
+      }
+    ]
+  }
+}

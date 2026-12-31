@@ -1,0 +1,81 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "../data/slot-pair.csv"
+  },
+  "transform": [
+    {
+      "calculate": "'OPS ' + format(datum.ops, '.3f')",
+      "as": "level"
+    }
+  ],
+  "facet": {
+    "field": "level",
+    "type": "nominal",
+    "title": null
+  },
+  "columns": 2,
+  "resolve": {
+    "scale": {
+      "color": "independent"
+    }
+  },
+  "spec": {
+    "width": 270,
+    "height": 270,
+    "mark": {
+      "type": "rect",
+      "tooltip": true
+    },
+    "encoding": {
+      "x": {
+        "field": "power_slot",
+        "type": "ordinal",
+        "title": "장타형 자리",
+        "axis": {
+          "labelExpr": "datum.value + '번'",
+          "labelAngle": 0
+        }
+      },
+      "y": {
+        "field": "onbase_slot",
+        "type": "ordinal",
+        "title": "출루형 자리",
+        "axis": {
+          "labelExpr": "datum.value + '번'"
+        }
+      },
+      "color": {
+        "field": "delta",
+        "type": "quantitative",
+        "title": "9이닝 기대 득점 변화",
+        "scale": {
+          "scheme": "blues"
+        }
+      },
+      "tooltip": [
+        {
+          "field": "level",
+          "title": "바꾼 타자 OPS"
+        },
+        {
+          "field": "onbase_slot",
+          "title": "출루형 자리"
+        },
+        {
+          "field": "power_slot",
+          "title": "장타형 자리"
+        },
+        {
+          "field": "delta",
+          "title": "9이닝 기대 득점 변화",
+          "format": "+.3f"
+        },
+        {
+          "field": "rank",
+          "title": "순위"
+        }
+      ]
+    }
+  }
+}

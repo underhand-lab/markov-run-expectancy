@@ -2889,6 +2889,311 @@
      }
     ]
    }
+  },
+  {
+   "name": "slot-importance",
+   "path": "lineup/synthetic/data/slot-importance.csv",
+   "title": "타순 실험(가상 타선): 타순 자리의 중요도",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "ops",
+      "type": "number",
+      "description": "바꾼 타자의 OPS"
+     },
+     {
+      "name": "factor",
+      "type": "number",
+      "description": "리그 평균 타자의 볼넷·안타 비율에 곱한 배수"
+     },
+     {
+      "name": "obp",
+      "type": "number",
+      "description": "바꾼 타자의 출루율"
+     },
+     {
+      "name": "slot",
+      "type": "integer",
+      "description": "바꾼 타순 자리(1~9)"
+     },
+     {
+      "name": "base",
+      "type": "number",
+      "description": "9명이 모두 리그 평균 타자인 타선의 9이닝 기대 득점"
+     },
+     {
+      "name": "runs",
+      "type": "number",
+      "description": "그 자리만 바꾼 타선의 9이닝 기대 득점"
+     },
+     {
+      "name": "delta",
+      "type": "number",
+      "description": "runs - base"
+     },
+     {
+      "name": "delta_144",
+      "type": "number",
+      "description": "delta에 144를 곱한 값"
+     },
+     {
+      "name": "rank",
+      "type": "integer",
+      "description": "같은 OPS 안에서 변화 크기의 순위(1이 가장 큼)"
+     }
+    ]
+   }
+  },
+  {
+   "name": "slot-type",
+   "path": "lineup/synthetic/data/slot-type.csv",
+   "title": "타순 실험(가상 타선): 출루형과 장타형의 자리",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "ops",
+      "type": "number",
+      "description": "바꾼 타자의 OPS"
+     },
+     {
+      "name": "type",
+      "type": "string",
+      "description": "onbase(출루형), balanced(균형형), power(장타형)"
+     },
+     {
+      "name": "obp",
+      "type": "number",
+      "description": "바꾼 타자의 출루율"
+     },
+     {
+      "name": "slg",
+      "type": "number",
+      "description": "바꾼 타자의 장타율"
+     },
+     {
+      "name": "bb",
+      "type": "number",
+      "description": "타석당 볼넷 확률"
+     },
+     {
+      "name": "1B",
+      "type": "number",
+      "description": "타석당 1루타 확률"
+     },
+     {
+      "name": "2B",
+      "type": "number",
+      "description": "타석당 2루타 확률"
+     },
+     {
+      "name": "3B",
+      "type": "number",
+      "description": "타석당 3루타 확률"
+     },
+     {
+      "name": "hr",
+      "type": "number",
+      "description": "타석당 홈런 확률"
+     },
+     {
+      "name": "solo",
+      "type": "number",
+      "description": "그 타자 9명으로만 짠 타선의 9이닝 기대 득점"
+     },
+     {
+      "name": "slot",
+      "type": "integer",
+      "description": "바꾼 타순 자리(1~9)"
+     },
+     {
+      "name": "runs",
+      "type": "number",
+      "description": "그 자리만 바꾼 타선의 9이닝 기대 득점"
+     },
+     {
+      "name": "delta",
+      "type": "number",
+      "description": "runs - 9명이 모두 리그 평균 타자인 타선의 값"
+     },
+     {
+      "name": "rank",
+      "type": "integer",
+      "description": "같은 OPS·유형 안에서 runs가 높은 순위(1이 가장 높음)"
+     }
+    ]
+   }
+  },
+  {
+   "name": "slot-pair",
+   "path": "lineup/synthetic/data/slot-pair.csv",
+   "title": "타순 실험(가상 타선): 출루형 1명과 장타형 1명의 자리 조합",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "ops",
+      "type": "number",
+      "description": "두 타자의 OPS"
+     },
+     {
+      "name": "onbase_slot",
+      "type": "integer",
+      "description": "출루형의 타순 자리(1~9)"
+     },
+     {
+      "name": "power_slot",
+      "type": "integer",
+      "description": "장타형의 타순 자리(1~9)"
+     },
+     {
+      "name": "gap",
+      "type": "integer",
+      "description": "(장타형 자리 - 출루형 자리)를 9로 나눈 나머지"
+     },
+     {
+      "name": "runs",
+      "type": "number",
+      "description": "두 명을 바꾼 타선의 9이닝 기대 득점"
+     },
+     {
+      "name": "delta",
+      "type": "number",
+      "description": "runs - 9명이 모두 리그 평균 타자인 타선의 값"
+     },
+     {
+      "name": "synergy",
+      "type": "number",
+      "description": "delta - 한 명씩 바꿨을 때 delta의 합"
+     },
+     {
+      "name": "rank",
+      "type": "integer",
+      "description": "같은 OPS 안에서 runs가 높은 순위(1이 가장 높음)"
+     }
+    ]
+   }
+  },
+  {
+   "name": "slot-rank",
+   "path": "lineup/synthetic/data/slot-rank.csv",
+   "title": "타순 실험(가상 타선): 뽑은 타선의 자리별 평균 순위",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "sample",
+      "type": "string",
+      "description": "ops(OPS만 다른 타자), mix0.5·mix1·mix2(출루율·장타율 비율도 다른 타자, 흩어짐 0.5·1·2배), players(실제 선수)"
+     },
+     {
+      "name": "rank_by",
+      "type": "string",
+      "description": "순위 기준: ops(OPS 순), solo(그 타자 9명 타선의 9이닝 기대 득점 순)"
+     },
+     {
+      "name": "kind",
+      "type": "string",
+      "description": "best(최선) 또는 worst(최악)"
+     },
+     {
+      "name": "slot",
+      "type": "integer",
+      "description": "타순 자리(1~9)"
+     },
+     {
+      "name": "mean_rank",
+      "type": "number",
+      "description": "그 자리에 선 타자의 타선 내 순위 평균(1 = 가장 잘 치는 타자)"
+     },
+     {
+      "name": "ci95",
+      "type": "number",
+      "description": "평균 순위의 95% 구간 반폭"
+     },
+     {
+      "name": "p_first",
+      "type": "number",
+      "description": "1위 타자가 선 비율(0~1)"
+     },
+     {
+      "name": "p_last",
+      "type": "number",
+      "description": "9위 타자가 선 비율(0~1)"
+     },
+     {
+      "name": "obp",
+      "type": "number",
+      "description": "그 자리에 선 타자의 평균 출루율"
+     },
+     {
+      "name": "slg",
+      "type": "number",
+      "description": "그 자리에 선 타자의 평균 장타율"
+     },
+     {
+      "name": "n",
+      "type": "integer",
+      "description": "뽑은 타선 수"
+     },
+     {
+      "name": "best_worst",
+      "type": "number",
+      "description": "최선 - 최악 차이의 평균(9이닝 기대 득점)"
+     }
+    ]
+   }
+  },
+  {
+   "name": "slot-rank-check",
+   "path": "lineup/synthetic/data/slot-rank-check.csv",
+   "title": "타순 실험(가상 타선): 빠른 탐색과 10개 구단 전수 결과의 대조",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "team",
+      "type": "string",
+      "description": "KBO 구단"
+     },
+     {
+      "name": "kind",
+      "type": "string",
+      "description": "best(최선) 또는 worst(최악)"
+     },
+     {
+      "name": "search",
+      "type": "number",
+      "description": "빠른 탐색이 찾은 값"
+     },
+     {
+      "name": "exhaustive",
+      "type": "number",
+      "description": "전수 계산의 값"
+     },
+     {
+      "name": "diff",
+      "type": "number",
+      "description": "search - exhaustive"
+     },
+     {
+      "name": "same_order",
+      "type": "boolean",
+      "description": "두 타순이 같은가"
+     },
+     {
+      "name": "evals",
+      "type": "integer",
+      "description": "탐색에서 계산한 타순 수"
+     }
+    ]
+   }
   }
  ]
 }

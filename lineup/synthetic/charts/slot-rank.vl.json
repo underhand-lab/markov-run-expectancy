@@ -1,0 +1,68 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "../data/slot-rank.csv"
+  },
+  "transform": [
+    {
+      "filter": "datum.kind == 'best' && datum.rank_by == 'solo' && (datum.sample == 'ops' || datum.sample == 'mix1' || datum.sample == 'players')"
+    },
+    {
+      "calculate": "datum.sample == 'ops' ? 'OPS만 다른 타자' : datum.sample == 'mix1' ? '비율도 다른 타자' : '실제 선수'",
+      "as": "표본"
+    }
+  ],
+  "width": 520,
+  "height": 300,
+  "mark": {
+    "type": "line",
+    "point": true,
+    "strokeWidth": 2,
+    "tooltip": true
+  },
+  "encoding": {
+    "x": {
+      "field": "slot",
+      "type": "ordinal",
+      "title": "타순",
+      "axis": {
+        "labelExpr": "datum.value + '번'",
+        "labelAngle": 0
+      }
+    },
+    "y": {
+      "field": "mean_rank",
+      "type": "quantitative",
+      "title": "평균 순위",
+      "scale": {
+        "domain": [
+          1,
+          9
+        ],
+        "reverse": true
+      }
+    },
+    "color": {
+      "field": "표본",
+      "type": "nominal",
+      "title": null,
+      "legend": {
+        "orient": "bottom"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "표본"
+      },
+      {
+        "field": "slot",
+        "title": "자리"
+      },
+      {
+        "field": "mean_rank",
+        "title": "평균 순위",
+        "format": ".2f"
+      }
+    ]
+  }
+}

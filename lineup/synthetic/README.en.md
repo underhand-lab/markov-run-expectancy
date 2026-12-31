@@ -1,6 +1,8 @@
 # Lineup experiment: synthetic lineups
 
 - Experiments that compare batting orders using made-up hitters rather than the records of real players.
-  - No experiment has been added yet.
+  - [Importance of each batting order slot](타순-자리-중요도.md): replaces one slot of an average lineup and measures the change in expected runs per 9 innings for each slot.
+  - [Average rank by batting order slot](타순-자리-평균-순위.md): draws 5,000 lineups and averages the rank of the hitter in each slot of the best order.
+  - [Slots for on-base and power hitters](타순-출루형-장타형.md): how two hitter types with the same OPS differ by slot.
 - Common settings and terms are in the [common method](../방법.md).
 - Experiments based on real player records are in [General environment](../players/일반-환경.md) and [Productivity multipliers](../players/생산성-배율.md).

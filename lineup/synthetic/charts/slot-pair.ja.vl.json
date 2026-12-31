@@ -1,0 +1,81 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "../data/slot-pair.csv"
+  },
+  "transform": [
+    {
+      "calculate": "'OPS ' + format(datum.ops, '.3f')",
+      "as": "level"
+    }
+  ],
+  "facet": {
+    "field": "level",
+    "type": "nominal",
+    "title": null
+  },
+  "columns": 2,
+  "resolve": {
+    "scale": {
+      "color": "independent"
+    }
+  },
+  "spec": {
+    "width": 270,
+    "height": 270,
+    "mark": {
+      "type": "rect",
+      "tooltip": true
+    },
+    "encoding": {
+      "x": {
+        "field": "power_slot",
+        "type": "ordinal",
+        "title": "長打型の位置",
+        "axis": {
+          "labelExpr": "datum.value + '番'",
+          "labelAngle": 0
+        }
+      },
+      "y": {
+        "field": "onbase_slot",
+        "type": "ordinal",
+        "title": "出塁型の位置",
+        "axis": {
+          "labelExpr": "datum.value + '番'"
+        }
+      },
+      "color": {
+        "field": "delta",
+        "type": "quantitative",
+        "title": "9イニング期待得点の変化",
+        "scale": {
+          "scheme": "blues"
+        }
+      },
+      "tooltip": [
+        {
+          "field": "level",
+          "title": "入れ替えた打者の OPS"
+        },
+        {
+          "field": "onbase_slot",
+          "title": "出塁型の位置"
+        },
+        {
+          "field": "power_slot",
+          "title": "長打型の位置"
+        },
+        {
+          "field": "delta",
+          "title": "9イニング期待得点の変化",
+          "format": "+.3f"
+        },
+        {
+          "field": "rank",
+          "title": "順位"
+        }
+      ]
+    }
+  }
+}

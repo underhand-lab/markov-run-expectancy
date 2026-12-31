@@ -1,0 +1,74 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "../data/slot-type.csv"
+  },
+  "transform": [
+    {
+      "pivot": "type",
+      "value": "delta",
+      "groupby": [
+        "ops",
+        "slot"
+      ]
+    },
+    {
+      "calculate": "datum.power - datum.onbase",
+      "as": "gap"
+    },
+    {
+      "calculate": "'OPS ' + format(datum.ops, '.3f')",
+      "as": "level"
+    }
+  ],
+  "width": 520,
+  "height": 300,
+  "mark": {
+    "type": "line",
+    "point": true,
+    "strokeWidth": 2,
+    "tooltip": true
+  },
+  "encoding": {
+    "x": {
+      "field": "slot",
+      "type": "ordinal",
+      "title": "타순",
+      "axis": {
+        "labelExpr": "datum.value + '번'",
+        "labelAngle": 0
+      }
+    },
+    "y": {
+      "field": "gap",
+      "type": "quantitative",
+      "title": "장타형 - 출루형(점)",
+      "scale": {
+        "zero": false
+      }
+    },
+    "color": {
+      "field": "level",
+      "type": "nominal",
+      "title": "바꾼 타자 OPS",
+      "legend": {
+        "orient": "bottom"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "level",
+        "title": "바꾼 타자 OPS"
+      },
+      {
+        "field": "slot",
+        "title": "자리"
+      },
+      {
+        "field": "gap",
+        "title": "장타형 - 출루형(점)",
+        "format": "+.3f"
+      }
+    ]
+  }
+}
