@@ -100,7 +100,7 @@
 | 9 R/9 | 0.559 / 0.779 | 0.579 / 0.871 | 0.537 / 0.749 | 0.581 / 0.807 |
 | 10 R/9 | 0.563 / 0.795 | 0.581 / 0.886 | 0.540 / 0.763 | 0.586 / 0.824 |
 
-- Switching baserunning to the KBO 2025 league values ([Lineup experiment: method](../../lineup/방법.md#extracting-baserunning-values)) raises the OPS by 0.02\~0.05 by expected runs and by 0.08\~0.09 by scoring probability.
+- Switching baserunning to the KBO 2025 league values ([Lineup experiment: method](../../lineup/players/방법.md#extracting-baserunning-values)) raises the OPS by 0.02\~0.05 by expected runs and by 0.08\~0.09 by scoring probability.
   - The change by scoring probability is larger than the sampling interval of the bunt distribution (±0.02).
 - The ground-ball share is the assumption of a half-and-half split, because KBO records do not classify in-play outs.
   - Changing it by ±10 pp moves the OPS by ±0.01\~0.03.

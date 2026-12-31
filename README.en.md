@@ -17,8 +17,11 @@ Baseball state transitions are modeled as an absorbing Markov chain to compute e
 - [Absorbing Markov chain expected-runs model: experiment results](흡수-마르코프-연쇄-기대-득점-모델.md): front page, summary of results
 - [Bunt experiment](bunt/번트-실험.md) (overview)
   - [Real leagues (KBO and MLB)](bunt/league/README.md): change in expected runs and scoring probability from bunting by the current batter's productivity (OPS .000\~1.552, 0\~2 times the walks and hits of the KBO 2025 average batter) in KBO 2025 and MLB 2025
+    - [Detailed tables by environment](bunt/league/환경별-상세.md)
   - [Scoring environments (1\~10 runs per 9 innings)](bunt/runs/README.md): the same calculation in ten environments with expected runs per 9 innings from 1 to 10
+    - [Detailed tables by environment](bunt/runs/환경별-상세.md), [Extending to 30-run environments](bunt/runs/30점-환경.md)
   - [Uncertainty and sensitivity](bunt/uncertainty/README.md): 95% intervals from resampling the bunt outcome distribution, sensitivity to baserunning and ground-ball share
+  - [When the batter is often safe (amateur baseball and the like)](bunt/타자가-자주-살-때.md)
 - Lineup experiment
   - [Common method](lineup/방법.md): model, search, calculation conditions, terms
   - Real players
