@@ -7,7 +7,7 @@
 **MLB で生まれた通説は KBO や草野球でも通用するのか？**
 
 - 特定の草野球リーグを再現したのではなく、得点水準や打者の構成などを変えながら、従来の通説がどこまで保たれるかを調べた。
-- 失策や盗塁の多い環境は扱っていない。
+- 盗塁の多い環境は扱っておらず、失策の多い環境はバントに必要な生存の割合でだけ扱った。
 
 野球の状態遷移を吸収マルコフ連鎖でモデル化して状況別の期待得点（RE24）を計算し、バントの損益を実験する。計算エンジンは [sit-val](https://github.com/underhand-lab/sit-val) の sit-val-core パッケージである。
 
@@ -28,6 +28,7 @@
     - [環境別の詳細表](bunt/runs/환경별-상세.md), [30点の環境まで広げる](bunt/runs/30점-환경.md)
   - [不確実性と感度](bunt/uncertainty/README.md)：バント結果の分布の再抽出による95%区間、走塁とゴロの割合に対する感度
   - [打者がよく生きる場合（草野球など）](bunt/타자가-자주-살-때.md)
+  - [守備が弱い場合（失策の多いリーグ）](bunt/수비가-약할-때.md)
 - 打順実験
   - [共通の方法](lineup/방법.md)：モデル、探索、計算条件、用語
   - 実際の選手
@@ -73,6 +74,7 @@
 | [bunt/league/data/bunt-league-env-average.csv](bunt/league/data/bunt-league-env-average.csv) | 実際のリーグ（KBO 2025、MLB 2025）：各環境の平均打者 OPS でのバントの損益（グラフの◆） | モデル計算 |
 | [bunt/league/data/bunt-league-breakeven.csv](bunt/league/data/bunt-league-breakeven.csv) | 実際のリーグ（KBO 2025、MLB 2025）：環境ごとのバントが損に変わる OPS | モデル計算 |
 | [bunt/league/data/bunt-safe-rate.csv](bunt/league/data/bunt-safe-rate.csv) | 実際のリーグ（KBO 2025）の平均打者：バント失敗の割合ごとの、バントが得になる打者の生存の割合 | モデル計算 |
+| [bunt/league/data/bunt-weak-defense.csv](bunt/league/data/bunt-weak-defense.csv) | 実際のリーグ（KBO 2025）の平均打者：失策出塁を入れたときの、バントが得になる打者の生存の割合（得点をそろえた比較を含む） | モデル計算 |
 | [bunt/runs/data/bunt-runs.csv](bunt/runs/data/bunt-runs.csv) | 得点環境（9イニング1\~10点）：打者の生産性（OPS）ごとの強攻とバント（必ず成功、失敗を除外、全員生存、実際の分布）の期待得点と得点確率 | モデル計算 |
 | [bunt/runs/data/bunt-runs-fine.csv](bunt/runs/data/bunt-runs-fine.csv) | 得点環境（9イニング1\~10点）：同じ計算を四球・安打の倍数0\~2、0.05刻みで行った結果（グラフと OPS スライダー） | モデル計算 |
 | [bunt/runs/data/bunt-runs-env-average.csv](bunt/runs/data/bunt-runs-env-average.csv) | 得点環境（9イニング1\~10点）：各環境の平均打者 OPS でのバントの損益（グラフの◆） | モデル計算 |
@@ -168,6 +170,7 @@ python3 -m venv analysis/.venv && analysis/.venv/bin/pip install -r analysis/req
 | --- | --- | --- |
 | `bunt/scripts/by-ops.py` | バント実験：実際のリーグと得点環境（9イニング1\~10点）の打者の生産性（OPS）ごとのバント損益。結果を `bunt/league/data/` と `bunt/runs/data/` に保存 | `data/` のリーグ平均の確率・合計とバント結果の分布、sit-val |
 | `bunt/scripts/amateur.py` | バント実験：バントが得になる打者の生存の割合と9イニング1\~30点の環境。結果を `bunt/league/data/` と `bunt/runs/data/` に保存 | `data/` のリーグ平均の確率・合計とバント結果の分布、sit-val |
+| `bunt/scripts/weak-defense.py` | バント実験：失策出塁を入れたときの打者の生存の割合と、得点をそろえた比較。結果を `bunt/league/data/` に保存 | `data/` のリーグ平均の確率とバント結果の分布、sit-val |
 | `bunt/scripts/uncertainty.py` | バント実験の95%区間と感度（1分余り、乱数シード固定）。結果を `bunt/uncertainty/data/` に保存 | `data/` のリーグ平均の確率・合計とバント結果の分布、リーグ共通の走塁値、sit-val |
 | `bunt/scripts/mlb-outcomes.py` | バント実験の MLB のバント打球の結果分布 → `data/` | Retrosheet |
 

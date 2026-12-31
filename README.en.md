@@ -7,7 +7,7 @@ Starting from that question, I looked into how to compute expected runs in baseb
 **Does conventional wisdom from MLB also hold in the KBO and in amateur baseball?**
 
 - Rather than reproducing a particular amateur league, the scoring level, the makeup of the hitters and other conditions were varied to see how far the conventional wisdom holds.
-- Environments with many errors and stolen bases were not covered.
+- Environments with many stolen bases were not covered, and environments with many errors only for the safe rate required for bunting.
 
 Baseball state transitions are modeled as an absorbing Markov chain to compute expected runs by situation (RE24), and the gain or loss from bunting is tested. The calculation engine is the sit-val-core package of [sit-val](https://github.com/underhand-lab/sit-val).
 
@@ -28,6 +28,7 @@ Baseball state transitions are modeled as an absorbing Markov chain to compute e
     - [Detailed tables by environment](bunt/runs/환경별-상세.md), [Extending to 30-run environments](bunt/runs/30점-환경.md)
   - [Uncertainty and sensitivity](bunt/uncertainty/README.md): 95% intervals from resampling the bunt outcome distribution, sensitivity to baserunning and ground-ball share
   - [When the batter is often safe (amateur baseball and the like)](bunt/타자가-자주-살-때.md)
+  - [Weak defense (leagues with many errors)](bunt/수비가-약할-때.md)
 - Lineup experiment
   - [Common method](lineup/방법.md): model, search, calculation conditions, terms
   - Real players
@@ -73,6 +74,7 @@ Baseball state transitions are modeled as an absorbing Markov chain to compute e
 | [bunt/league/data/bunt-league-env-average.csv](bunt/league/data/bunt-league-env-average.csv) | Real leagues: bunt gain or loss at the average batter OPS of each environment (◆ in the charts) | Model calculation |
 | [bunt/league/data/bunt-league-breakeven.csv](bunt/league/data/bunt-league-breakeven.csv) | Real leagues: OPS at which bunting turns into a loss, by environment | Model calculation |
 | [bunt/league/data/bunt-safe-rate.csv](bunt/league/data/bunt-safe-rate.csv) | Real league (KBO 2025) average batter: safe rate above which bunting pays, by share of failed bunts | Model calculation |
+| [bunt/league/data/bunt-weak-defense.csv](bunt/league/data/bunt-weak-defense.csv) | Real league (KBO 2025) average batter: safe rate above which bunting pays with reaching on error added (including scoring-matched comparisons) | Model calculation |
 | [bunt/runs/data/bunt-runs.csv](bunt/runs/data/bunt-runs.csv) | Scoring environments (1\~10 runs per 9 innings): expected runs and scoring probability of swinging and bunting (always successful, failures removed, all safe, actual outcomes) by batter productivity (OPS) | Model calculation |
 | [bunt/runs/data/bunt-runs-fine.csv](bunt/runs/data/bunt-runs-fine.csv) | Scoring environments: the same calculation at walk/hit multipliers 0\~2 in steps of 0.05 (charts and OPS slider) | Model calculation |
 | [bunt/runs/data/bunt-runs-env-average.csv](bunt/runs/data/bunt-runs-env-average.csv) | Scoring environments: bunt gain or loss at the average batter OPS of each environment (◆ in the charts) | Model calculation |
@@ -168,6 +170,7 @@ python3 -m venv analysis/.venv && analysis/.venv/bin/pip install -r analysis/req
 | --- | --- | --- |
 | `bunt/scripts/by-ops.py` | Bunt experiment: bunt gain or loss by batter productivity (OPS) in the real leagues and scoring environments (1\~10 runs per 9). Saves to `bunt/league/data/` and `bunt/runs/data/` | League-average probabilities and totals and the bunt outcome distribution in `data/`, sit-val |
 | `bunt/scripts/amateur.py` | Bunt experiment: safe rate above which bunting pays, and environments of 1\~30 runs per 9 innings. Results go to `bunt/league/data/` and `bunt/runs/data/` | League average probabilities and totals in `data/`, the bunt outcome distribution, sit-val |
+| `bunt/scripts/weak-defense.py` | Bunt experiment: safe rate with reaching on error added, and scoring-matched comparisons. Results go to `bunt/league/data/` | League average probabilities and bunt outcome distribution in `data/`, sit-val |
 | `bunt/scripts/uncertainty.py` | 95% intervals and sensitivity of the bunt experiment (a little over a minute, fixed random seed). Saves to `bunt/uncertainty/data/` | League-average probabilities and totals and bunt outcome distribution in `data/`, league baserunning values, sit-val |
 | `bunt/scripts/mlb-outcomes.py` | Outcome distribution of MLB bunted balls for the bunt experiment → `data/` | Retrosheet |
 

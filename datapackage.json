@@ -2825,6 +2825,57 @@
       }
     },
     {
+      "name": "bunt-weak-defense",
+      "path": "bunt/league/data/bunt-weak-defense.csv",
+      "title": "번트 실험: 실책 출루가 있을 때의 타자 생존 비율",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "case",
+            "type": "string",
+            "description": "error: 실책만 넣음, error_matched: 실책을 넣고 득점을 실책 없는 값에 맞춤, hits_matched: 실책 없이 안타를 늘려 error의 득점에 맞춤"
+          },
+          {
+            "name": "error_share",
+            "type": "number",
+            "description": "인플레이 아웃 가운데 실책 출루로 바꾼 비율. hits_matched에서는 득점을 맞춘 대상 error의 비율"
+          },
+          {
+            "name": "hit_factor",
+            "type": "number",
+            "description": "득점을 맞추려고 볼넷·안타에 곱한 배수"
+          },
+          {
+            "name": "env_runs9",
+            "type": "number",
+            "description": "9명이 모두 환경 평균 타자일 때의 9이닝 기대 득점"
+          },
+          {
+            "name": "env_reach",
+            "type": "number",
+            "description": "환경 평균 타자의 출루 비율(실책 출루 포함)"
+          },
+          {
+            "name": "fail_share",
+            "type": "number",
+            "description": "타자가 살지 못한 번트 가운데 번트 실패(1사 1루)의 비율"
+          },
+          {
+            "name": "safe_rate_re",
+            "type": "number",
+            "description": "기대 득점 기준 번트와 강공이 같아지는 타자 생존 비율"
+          },
+          {
+            "name": "safe_rate_score",
+            "type": "number",
+            "description": "득점 확률 기준 번트와 강공이 같아지는 타자 생존 비율"
+          }
+        ]
+      }
+    },
+    {
       "name": "bunt-runs-extended",
       "path": "bunt/runs/data/bunt-runs-extended.csv",
       "title": "번트 실험: 9이닝 1~30점 환경",

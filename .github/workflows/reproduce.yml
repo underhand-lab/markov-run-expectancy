@@ -49,6 +49,7 @@ jobs:
         run: |
           python bunt/scripts/by-ops.py
           python bunt/scripts/amateur.py
+          python bunt/scripts/weak-defense.py
           python appendix/scripts/bunt-by-batting-average.py
           python lineup/scripts/rank.py
           python lineup/scripts/slot.py
