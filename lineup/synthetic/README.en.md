@@ -6,4 +6,4 @@
   - [Average rank by batting order slot](타순-자리-평균-순위.md): draws 5,000 lineups and averages the rank of the hitter in each slot of the best order.
   - [Slots for on-base and power hitters](타순-출루형-장타형.md): how two hitter types with the same OPS differ by slot.
 - Common settings and terms are in the [common method](../방법.md).
-- Experiments based on real player records are in [General environment](../players/일반-환경.md) and [Productivity multipliers](../players/생산성-배율.md).
+- Experiments based on real player records are in [Actual-record baseline](../players/실제-기록-기준.md) and [Productivity multipliers](../players/생산성-배율/README.md).

@@ -1,18 +1,18 @@
 # Lineup experiment: productivity multipliers
 
 - Whether the best and worst lineups change when only the productivity of the whole team lineup is changed, keeping the differences between players (2026-12-26, model values).
-  - Results with the actual records as they are are in the [General environment](일반-환경.md); common settings and terms are in [Method](방법.md).
+  - Results with the actual records as they are are in the [Actual-record baseline](../실제-기록-기준.md); common settings and terms are in [Data, baserunning estimates and verification](../방법.md).
 - The multiplier is applied to each player's ratio of on-base to out (on-base odds).
   - The composition within on-base events and within outs is unchanged.
-- Multiplier results by team: [KIA](2025/KIA/README.md), [KT](2025/KT/README.md), [LG](2025/LG/README.md), [NC](2025/NC/README.md), [SSG](2025/SSG/README.md), [Doosan](2025/두산/README.md), [Lotte](2025/롯데/README.md), [Samsung](2025/삼성/README.md), [Kiwoom](2025/키움/README.md), [Hanwha](2025/한화/README.md)
+- Multiplier results by team: [KIA](../2025/KIA/README.md), [KT](../2025/KT/README.md), [LG](../2025/LG/README.md), [NC](../2025/NC/README.md), [SSG](../2025/SSG/README.md), [Doosan](../2025/두산/README.md), [Lotte](../2025/롯데/README.md), [Samsung](../2025/삼성/README.md), [Kiwoom](../2025/키움/README.md), [Hanwha](../2025/한화/README.md)
 
 ## Individual experiments
 
 | Experiment | Baseline (×1) | Teams |
 | --- | --- | --- |
 | This document | KBO 2025 league-average level | 10 teams |
-| [League-environment baseline (Samsung)](2025/삼성/생산성-배율-리그-기준.md) | KBO 2025 league-average level | Samsung |
-| [Actual-record baseline (Samsung)](2025/삼성/생산성-배율-실제-기준.md) | Actual record | Samsung |
+| [League-environment baseline (Samsung)](삼성-리그-환경-기준.md) | KBO 2025 league-average level | Samsung |
+| [Actual-record baseline (Samsung)](삼성-실제-기록-기준.md) | Actual record | Samsung |
 
 ## Summary
 
@@ -25,7 +25,7 @@
 
 ## Settings
 
-- Model, baserunning (default), players and the definition of productivity are as in [Method](방법.md).
+- Model, baserunning (default), players and the definition of productivity are as in [Data, baserunning estimates and verification](../방법.md).
   - All 9! (362,880) lineups were computed for each team.
 - Baseline (×1): for each team, the on-base odds of all nine were multiplied by the same value c so that the expected runs per 9 innings of the PA order equal those of a lineup of nine KBO 2025 league-average batters (4.444 runs).
   - Multiplier ×k multiplies the on-base odds by k on top of that.
@@ -89,7 +89,7 @@
 | ×2 | 8.3 | 6.8 | 5.2 | 6.8 | 6.5 | 4.9 | 2.2 | 2.0 | 2.3 |
 | ×4 | 8.1 | 7.3 | 5.9 | 7.0 | 5.8 | 4.4 | 2.8 | 2.3 | 1.4 |
 
-[Team productivity rank by batting slot at each multiplier (10-team mean)](2025/charts/lineup-scale-league-slot-rank.en.vl.json)
+[Team productivity rank by batting slot at each multiplier (10-team mean)](../2025/charts/lineup-scale-league-slot-rank.en.vl.json)
 
 - Whatever the multiplier, slots 1\~4 of best lineups mostly hold team ranks 1\~4 (of 40 slots: 35 at ×0.25, 34 at ×0.5, 37 at ×1, 34 at ×2, 33 at ×4).
 - What changes with the multiplier is the order within them.
@@ -126,7 +126,7 @@
 
 ## Comparison with the best and worst lineups on actual records
 
-- The best and worst lineups of the [General environment](일반-환경.md) (actual records, default baserunning) were matched against those of each league-baseline multiplier.
+- The best and worst lineups of the [Actual-record baseline](../실제-기록-기준.md) (actual records, default baserunning) were matched against those of each league-baseline multiplier.
 
 | Team | Actual / league baseline | Multipliers with the same best lineup | Multipliers with the same worst lineup |
 | --- | --- | --- | --- |

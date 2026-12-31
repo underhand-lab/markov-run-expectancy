@@ -15,6 +15,7 @@
 ## 記録
 
 - [吸収マルコフ連鎖による期待得点モデル：実験結果](흡수-마르코프-연쇄-기대-득점-모델.md)：トップページ、実験結果の要約
+- [モデルと検証](model/README.md)：モデルの要約、実際の記録との比較、結果を読める範囲
 - [バント実験](bunt/번트-실험.md)（まとめ）
   - [実際のリーグ（KBO・MLB）](bunt/league/README.md)：KBO 2025 と MLB 2025 で、打席の打者の生産性（OPS .000\~1.552、KBO 2025 平均打者の四球・安打の0\~2倍）ごとのバントによる期待得点・得点確率の変化
     - [環境別の詳細表](bunt/league/환경별-상세.md)
@@ -25,11 +26,11 @@
 - 打順実験
   - [共通の方法](lineup/방법.md)：モデル、探索、計算条件、用語
   - 実際の選手
-    - [一般環境](lineup/players/일반-환경.md)（要約）：KBO 2025 の10球団の最善・最悪打順、全打順の得点分布、打席数順の位置、選手別の走塁、実力の分散、標本誤差
-    - [生産性倍率](lineup/players/생산성-배율.md)（要約）：チーム打線の水準をリーグ平均の×0.25\~×4に変えたとき、最善・最悪打順が変わるか
-    - [方法](lineup/players/방법.md)：設定、用語、走塁値の抽出、検証、限界
+    - [実際の記録基準](lineup/players/실제-기록-기준.md)（要約）：KBO 2025 の10球団の最善・最悪打順、全打順の得点分布、打席数順の位置、選手別の走塁、実力の分散、標本誤差
+    - [生産性倍率](lineup/players/생산성-배율/README.md)（要約）：チーム打線の水準をリーグ平均の×0.25\~×4に変えたとき、最善・最悪打順が変わるか
+      - サムスンの追加実験：生産性倍率の[実際の記録基準](lineup/players/생산성-배율/삼성-실제-기록-기준.md)、[リーグ環境基準](lineup/players/생산성-배율/삼성-리그-환경-기준.md)
+    - [データ・走塁推定・検証](lineup/players/방법.md)：設定、用語、走塁値の抽出、検証、限界
     - KBO 2025 球団別：[KIA](lineup/players/2025/KIA/README.md)、[KT](lineup/players/2025/KT/README.md)、[LG](lineup/players/2025/LG/README.md)、[NC](lineup/players/2025/NC/README.md)、[SSG](lineup/players/2025/SSG/README.md)、[斗山](lineup/players/2025/두산/README.md)、[ロッテ](lineup/players/2025/롯데/README.md)、[サムスン](lineup/players/2025/삼성/README.md)、[キウム](lineup/players/2025/키움/README.md)、[ハンファ](lineup/players/2025/한화/README.md)
-      - サムスンの追加実験：生産性倍率の[実際の記録基準](lineup/players/2025/삼성/생산성-배율-실제-기준.md)、[リーグ環境基準](lineup/players/2025/삼성/생산성-배율-리그-기준.md)
   - [仮想打線](lineup/synthetic/README.md)：実際の選手の記録を使わない実験
     - [打順の位置の重要度](lineup/synthetic/타순-자리-중요도.ja.md)：平均打線の1か所だけを入れ替えると、位置ごとに期待得点がどれだけ変わるか
     - [出塁率と長打率の位置別重要度](lineup/synthetic/타순-출루율-장타율-중요도.ja.md)：出塁率だけ、長打率だけを上げるとき重要な位置がどう違うか

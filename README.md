@@ -15,6 +15,7 @@
 ## 기록
 
 - [흡수 마르코프 연쇄 기대 득점 모델: 실험 결과](흡수-마르코프-연쇄-기대-득점-모델.md): 첫 화면, 실험 결과 요약
+- [모델과 검증](model/README.md): 모델 요약, 실제 기록과의 비교, 결과를 읽는 범위
 - [번트 실험](bunt/번트-실험.md)(종합)
   - [실제 리그(KBO·MLB)](bunt/league/README.md): KBO 2025, MLB 2025에서 현재 타자의 생산성(OPS .000\~1.552, KBO 2025 평균 타자의 볼넷·안타 0\~2배)별 번트의 기대 득점·득점 확률 변화
     - [환경별 상세 표](bunt/league/환경별-상세.md)
@@ -25,11 +26,11 @@
 - 타순 실험
   - [공통 방법](lineup/방법.md): 모델, 탐색, 계산 조건, 용어
   - 실제 선수
-    - [일반 환경](lineup/players/일반-환경.md)(요약): KBO 2025 10개 구단의 최선·최악 타순, 전체 타순의 득점 분포, 타석수순의 위치, 선수별 주루, 실력 분산, 표본오차
-    - [생산성 배율](lineup/players/생산성-배율.md)(요약): 팀 타선의 수준을 리그 평균의 ×0.25\~×4로 바꿨을 때 최선·최악 타순이 바뀌는가
-    - [방법](lineup/players/방법.md): 설정, 용어, 주루값 뽑기, 검증, 한계
+    - [실제 기록 기준](lineup/players/실제-기록-기준.md)(요약): KBO 2025 10개 구단의 최선·최악 타순, 전체 타순의 득점 분포, 타석수순의 위치, 선수별 주루, 실력 분산, 표본오차
+    - [생산성 배율](lineup/players/생산성-배율/README.md)(요약): 팀 타선의 수준을 리그 평균의 ×0.25\~×4로 바꿨을 때 최선·최악 타순이 바뀌는가
+      - 삼성 추가 실험: 생산성 배율 [실제 기록 기준](lineup/players/생산성-배율/삼성-실제-기록-기준.md), [리그 환경 기준](lineup/players/생산성-배율/삼성-리그-환경-기준.md)
+    - [데이터·주루 추정·검증](lineup/players/방법.md): 설정, 용어, 주루값 뽑기, 검증, 한계
     - KBO 2025 구단별: [KIA](lineup/players/2025/KIA/README.md), [KT](lineup/players/2025/KT/README.md), [LG](lineup/players/2025/LG/README.md), [NC](lineup/players/2025/NC/README.md), [SSG](lineup/players/2025/SSG/README.md), [두산](lineup/players/2025/두산/README.md), [롯데](lineup/players/2025/롯데/README.md), [삼성](lineup/players/2025/삼성/README.md), [키움](lineup/players/2025/키움/README.md), [한화](lineup/players/2025/한화/README.md)
-      - 삼성 추가 실험: 생산성 배율 [실제 기록 기준](lineup/players/2025/삼성/생산성-배율-실제-기준.md), [리그 환경 기준](lineup/players/2025/삼성/생산성-배율-리그-기준.md)
   - [가상 타선](lineup/synthetic/README.md): 실제 선수의 기록을 쓰지 않는 실험
     - [타순 자리의 중요도](lineup/synthetic/타순-자리-중요도.md): 평균 타선의 한 자리만 바꿨을 때 자리마다 기대 득점이 얼마나 변하는가
     - [출루율과 장타율의 자리별 중요도](lineup/synthetic/타순-출루율-장타율-중요도.md): 출루율만, 장타율만 올릴 때 중요한 자리가 어떻게 다른가

@@ -1,7 +1,7 @@
 # Samsung 2025: lineup experiment
 
 - Expected runs per 9 innings when only the batting order of the nine Samsung hitters with the most plate appearances in KBO 2025 is changed (model values).
-  - For comparisons between teams see [General environment](../../일반-환경.md) and [Productivity multipliers](../../생산성-배율.md); for settings and terms see [Method](../../방법.md).
+  - For comparisons between teams see [Actual-record baseline](../../실제-기록-기준.md) and [Productivity multipliers](../../생산성-배율/README.md); for settings and terms see [Data, baserunning estimates and verification](../../방법.md).
 - `lineup/scripts/team-pages.py` builds the numbers and charts on this page from the result tables (`lineup/players/2025/data/`).
 
 ## Summary
@@ -111,7 +111,7 @@
 
 - The team lineup was first set to the KBO 2025 league-average level (×1), then the on-base odds were multiplied by k.
   - The actual Samsung lineup is ×1.16 on this scale.
-- An experiment with the actual record as ×1 and detailed results by multiplier are on separate pages: [Actual-record baseline](생산성-배율-실제-기준.md), [League-environment baseline](생산성-배율-리그-기준.md).
+- An experiment with the actual record as ×1 and detailed results by multiplier are on separate pages: [Actual-record baseline](../../생산성-배율/삼성-실제-기록-기준.md), [League-environment baseline](../../생산성-배율/삼성-리그-환경-기준.md).
 
 | Multiplier | Best | Worst | Difference | Loss of the ×1 best lineup | Best lineup (parentheses: productivity rank at that multiplier) | Worst lineup |
 | --- | --- | --- | --- | --- | --- | --- |

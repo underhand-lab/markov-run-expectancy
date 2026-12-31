@@ -3,7 +3,7 @@
 - 결과: lineup/players/2025/<구단>/README.md와 번역본 README.ja.md·README.en.md, lineup/players/2025/<구단>/charts/*.vl.json(번역본은 *.ja.vl.json·*.en.vl.json). 덮어쓰므로 손으로 고치지 않는다.
   그래프 틀은 lineup/scripts/team-charts/에 있고 {{team}}이 구단 이름으로 바뀐다.
   번역한 틀(*.ja.vl.json, *.en.vl.json)은 analysis/translate-charts.py가 만든다.
-- 구단 비교와 해석은 lineup/players/일반-환경.md와 lineup/players/생산성-배율.md에 손으로 쓴다."""
+- 구단 비교와 해석은 lineup/players/실제-기록-기준.md와 lineup/players/생산성-배율/README.md에 손으로 쓴다."""
 import pandas as pd
 import sys
 from pathlib import Path
@@ -48,12 +48,12 @@ def page(t):
     top = lambda name: ', '.join(f'{x["name"]} {x.slot}번 {100 * x.share:.0f}%' for _, x in
                                  slots[slots.group == name].sort_values(['share', 'pa_rank'], ascending=[False, True]).head(3).iterrows())
     s = SC[SC.team == t]
-    extra = ('- 실제 기록을 ×1로 둔 실험과 배율별 자세한 결과는 따로 있다: [실제 기록 기준](생산성-배율-실제-기준.md), [리그 환경 기준](생산성-배율-리그-기준.md).\n'
-             if (YEAR / t / '생산성-배율-실제-기준.md').exists() else '')
+    extra = ('- 실제 기록을 ×1로 둔 실험과 배율별 자세한 결과는 따로 있다: [실제 기록 기준](../../생산성-배율/삼성-실제-기록-기준.md), [리그 환경 기준](../../생산성-배율/삼성-리그-환경-기준.md).\n'
+             if (YEAR.parent / '생산성-배율' / f'{t}-실제-기록-기준.md').exists() else '')
     return f'''# {t} 2025: 타순 실험
 
 - KBO 2025 {t}에서 타석이 가장 많은 9명으로 타순만 바꿔 9이닝 기대 득점을 계산한 결과다(모델 기준).
-  - 구단 비교는 [일반 환경](../../일반-환경.md)과 [생산성 배율](../../생산성-배율.md)에, 설정과 용어는 [방법](../../방법.md)에 있다.
+  - 구단 비교는 [실제 기록 기준](../../실제-기록-기준.md)과 [생산성 배율](../../생산성-배율/README.md)에, 설정과 용어는 [데이터·주루 추정·검증](../../방법.md)에 있다.
 - 이 문서의 수치와 그래프는 `lineup/scripts/team-pages.py`가 결과 표(`lineup/players/2025/data/`)에서 만든다.
 
 ## 요약
@@ -151,7 +151,7 @@ def page_tr(t, lang):
     top = lambda name: S['comma'].join(S['slot'].format(name=tr(x['name']), slot=x.slot, pct=100 * x.share) for _, x in
                                        slots[slots.group == name].sort_values(['share', 'pa_rank'], ascending=[False, True]).head(3).iterrows())
     s = SC[SC.team == t]
-    extra = S['extra'] + '\n' if (YEAR / t / '생산성-배율-실제-기준.md').exists() else ''
+    extra = S['extra'] + '\n' if (YEAR.parent / '생산성-배율' / f'{t}-실제-기록-기준.md').exists() else ''
     T = teams[t]
     season = lambda runs, total: S['season'].format(runs=runs, total=total)
     rules = [(k, S['rules'][k]) for k, _ in RULES]
@@ -241,7 +241,7 @@ STRINGS = {'ja': {
     'title': '{T} 2025：打順実験', 'paren': '({})', 'comma': '、', 'slot': '{name} {slot}番 {pct:.0f}%', 'with_korean': '{}（{}）',
     'season': '{runs:.3f}点（144試合換算 {total:.1f}点）', 'count': '{n:,.0f}通り（{pct:.3f}%）', 'points': '{:.3f}点',
     'intro': ['- KBO 2025 の{T}で打席数上位9人の打順だけを変えて、9イニングの期待得点を計算した結果である（モデル上の値）。',
-              '  - 球団間の比較は[一般環境](../../일반-환경.md)と[生産性倍率](../../생산성-배율.md)に、設定と用語は[方法](../../방법.md)にある。',
+              '  - 球団間の比較は[実際の記録基準](../../실제-기록-기준.md)と[生産性倍率](../../생산성-배율/README.md)に、設定と用語は[データ・走塁推定・検証](../../방법.md)にある。',
               '- この文書の数値とグラフは、`lineup/scripts/team-pages.py` が結果の表（`lineup/players/2025/data/`）から作る。'],
     'h': ['要約', '選手', '最善・最悪打順', '得点分布', '選手ごとの位置', '選手別の走塁値', '標本誤差', '生産性倍率'],
     'summary_head': ['項目', '値', '10球団中の順位（大きい順）'],
@@ -267,13 +267,13 @@ STRINGS = {'ja': {
     'draws': ['- 最善 − 最悪は500回、残りは1,000回再抽出した。'],
     'scale_note': ['- チーム打線を KBO 2025 のリーグ平均の水準（×1）に合わせた後、出塁 odds を k 倍した結果である。',
                    '  - 実際の{T}の打線は、この基準の×{mult:.2f}である。'],
-    'extra': '- 実際の記録を×1とした実験と、倍率ごとの詳しい結果は別にある：[実際の記録基準](생산성-배율-실제-기준.md)、[リーグ環境基準](생산성-배율-리그-기준.md)。',
+    'extra': '- 実際の記録を×1とした実験と、倍率ごとの詳しい結果は別にある：[実際の記録基準](../../생산성-배율/삼성-실제-기록-기준.md)、[リーグ環境基準](../../생산성-배율/삼성-리그-환경-기준.md)。',
     'scale_head': ['倍率', '最善', '最悪', '差', '×1の最善打順の損失', '最善打順（括弧：その倍率の生産性順位）', '最悪打順'],
 }, 'en': {
     'title': '{T} 2025: lineup experiment', 'paren': ' ({})', 'comma': ', ', 'slot': '{name} #{slot} {pct:.0f}%', 'with_korean': '{} ({})',
     'season': '{runs:.3f} runs ({total:.1f} over 144 games)', 'count': '{n:,.0f} ({pct:.3f}%)', 'points': '{:.3f} runs',
     'intro': ['- Expected runs per 9 innings when only the batting order of the nine {T} hitters with the most plate appearances in KBO 2025 is changed (model values).',
-              '  - For comparisons between teams see [General environment](../../일반-환경.md) and [Productivity multipliers](../../생산성-배율.md); for settings and terms see [Method](../../방법.md).',
+              '  - For comparisons between teams see [Actual-record baseline](../../실제-기록-기준.md) and [Productivity multipliers](../../생산성-배율/README.md); for settings and terms see [Data, baserunning estimates and verification](../../방법.md).',
               '- `lineup/scripts/team-pages.py` builds the numbers and charts on this page from the result tables (`lineup/players/2025/data/`).'],
     'h': ['Summary', 'Players', 'Best and worst lineups', 'Run distribution', 'Slots by player', 'Baserunning values by player', 'Sampling error', 'Productivity multipliers'],
     'summary_head': ['Item', 'Value', 'Rank among 10 teams (largest first)'],
@@ -299,7 +299,7 @@ STRINGS = {'ja': {
     'draws': ['- Best − worst was resampled 500 times, the others 1,000 times.'],
     'scale_note': ['- The team lineup was first set to the KBO 2025 league-average level (×1), then the on-base odds were multiplied by k.',
                    '  - The actual {T} lineup is ×{mult:.2f} on this scale.'],
-    'extra': '- An experiment with the actual record as ×1 and detailed results by multiplier are on separate pages: [Actual-record baseline](생산성-배율-실제-기준.md), [League-environment baseline](생산성-배율-리그-기준.md).',
+    'extra': '- An experiment with the actual record as ×1 and detailed results by multiplier are on separate pages: [Actual-record baseline](../../생산성-배율/삼성-실제-기록-기준.md), [League-environment baseline](../../생산성-배율/삼성-리그-환경-기준.md).',
     'scale_head': ['Multiplier', 'Best', 'Worst', 'Difference', 'Loss of the ×1 best lineup', 'Best lineup (parentheses: productivity rank at that multiplier)', 'Worst lineup'],
 }}
 

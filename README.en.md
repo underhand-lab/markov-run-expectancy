@@ -15,6 +15,7 @@ Baseball state transitions are modeled as an absorbing Markov chain to compute e
 ## Records
 
 - [Absorbing Markov chain expected-runs model: experiment results](흡수-마르코프-연쇄-기대-득점-모델.md): front page, summary of results
+- [Model and validation](model/README.md): summary of the model, comparison with actual records, how far the results can be read
 - [Bunt experiment](bunt/번트-실험.md) (overview)
   - [Real leagues (KBO and MLB)](bunt/league/README.md): change in expected runs and scoring probability from bunting by the current batter's productivity (OPS .000\~1.552, 0\~2 times the walks and hits of the KBO 2025 average batter) in KBO 2025 and MLB 2025
     - [Detailed tables by environment](bunt/league/환경별-상세.md)
@@ -25,11 +26,11 @@ Baseball state transitions are modeled as an absorbing Markov chain to compute e
 - Lineup experiment
   - [Common method](lineup/방법.md): model, search, calculation conditions, terms
   - Real players
-    - [General environment](lineup/players/일반-환경.md) (summary): best and worst lineups of the 10 KBO 2025 teams, run distribution over all lineups, position of the PA order, player-specific baserunning, spread of skill, sampling error
-    - [Productivity multipliers](lineup/players/생산성-배율.md) (summary): whether the best and worst lineups change when the level of the team lineup is changed to ×0.25\~×4 of the league average
-    - [Method](lineup/players/방법.md): settings, terms, extracting baserunning values, verification, limitations
+    - [Actual-record baseline](lineup/players/실제-기록-기준.md) (summary): best and worst lineups of the 10 KBO 2025 teams, run distribution over all lineups, position of the PA order, player-specific baserunning, spread of skill, sampling error
+    - [Productivity multipliers](lineup/players/생산성-배율/README.md) (summary): whether the best and worst lineups change when the level of the team lineup is changed to ×0.25\~×4 of the league average
+      - Additional Samsung experiments: productivity multipliers on the [actual-record baseline](lineup/players/생산성-배율/삼성-실제-기록-기준.md) and the [league-environment baseline](lineup/players/생산성-배율/삼성-리그-환경-기준.md)
+    - [Data, baserunning estimates and verification](lineup/players/방법.md): settings, terms, extracting baserunning values, verification, limitations
     - KBO 2025 by team: [KIA](lineup/players/2025/KIA/README.md), [KT](lineup/players/2025/KT/README.md), [LG](lineup/players/2025/LG/README.md), [NC](lineup/players/2025/NC/README.md), [SSG](lineup/players/2025/SSG/README.md), [Doosan](lineup/players/2025/두산/README.md), [Lotte](lineup/players/2025/롯데/README.md), [Samsung](lineup/players/2025/삼성/README.md), [Kiwoom](lineup/players/2025/키움/README.md), [Hanwha](lineup/players/2025/한화/README.md)
-      - Additional Samsung experiments: productivity multipliers on the [actual-record baseline](lineup/players/2025/삼성/생산성-배율-실제-기준.md) and the [league-environment baseline](lineup/players/2025/삼성/생산성-배율-리그-기준.md)
   - [Synthetic lineups](lineup/synthetic/README.md): experiments that do not use real player records
     - [Importance of each batting order slot](lineup/synthetic/타순-자리-중요도.en.md): how much expected runs change when one slot of an average lineup is replaced
     - [Importance of OBP and SLG by slot](lineup/synthetic/타순-출루율-장타율-중요도.en.md): how the important slots differ when only OBP or only SLG is raised
